@@ -953,9 +953,9 @@ struct cv_Camera
     for (int i = 0;  i < Count;  i++)
       the_Objects.push_back (cv::Point3d (Objects [3 * i], Objects [3 * i + 1], Objects [3 * i + 2]));
 
-    cv::Mat   the_Matrix = (cv::Mat_ <double> (3, 3) << focal_Length_across, 0, centre_Column,
-                                                        0, focal_Length_down, centre_Row,
-                                                        0, 0, 1);
+    cv::Mat   the_Matrix = cv::Mat (cv::Matx33d (focal_Length_across, 0,                 centre_Column,
+                                                 0,                   focal_Length_down, centre_Row,
+                                                 0,                   0,                 1));
     cv::projectPoints (the_Objects,
                        cv::Vec3d (Rotation    [0], Rotation    [1], Rotation    [2]),
                        cv::Vec3d (Translation [0], Translation [1], Translation [2]),
