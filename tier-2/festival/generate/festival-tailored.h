@@ -53,9 +53,12 @@ void festival_tidy_up();
 /* Feature functions */
 void festival_def_nff(const EST_String &name,const EST_String &sname, 
 		      EST_Item_featfunc func,const char *doc);
+/* Not bound: such a function returns an EST_Val by value, a class which C++ has it construct in storage
+   of the caller, and no function of Ada can be given in its place.
 typedef EST_Val (*FT_ff_pref_func)(EST_Item *s,const EST_String &name);
 void festival_def_ff_pref(const EST_String &pref,const EST_String &sname, 
 			  FT_ff_pref_func func, const char *doc);
+*/
 EST_Val ffeature(EST_Item *s, const EST_String &name);
 
 /* proclaim a new module 
