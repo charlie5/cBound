@@ -11,13 +11,24 @@ package fann_c.fann_neuron is
    --
 
    type Item is record
-      first_con            : aliased Interfaces.C.unsigned;
-      last_con             : aliased Interfaces.C.unsigned;
-      sum                  : aliased fann_c.fann_type;
-      value                : aliased fann_c.fann_type;
-      activation_steepness : aliased fann_c.fann_type;
-      activation_function  : aliased fann_c.fann_activationfunc_enum;
+      first_con            : Interfaces.C.unsigned;
+      last_con             : Interfaces.C.unsigned;
+      sum                  : fann_c.fann_type;
+      value                : fann_c.fann_type;
+      activation_steepness : fann_c.fann_type;
+      activation_function  : fann_c.fann_activationfunc_enum;
    end record;
+
+   for Item use record
+      first_con            at 0 range   0 ..  31;
+      last_con             at 0 range  32 ..  63;
+      sum                  at 0 range  64 ..  95;
+      value                at 0 range  96 .. 127;
+      activation_steepness at 0 range 128 .. 159;
+      activation_function  at 0 range 160 .. 191;
+   end record;
+   for Item'Size use 192;
+   for Item'Alignment use 1;
 
    -- Item_Array
    --

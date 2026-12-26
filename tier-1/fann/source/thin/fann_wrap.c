@@ -2859,8 +2859,10 @@ extern          "C"
 
 #if defined (__cplusplus)
 #define SWIG_ADA_LAYOUT_CHECK(Condition, Message)  static_assert (Condition, Message);
+#define SWIG_ADA_ALIGN_OF(Type)                    alignof (Type)
 #else
 #define SWIG_ADA_LAYOUT_CHECK(Condition, Message)  _Static_assert (Condition, Message);
+#define SWIG_ADA_ALIGN_OF(Type)                    _Alignof (Type)
 #endif
 
 #if defined (__GNUC__)
@@ -2877,6 +2879,8 @@ extern          "C"
 typedef struct fann_error swig_ada_layout_1;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_1) == 24,
 		       "swig4ada: the Ada record of 'struct fann_error' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_1) == 8,
+		       "swig4ada: the Ada record of 'struct fann_error' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_1, errno_f) == 0,
 		       "swig4ada: the member 'errno_f' of the Ada record of 'struct fann_error' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_1, error_log) == 8,
@@ -2886,6 +2890,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_1, errstr) == 16,
      typedef struct fann swig_ada_layout_2;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_2) == 392,
 		       "swig4ada: the Ada record of 'struct fann' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_2) == 8,
+		       "swig4ada: the Ada record of 'struct fann' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_2, errno_f) == 0,
 		       "swig4ada: the member 'errno_f' of the Ada record of 'struct fann' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_2, error_log) == 8,
@@ -3101,6 +3107,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF
      typedef struct fann_train_data swig_ada_layout_3;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_3) == 56,
 		       "swig4ada: the Ada record of 'struct fann_train_data' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_3) == 8,
+		       "swig4ada: the Ada record of 'struct fann_train_data' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_3, errno_f) == 0,
 		       "swig4ada: the member 'errno_f' of the Ada record of 'struct fann_train_data' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_3, error_log) == 8,
@@ -3122,6 +3130,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_3, output) == 48,
      typedef struct fann_neuron swig_ada_layout_4;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_4) == 24,
 		       "swig4ada: the Ada record of 'struct fann_neuron' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_4) == 1,
+		       "swig4ada: the Ada record of 'struct fann_neuron' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_4, first_con) == 0,
 		       "swig4ada: the member 'first_con' of the Ada record of 'struct fann_neuron' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_4, last_con) == 4,
@@ -3139,6 +3149,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF
      typedef struct fann_layer swig_ada_layout_5;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_5) == 16,
 		       "swig4ada: the Ada record of 'struct fann_layer' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_5) == 8,
+		       "swig4ada: the Ada record of 'struct fann_layer' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_5, first_neuron) ==
 		       0,
 		       "swig4ada: the member 'first_neuron' of the Ada record of 'struct fann_layer' is not where its class has it.")
@@ -3148,6 +3160,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_5, last_neuron) ==
      typedef struct fann_connection swig_ada_layout_6;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_6) == 12,
 		       "swig4ada: the Ada record of 'struct fann_connection' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_6) == 4,
+		       "swig4ada: the Ada record of 'struct fann_connection' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_6, from_neuron) ==
 		       0,
 		       "swig4ada: the member 'from_neuron' of the Ada record of 'struct fann_connection' is not where its class has it.")
