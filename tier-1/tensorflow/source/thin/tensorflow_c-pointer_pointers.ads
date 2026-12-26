@@ -79,6 +79,14 @@ package TensorFlow_C.pointer_Pointers is
 
    subtype TF_TString_Type_Pointer_Pointer is C_TF_TString_Type_Pointer_Pointers.Pointer;
 
+   -- TF_Operation_Pointer_Pointer
+   --
+   package C_TF_Operation_Pointer_Pointers is new Interfaces.C.Pointers
+     (Index         => Interfaces.C.size_t, Element => TensorFlow_C.Pointers.TF_Operation_Pointer,
+      Element_Array => TensorFlow_C.Pointers.TF_Operation_Pointer_Array, Default_Terminator => null);
+
+   subtype TF_Operation_Pointer_Pointer is C_TF_Operation_Pointer_Pointers.Pointer;
+
    -- TF_Operation_ptr_ptr_ptr_Pointer_Pointer
    --
    package C_TF_Operation_ptr_ptr_ptr_Pointer_Pointers is new Interfaces.C.Pointers
@@ -110,14 +118,6 @@ package TensorFlow_C.pointer_Pointers is
       Element_Array => TensorFlow_C.Pointers.TF_OperationDescription_Pointer_Array, Default_Terminator => null);
 
    subtype TF_OperationDescription_Pointer_Pointer is C_TF_OperationDescription_Pointer_Pointers.Pointer;
-
-   -- TF_Operation_Pointer_Pointer
-   --
-   package C_TF_Operation_Pointer_Pointers is new Interfaces.C.Pointers
-     (Index         => Interfaces.C.size_t, Element => TensorFlow_C.Pointers.TF_Operation_Pointer,
-      Element_Array => TensorFlow_C.Pointers.TF_Operation_Pointer_Array, Default_Terminator => null);
-
-   subtype TF_Operation_Pointer_Pointer is C_TF_Operation_Pointer_Pointers.Pointer;
 
    -- TF_Function_Pointer_Pointer
    --

@@ -117,9 +117,15 @@ package TensorFlow_C is
 
    type TF_TString_Type_array is array (interfaces.C.Size_t range <>) of aliased TensorFlow_C.TF_TString_Type;
 
+   -- TF_Operation
+   --
+   subtype TF_Operation is swig.opaque_structure;
+
+   type TF_Operation_array is array (interfaces.C.Size_t range <>) of aliased TensorFlow_C.TF_Operation;
+
    -- TF_Operation_ptr_ptr_ptr
    --
-   subtype TF_Operation_ptr_ptr_ptr is swig.opaque_structure;
+   subtype TF_Operation_ptr_ptr_ptr is swig.void_ptr;
 
    type TF_Operation_ptr_ptr_ptr_array is
      array (interfaces.C.Size_t range <>) of aliased TensorFlow_C.TF_Operation_ptr_ptr_ptr;
@@ -142,12 +148,6 @@ package TensorFlow_C is
 
    type TF_OperationDescription_array is
      array (interfaces.C.Size_t range <>) of aliased TensorFlow_C.TF_OperationDescription;
-
-   -- TF_Operation
-   --
-   subtype TF_Operation is swig.opaque_structure;
-
-   type TF_Operation_array is array (interfaces.C.Size_t range <>) of aliased TensorFlow_C.TF_Operation;
 
    -- TF_Function
    --

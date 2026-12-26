@@ -467,7 +467,7 @@ package TensorFlow_C.Binding is
 
    procedure TF_ImportGraphDefResultsReturnOperations
      (results : in TensorFlow_C.Pointers.TF_ImportGraphDefResults_Pointer; num_opers : in swig.pointers.int_Pointer;
-      opers   : in TensorFlow_C.TF_Operation_ptr_ptr_ptr);
+      opers   : in swig.void_ptr);
 
    procedure TF_ImportGraphDefResultsMissingUnusedInputMappings
      (results                           : in TensorFlow_C.Pointers.TF_ImportGraphDefResults_Pointer;
@@ -798,6 +798,12 @@ package TensorFlow_C.Binding is
       data            : in swig.void_ptr; len : in Interfaces.C.size_t; deallocator : in TensorFlow_C.Deallocator_T;
       deallocator_arg : in swig.void_ptr) return TensorFlow_C.Pointers.TF_Tensor_Pointer;
 
+   procedure free_TF_Code (Copy : in TensorFlow_C.TF_Code);
+
+   procedure free_TF_TString_Type (Copy : in TensorFlow_C.TF_TString_Type);
+
+   procedure free_TF_Buffer (Copy : in TensorFlow_C.TF_Buffer);
+
 private
 
    pragma Import (C, TF_DataTypeSize, "Ada_TF_DataTypeSize");
@@ -1007,5 +1013,8 @@ private
    pragma Import (C, TF_SetHandleShapeAndType, "Ada_TF_SetHandleShapeAndType");
    pragma Import (C, TF_AddWhileInputHack, "Ada_TF_AddWhileInputHack");
    pragma Import (C, TF_CreateNewTensor, "Ada_TF_CreateNewTensor");
+   pragma Import (C, free_TF_Code, "ada_free_TensorFlow_C_TF_Code");
+   pragma Import (C, free_TF_TString_Type, "ada_free_TensorFlow_C_TF_TString_Type");
+   pragma Import (C, free_TF_Buffer, "ada_free_TensorFlow_C_TF_Buffer");
 
 end TensorFlow_C.Binding;

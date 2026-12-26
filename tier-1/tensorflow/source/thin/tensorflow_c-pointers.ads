@@ -122,6 +122,19 @@ package TensorFlow_C.Pointers is
    type TF_TString_Type_Pointer_Array is
      array (Interfaces.C.size_t range <>) of aliased TensorFlow_C.Pointers.TF_TString_Type_Pointer;
 
+   -- TF_Operation_Pointer
+   --
+   package C_TF_Operation_Pointers is new interfaces.c.Pointers
+     (Index         => interfaces.c.size_t, Element => TensorFlow_C.TF_Operation,
+      element_Array => TensorFlow_C.TF_Operation_Array, default_Terminator => system.null_Address);
+
+   subtype TF_Operation_Pointer is C_TF_Operation_Pointers.Pointer;
+
+   -- TF_Operation_Pointer_Array
+   --
+   type TF_Operation_Pointer_Array is
+     array (Interfaces.C.size_t range <>) of aliased TensorFlow_C.Pointers.TF_Operation_Pointer;
+
    -- TF_Operation_ptr_ptr_ptr_Pointer
    --
    package C_TF_Operation_ptr_ptr_ptr_Pointers is new interfaces.c.Pointers
@@ -173,19 +186,6 @@ package TensorFlow_C.Pointers is
    --
    type TF_OperationDescription_Pointer_Array is
      array (Interfaces.C.size_t range <>) of aliased TensorFlow_C.Pointers.TF_OperationDescription_Pointer;
-
-   -- TF_Operation_Pointer
-   --
-   package C_TF_Operation_Pointers is new interfaces.c.Pointers
-     (Index         => interfaces.c.size_t, Element => TensorFlow_C.TF_Operation,
-      element_Array => TensorFlow_C.TF_Operation_Array, default_Terminator => system.null_Address);
-
-   subtype TF_Operation_Pointer is C_TF_Operation_Pointers.Pointer;
-
-   -- TF_Operation_Pointer_Array
-   --
-   type TF_Operation_Pointer_Array is
-     array (Interfaces.C.size_t range <>) of aliased TensorFlow_C.Pointers.TF_Operation_Pointer;
 
    -- TF_Function_Pointer
    --

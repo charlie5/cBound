@@ -345,6 +345,149 @@ swig_ada_new_sized (size_t n)
 
 #include <tensorflow/c/c_api.h>
 
+#ifdef __cplusplus
+/* Gives an object as itself, to be copied, where its class can be copied, and else as one which may be moved from.
+   The compiler says which, as it alone knows of a class which holds what the interface does not show (a member which
+   is a 'std::unique_ptr') whether it can be copied. */
+#if __cplusplus >= 201103L
+#include <type_traits>
+
+template < typename T > static typename
+  std::conditional <
+  std::is_copy_constructible <
+  T >::value,
+  T &,
+T && >::type
+swig_ada_copied_or_moved (T & object)
+{
+  /* An object which can be neither copied nor moved cannot be given to a function which takes one by value: C++ lets
+     a caller give one only by constructing it in the call. The Ada module leaves such a function out where it sees
+     that the class is so (it says so itself, or holds a mutex, say). Where the class holds what the interface does
+     not show, the compiler alone knows, and says it here: the function is to be ignored in the interface file. */
+  static_assert (std::is_copy_constructible < T >::value
+		 || std::is_move_constructible < T >::value,
+		 "swig4ada: an object of this class can be neither copied nor moved, so no object can be given to a function which takes one by value. "
+		 "%ignore, in the interface file, the function whose wrapper function this is required from.");
+
+  return static_cast < typename std::conditional <
+    std::is_copy_constructible < T >::value, T &, T && >::type > (object);
+}
+#else
+#define swig_ada_copied_or_moved(object) (object)
+#endif
+#endif
+
+/* A type which the interface file alone declares is known to the compiler by the headers: as a pointer or a number,
+   which is a handle, or as a class. Ada has an address for it. A type which is no structure, class or union, and is
+   no larger than an address, is a handle, and the address holds its value itself; any other is an object, and the
+   address is that of one. */
+#include <string.h>
+#include <stdlib.h>
+
+#ifdef __cplusplus
+template < typename T > struct swig_ada_is_an_object
+{
+  template < typename U > static char (&has_members (int U::*))[2];	/* A class and a union have pointers to members. */
+                  template < typename U > static char has_members (...);
+
+  enum
+  { value = sizeof (has_members < T > (0)) == 2
+      || sizeof (T) > sizeof (void *) };
+};
+
+template < typename T, bool is_an_object =
+  swig_ada_is_an_object < T >::value > struct swig_ada_opaque {
+  /* The object whose address Ada gives: to be copied, or moved from where its class cannot be copied. */
+#if __cplusplus >= 201103L
+  static auto given (void *address)->
+    decltype (swig_ada_copied_or_moved (*static_cast < T * >(address)))
+#else
+  static T & given (void *address)
+#endif
+  {
+   return swig_ada_copied_or_moved (*static_cast < T * >(address));}
+
+   /* The address of a copy of the result, on the heap, which the caller owns: C++ returns an object in registers, or
+      in storage which the caller gives, and Ada takes an address. */
+   static void *taken (T & value)
+   {
+   return new T (SWIG_STD_MOVE (value));}
+
+   /* That copy is deleted, once Ada has done with it. */
+   static void freed (void *address)
+   {
+   delete static_cast < T * >(address);}
+   }; template < typename T > struct swig_ada_opaque <T, false > {
+
+   /* The handle which the address holds. */
+   static T given (void *address) {
+				   T value;
+				   memcpy (&value, &address, sizeof (T));
+				   return value;}
+
+				   /* An address which holds the handle, and nothing else. */
+				   static void *taken (const T & value)
+				   {
+				   void *address = 0;
+				   memcpy (&address, &value, sizeof (T));
+				   return address;}
+
+				   /* A handle is no copy: there is nothing to free. */
+				   static void freed (void *)
+				   {
+				   }
+				   };
+#else
+/* GCC and Clang say of what kind the type of a value is (12 is a structure, and 13 a union). With another compiler
+   a structure or a union which is no larger than an address is taken and given as a handle is, by its value: what
+   one function returns can still be given to another. */
+#if defined (__GNUC__)
+#define SWIG_ADA_IS_AN_OBJECT(value)   (   sizeof (value) > sizeof (void *)             \
+                                          || __builtin_classify_type (value) == 12       \
+                                          || __builtin_classify_type (value) == 13)
+#else
+#define SWIG_ADA_IS_AN_OBJECT(value)   (sizeof (value) > sizeof (void *))
+#endif
+
+SWIGINTERN void
+swig_ada_take (void *taken, void *given, size_t size, int is_an_object)
+{
+  if (is_an_object)
+    memcpy (taken, given, size);	/* The address is that of an object. */
+  else
+    memcpy (taken, &given, size);	/* The address holds the value itself. */
+}
+
+SWIGINTERN void *
+swig_ada_give (const void *returned, size_t size, int is_an_object)
+{
+  void           *given = 0;
+
+  if (is_an_object)
+    {
+      given = malloc (size);	/* A copy of the result, which the caller owns. */
+
+      if (given != 0)
+	{
+	  memcpy (given, returned, size);
+	}
+    }
+  else
+    {
+      memcpy (&given, returned, size);	/* An address which holds the value, and nothing else. */
+    }
+
+  return given;
+}
+
+SWIGINTERN void
+swig_ada_free_copy (void *given, int is_an_object)
+{
+  if (is_an_object)
+    free (given);		/* The copy which 'swig_ada_give' made. A handle is no copy. */
+}
+#endif
+
 typedef void    (*Deallocator_T) (void *data, size_t len, void *arg);
 
 TF_CAPI_EXPORT extern TF_Tensor *
@@ -401,18 +544,16 @@ extern          "C"
   }
 
   DllExport void SWIGSTDCALL Ada_TF_SetStatus (void *a_arg1,
-					       TF_Code * a_arg2, char *a_arg3)
+					       void *a_arg2, char *a_arg3)
   {
     TF_Status      *arg1 = 0;
     TF_Code         arg2;
     char           *arg3 = 0;
-    TF_Code        *argp2;
 
     arg1 = (TF_Status *) a_arg1;
 
-    argp2 = (TF_Code *) a_arg2;
-
-    arg2 = *argp2;
+    swig_ada_take (&arg2, a_arg2, sizeof (arg2),
+		   SWIG_ADA_IS_AN_OBJECT (arg2));
 
     arg3 = (char *) a_arg3;
 
@@ -473,18 +614,19 @@ extern          "C"
 
   }
 
-  DllExport TF_Code SWIGSTDCALL Ada_TF_GetCode (void *a_arg1)
+  DllExport void *SWIGSTDCALL Ada_TF_GetCode (void *a_arg1)
   {
-    TF_Code         jresult;
+    void           *jresult;
     TF_Status      *arg1 = 0;
     TF_Code         result;
 
     arg1 = (TF_Status *) a_arg1;
 
     result = TF_GetCode ((struct TSL_Status const *) arg1);
-    {
-      jresult = result;
-    }
+
+    jresult =
+      swig_ada_give (&result, sizeof (result),
+		     SWIG_ADA_IS_AN_OBJECT (result));
 
     return jresult;
 
@@ -787,18 +929,19 @@ extern          "C"
 
   }
 
-  DllExport TF_TString_Type SWIGSTDCALL Ada_TF_StringGetType (void *a_arg1)
+  DllExport void *SWIGSTDCALL Ada_TF_StringGetType (void *a_arg1)
   {
-    TF_TString_Type jresult;
+    void           *jresult;
     TF_TString     *arg1 = 0;
     TF_TString_Type result;
 
     arg1 = (TF_TString *) a_arg1;
 
     result = TF_StringGetType ((TF_TString const *) arg1);
-    {
-      jresult = result;
-    }
+
+    jresult =
+      swig_ada_give (&result, sizeof (result),
+		     SWIG_ADA_IS_AN_OBJECT (result));
 
     return jresult;
 
@@ -4235,18 +4378,19 @@ extern          "C"
 
   }
 
-  DllExport TF_Buffer SWIGSTDCALL Ada_TF_GetOpList (void *a_arg1)
+  DllExport void *SWIGSTDCALL Ada_TF_GetOpList (void *a_arg1)
   {
-    TF_Buffer       jresult;
+    void           *jresult;
     TF_Library     *arg1 = 0;
     TF_Buffer       result;
 
     arg1 = (TF_Library *) a_arg1;
 
     result = TF_GetOpList (arg1);
-    {
-      jresult = result;
-    }
+
+    jresult =
+      swig_ada_give (&result, sizeof (result),
+		     SWIG_ADA_IS_AN_OBJECT (result));
 
     return jresult;
 
@@ -4780,6 +4924,23 @@ extern          "C"
 extern          "C"
 {
 #endif
+  void            ada_free_TensorFlow_C_TF_Code (void *object)
+  {
+    swig_ada_free_copy (object, SWIG_ADA_IS_AN_OBJECT (*(TF_Code *) object));
+  }
+
+  void            ada_free_TensorFlow_C_TF_TString_Type (void *object)
+  {
+    swig_ada_free_copy (object,
+			SWIG_ADA_IS_AN_OBJECT (*(TF_TString_Type *) object));
+  }
+
+  void            ada_free_TensorFlow_C_TF_Buffer (void *object)
+  {
+    swig_ada_free_copy (object,
+			SWIG_ADA_IS_AN_OBJECT (*(TF_Buffer *) object));
+  }
+
 #ifdef __cplusplus
 }
 #endif
@@ -4796,8 +4957,10 @@ extern          "C"
 
 #if defined (__cplusplus)
 #define SWIG_ADA_LAYOUT_CHECK(Condition, Message)  static_assert (Condition, Message);
+#define SWIG_ADA_ALIGN_OF(Type)                    alignof (Type)
 #else
 #define SWIG_ADA_LAYOUT_CHECK(Condition, Message)  _Static_assert (Condition, Message);
+#define SWIG_ADA_ALIGN_OF(Type)                    _Alignof (Type)
 #endif
 
 #if defined (__GNUC__)
@@ -4814,6 +4977,8 @@ extern          "C"
 typedef TF_AllocatorAttributes swig_ada_layout_1;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_1) == 16,
 		       "swig4ada: the Ada record of 'TF_AllocatorAttributes' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_1) == 8,
+		       "swig4ada: the Ada record of 'TF_AllocatorAttributes' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_1, struct_size) ==
 		       0,
 		       "swig4ada: the member 'struct_size' of the Ada record of 'TF_AllocatorAttributes' is not where its class has it.")
@@ -4822,6 +4987,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_1, on_host) == 8,
      typedef TF_StringView swig_ada_layout_2;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_2) == 16,
 		       "swig4ada: the Ada record of 'TF_StringView' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_2) == 8,
+		       "swig4ada: the Ada record of 'TF_StringView' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_2, data) == 0,
 		       "swig4ada: the member 'data' of the Ada record of 'TF_StringView' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_2, len) == 8,
@@ -4829,6 +4996,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_2, len) == 8,
      typedef TF_Input swig_ada_layout_3;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_3) == 16,
 		       "swig4ada: the Ada record of 'TF_Input' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_3) == 8,
+		       "swig4ada: the Ada record of 'TF_Input' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_3, oper) == 0,
 		       "swig4ada: the member 'oper' of the Ada record of 'TF_Input' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_3, index) == 8,
@@ -4836,6 +5005,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_3, index) == 8,
      typedef TF_Output swig_ada_layout_4;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_4) == 16,
 		       "swig4ada: the Ada record of 'TF_Output' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_4) == 8,
+		       "swig4ada: the Ada record of 'TF_Output' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_4, oper) == 0,
 		       "swig4ada: the member 'oper' of the Ada record of 'TF_Output' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_4, index) == 8,
@@ -4843,6 +5014,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_4, index) == 8,
      typedef TF_AttrMetadata swig_ada_layout_5;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_5) == 32,
 		       "swig4ada: the Ada record of 'TF_AttrMetadata' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_5) == 8,
+		       "swig4ada: the Ada record of 'TF_AttrMetadata' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_5, is_list) == 0,
 		       "swig4ada: the member 'is_list' of the Ada record of 'TF_AttrMetadata' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_5, list_size) == 8,
@@ -4855,6 +5028,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_5, total_size) ==
      typedef TF_WhileParams swig_ada_layout_6;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_6) == 72,
 		       "swig4ada: the Ada record of 'TF_WhileParams' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_6) == 8,
+		       "swig4ada: the Ada record of 'TF_WhileParams' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_6, ninputs) == 0,
 		       "swig4ada: the member 'ninputs' of the Ada record of 'TF_WhileParams' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_6, cond_graph) ==
