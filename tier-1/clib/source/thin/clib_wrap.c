@@ -657,8 +657,10 @@ extern          "C"
 
 #if defined (__cplusplus)
 #define SWIG_ADA_LAYOUT_CHECK(Condition, Message)  static_assert (Condition, Message);
+#define SWIG_ADA_ALIGN_OF(Type)                    alignof (Type)
 #else
 #define SWIG_ADA_LAYOUT_CHECK(Condition, Message)  _Static_assert (Condition, Message);
+#define SWIG_ADA_ALIGN_OF(Type)                    _Alignof (Type)
 #endif
 
 #if defined (__GNUC__)
@@ -675,6 +677,8 @@ extern          "C"
 typedef struct lconv swig_ada_layout_1;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_1) == 96,
 		       "swig4ada: the Ada record of 'struct lconv' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_1) == 8,
+		       "swig4ada: the Ada record of 'struct lconv' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_1, decimal_point)
 		       == 0,
 		       "swig4ada: the member 'decimal_point' of the Ada record of 'struct lconv' is not where its class has it.")
@@ -749,6 +753,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_1, int_n_sign_posn)
      typedef struct timeval swig_ada_layout_2;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_2) == 16,
 		       "swig4ada: the Ada record of 'struct timeval' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_2) == 8,
+		       "swig4ada: the Ada record of 'struct timeval' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_2, tv_sec) == 0,
 		       "swig4ada: the member 'tv_sec' of the Ada record of 'struct timeval' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_2, tv_usec) == 8,

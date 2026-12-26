@@ -36,6 +36,7 @@ package clib is
    SHRT_MIN                        : constant := -32_768;
    SHRT_MAX                        : constant := 32_767;
    USHRT_MAX                       : constant := 65_535;
+   INT_MIN                         : constant := -2_147_483_648;
    INT_MAX                         : constant := 2_147_483_647;
    UINT_MAX : aliased constant Interfaces.C.unsigned      := 4_294_967_295;
    LONG_MAX : aliased constant Interfaces.C.long          := 2_147_483_647;

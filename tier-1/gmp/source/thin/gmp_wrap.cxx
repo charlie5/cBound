@@ -498,7 +498,8 @@ extern          "C"
 
     arg2 = (gmp_randalg_t) a_arg2;
 
-    __gmp_randinit (arg1, arg2, arg3);
+    (*static_cast < void (*)(gmp_randstate_ptr, gmp_randalg_t, ...) >
+     (&__gmp_randinit)) (arg1, arg2, arg3);
 
   }
 
@@ -663,7 +664,13 @@ extern          "C"
 
     arg2 = (char *) a_arg2;
 
-    result = (int) __gmp_asprintf (arg1, (char const *) arg2, arg3);
+    result =
+      (int) (*static_cast <
+	     int (*)(char **, char const *, ...)>(&__gmp_asprintf)) (arg1,
+								     (char
+								      const *)
+								     arg2,
+								     arg3);
     jresult = result;
 
     return jresult;
@@ -679,7 +686,10 @@ extern          "C"
 
     arg1 = (char *) a_arg1;
 
-    result = (int) __gmp_printf ((char const *) arg1, arg2);
+    result =
+      (int) (*static_cast <
+	     int (*)(char const *, ...)>(&__gmp_printf)) ((char const *) arg1,
+							  arg2);
     jresult = result;
 
     return jresult;
@@ -703,8 +713,10 @@ extern          "C"
     arg3 = (char *) a_arg3;
 
     result =
-      (int) __gmp_snprintf (arg1, SWIG_STD_MOVE (*(&arg2)),
-			    (char const *) arg3, arg4);
+      (int) (*static_cast <
+	     int (*)(char *, size_t, char const *,
+		     ...)>(&__gmp_snprintf)) (arg1, SWIG_STD_MOVE (*(&arg2)),
+					      (char const *) arg3, arg4);
     jresult = result;
 
     return jresult;
@@ -723,7 +735,12 @@ extern          "C"
 
     arg2 = (char *) a_arg2;
 
-    result = (int) __gmp_sprintf (arg1, (char const *) arg2, arg3);
+    result =
+      (int) (*static_cast <
+	     int (*)(char *, char const *, ...)>(&__gmp_sprintf)) (arg1,
+								   (char const
+								    *) arg2,
+								   arg3);
     jresult = result;
 
     return jresult;
@@ -739,7 +756,10 @@ extern          "C"
 
     arg1 = (char *) a_arg1;
 
-    result = (int) __gmp_scanf ((char const *) arg1, arg2);
+    result =
+      (int) (*static_cast <
+	     int (*)(char const *, ...)>(&__gmp_scanf)) ((char const *) arg1,
+							 arg2);
     jresult = result;
 
     return jresult;
@@ -759,7 +779,10 @@ extern          "C"
     arg2 = (char *) a_arg2;
 
     result =
-      (int) __gmp_sscanf ((char const *) arg1, (char const *) arg2, arg3);
+      (int) (*static_cast <
+	     int (*)(char const *, char const *,
+		     ...)>(&__gmp_sscanf)) ((char const *) arg1,
+					    (char const *) arg2, arg3);
     jresult = result;
 
     return jresult;
@@ -1136,7 +1159,7 @@ extern          "C"
 
     arg1 = (mpz_ptr) a_arg1;
 
-    __gmpz_clears (arg1, arg2);
+    (*static_cast < void (*)(mpz_ptr, ...) > (&__gmpz_clears)) (arg1, arg2);
 
   }
 
@@ -2083,7 +2106,7 @@ extern          "C"
 
     arg1 = (mpz_ptr) a_arg1;
 
-    __gmpz_inits (arg1, arg2);
+    (*static_cast < void (*)(mpz_ptr, ...) > (&__gmpz_inits)) (arg1, arg2);
 
   }
 
@@ -3364,7 +3387,7 @@ extern          "C"
 
     arg1 = (mpq_ptr) a_arg1;
 
-    __gmpq_clears (arg1, arg2);
+    (*static_cast < void (*)(mpq_ptr, ...) > (&__gmpq_clears)) (arg1, arg2);
 
   }
 
@@ -3591,7 +3614,7 @@ extern          "C"
 
     arg1 = (mpq_ptr) a_arg1;
 
-    __gmpq_inits (arg1, arg2);
+    (*static_cast < void (*)(mpq_ptr, ...) > (&__gmpq_inits)) (arg1, arg2);
 
   }
 
@@ -3890,7 +3913,7 @@ extern          "C"
 
     arg1 = (mpf_ptr) a_arg1;
 
-    __gmpf_clears (arg1, arg2);
+    (*static_cast < void (*)(mpf_ptr, ...) > (&__gmpf_clears)) (arg1, arg2);
 
   }
 
@@ -4333,7 +4356,7 @@ extern          "C"
 
     arg1 = (mpf_ptr) a_arg1;
 
-    __gmpf_inits (arg1, arg2);
+    (*static_cast < void (*)(mpf_ptr, ...) > (&__gmpf_inits)) (arg1, arg2);
 
   }
 
@@ -6558,8 +6581,10 @@ extern          "C"
 
 #if defined (__cplusplus)
 #define SWIG_ADA_LAYOUT_CHECK(Condition, Message)  static_assert (Condition, Message);
+#define SWIG_ADA_ALIGN_OF(Type)                    alignof (Type)
 #else
 #define SWIG_ADA_LAYOUT_CHECK(Condition, Message)  _Static_assert (Condition, Message);
+#define SWIG_ADA_ALIGN_OF(Type)                    _Alignof (Type)
 #endif
 
 #if defined (__GNUC__)
@@ -6576,6 +6601,8 @@ extern          "C"
 typedef __mpz_struct swig_ada_layout_1;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_1) == 16,
 		       "swig4ada: the Ada record of '__mpz_struct' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_1) == 8,
+		       "swig4ada: the Ada record of '__mpz_struct' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_1, _mp_alloc) == 0,
 		       "swig4ada: the member '_mp_alloc' of the Ada record of '__mpz_struct' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_1, _mp_size) == 4,
@@ -6585,6 +6612,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_1, _mp_d) == 8,
      typedef __mpq_struct swig_ada_layout_2;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_2) == 32,
 		       "swig4ada: the Ada record of '__mpq_struct' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_2) == 8,
+		       "swig4ada: the Ada record of '__mpq_struct' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_2, _mp_num) == 0,
 		       "swig4ada: the member '_mp_num' of the Ada record of '__mpq_struct' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_2, _mp_den) == 16,
@@ -6592,6 +6621,8 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_2, _mp_den) == 16,
      typedef __mpf_struct swig_ada_layout_3;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_3) == 24,
 		       "swig4ada: the Ada record of '__mpf_struct' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_3) == 8,
+		       "swig4ada: the Ada record of '__mpf_struct' has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_3, _mp_prec) == 0,
 		       "swig4ada: the member '_mp_prec' of the Ada record of '__mpf_struct' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_3, _mp_size) == 4,
@@ -6600,10 +6631,24 @@ SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_3, _mp_exp) == 8,
 		       "swig4ada: the member '_mp_exp' of the Ada record of '__mpf_struct' is not where its class has it.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_3, _mp_d) == 16,
 		       "swig4ada: the member '_mp_d' of the Ada record of '__mpf_struct' is not where its class has it.")
+     typedef __gmp_randstate_struct swig_ada_layout_4;
+SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_4) == 32,
+		       "swig4ada: the Ada record of '__gmp_randstate_struct' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_4) == 8,
+		       "swig4ada: the Ada record of '__gmp_randstate_struct' has not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_4, _mp_seed) == 0,
+		       "swig4ada: the member '_mp_seed' of the Ada record of '__gmp_randstate_struct' is not where its class has it.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_4, _mp_alg) == 16,
+		       "swig4ada: the member '_mp_alg' of the Ada record of '__gmp_randstate_struct' is not where its class has it.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_4, _mp_algdata) ==
+		       24,
+		       "swig4ada: the member '_mp_algdata' of the Ada record of '__gmp_randstate_struct' is not where its class has it.")
      typedef         decltype (__gmp_randstate_struct::
-			       _mp_algdata) swig_ada_layout_4;
-SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_4) == 8,
+			       _mp_algdata) swig_ada_layout_5;
+SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_5) == 8,
 		       "swig4ada: the Ada record of 'decltype (__gmp_randstate_struct::_mp_algdata)' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_5) == 8,
+		       "swig4ada: the Ada record of 'decltype (__gmp_randstate_struct::_mp_algdata)' has not the alignment of its class.")
 #if defined (__GNUC__) && defined (__cplusplus)
 #pragma GCC diagnostic pop
 #endif

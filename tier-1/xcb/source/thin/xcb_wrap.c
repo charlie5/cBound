@@ -36333,9 +36333,11 @@ extern "C"
 #if defined(__cplusplus)
 #define SWIG_ADA_LAYOUT_CHECK(Condition, Message)                             \
   static_assert (Condition, Message);
+#define SWIG_ADA_ALIGN_OF(Type) alignof (Type)
 #else
 #define SWIG_ADA_LAYOUT_CHECK(Condition, Message)                             \
   _Static_assert (Condition, Message);
+#define SWIG_ADA_ALIGN_OF(Type) _Alignof (Type)
 #endif
 
 #if defined(__GNUC__)
@@ -36354,6 +36356,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_1) == 12,
     "swig4ada: the Ada record of 'xcb_query_extension_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_1) == 4,
+    "swig4ada: the Ada record of 'xcb_query_extension_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_1, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -36390,6 +36396,9 @@ typedef xcb_setup_t swig_ada_layout_2;
 SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_2) == 40,
     "swig4ada: the Ada record of 'xcb_setup_t' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_2) == 4,
+                       "swig4ada: the Ada record of 'xcb_setup_t' has not the "
+                       "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_2, status) == 0,
                        "swig4ada: the member 'status' of the Ada record of "
                        "'xcb_setup_t' is not where its class has it.")
@@ -36469,6 +36478,9 @@ typedef xcb_generic_iterator_t swig_ada_layout_3;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_3) == 16,
                        "swig4ada: the Ada record of 'xcb_generic_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_3) == 8,
+                       "swig4ada: the Ada record of 'xcb_generic_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_3, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -36485,6 +36497,9 @@ typedef xcb_generic_reply_t swig_ada_layout_4;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_4) == 8,
                        "swig4ada: the Ada record of 'xcb_generic_reply_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_4) == 4,
+                       "swig4ada: the Ada record of 'xcb_generic_reply_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_4, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -36502,6 +36517,9 @@ typedef xcb_generic_event_t swig_ada_layout_5;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_5) == 36,
                        "swig4ada: the Ada record of 'xcb_generic_event_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_5) == 4,
+                       "swig4ada: the Ada record of 'xcb_generic_event_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_5, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -36523,6 +36541,9 @@ typedef xcb_raw_generic_event_t swig_ada_layout_6;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_6) == 32,
                        "swig4ada: the Ada record of 'xcb_raw_generic_event_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_6) == 4,
+                       "swig4ada: the Ada record of 'xcb_raw_generic_event_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_6, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -36543,6 +36564,9 @@ typedef xcb_ge_event_t swig_ada_layout_7;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_7) == 36,
                        "swig4ada: the Ada record of 'xcb_ge_event_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_7) == 4,
+                       "swig4ada: the Ada record of 'xcb_ge_event_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_7, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -36573,6 +36597,9 @@ typedef xcb_generic_error_t swig_ada_layout_8;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_8) == 36,
                        "swig4ada: the Ada record of 'xcb_generic_error_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_8) == 4,
+                       "swig4ada: the Ada record of 'xcb_generic_error_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_8, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -36610,6 +36637,9 @@ typedef xcb_void_cookie_t swig_ada_layout_9;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_9) == 4,
                        "swig4ada: the Ada record of 'xcb_void_cookie_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_9) == 4,
+                       "swig4ada: the Ada record of 'xcb_void_cookie_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_9, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_void_cookie_t' is not where its class has it.")
@@ -36617,6 +36647,9 @@ typedef xcb_auth_info_t swig_ada_layout_10;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_10) == 32,
                        "swig4ada: the Ada record of 'xcb_auth_info_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_10) == 8,
+                       "swig4ada: the Ada record of 'xcb_auth_info_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_10, namelen) == 0,
                        "swig4ada: the member 'namelen' of the Ada record of "
                        "'xcb_auth_info_t' is not where its class has it.")
@@ -36633,6 +36666,9 @@ typedef struct xcb_extension_t swig_ada_layout_11;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_11) == 16,
                        "swig4ada: the Ada record of 'struct xcb_extension_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_11) == 8,
+                       "swig4ada: the Ada record of 'struct xcb_extension_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_11, name) == 0,
     "swig4ada: the member 'name' of the Ada record of 'struct "
@@ -36645,6 +36681,9 @@ typedef xcb_char2b_t swig_ada_layout_12;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_12) == 2,
                        "swig4ada: the Ada record of 'xcb_char2b_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_12) == 1,
+                       "swig4ada: the Ada record of 'xcb_char2b_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_12, byte1) == 0,
                        "swig4ada: the member 'byte1' of the Ada record of "
                        "'xcb_char2b_t' is not where its class has it.")
@@ -36655,6 +36694,9 @@ typedef xcb_char2b_iterator_t swig_ada_layout_13;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_13) == 16,
                        "swig4ada: the Ada record of 'xcb_char2b_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_13) == 8,
+                       "swig4ada: the Ada record of 'xcb_char2b_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_13, data) == 0,
     "swig4ada: the member 'data' of the Ada record of 'xcb_char2b_iterator_t' "
@@ -36671,6 +36713,9 @@ typedef xcb_window_iterator_t swig_ada_layout_14;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_14) == 16,
                        "swig4ada: the Ada record of 'xcb_window_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_14) == 8,
+                       "swig4ada: the Ada record of 'xcb_window_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_14, data) == 0,
     "swig4ada: the member 'data' of the Ada record of 'xcb_window_iterator_t' "
@@ -36687,6 +36732,9 @@ typedef xcb_pixmap_iterator_t swig_ada_layout_15;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_15) == 16,
                        "swig4ada: the Ada record of 'xcb_pixmap_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_15) == 8,
+                       "swig4ada: the Ada record of 'xcb_pixmap_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_15, data) == 0,
     "swig4ada: the member 'data' of the Ada record of 'xcb_pixmap_iterator_t' "
@@ -36703,6 +36751,9 @@ typedef xcb_cursor_iterator_t swig_ada_layout_16;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_16) == 16,
                        "swig4ada: the Ada record of 'xcb_cursor_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_16) == 8,
+                       "swig4ada: the Ada record of 'xcb_cursor_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_16, data) == 0,
     "swig4ada: the member 'data' of the Ada record of 'xcb_cursor_iterator_t' "
@@ -36719,6 +36770,9 @@ typedef xcb_font_iterator_t swig_ada_layout_17;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_17) == 16,
                        "swig4ada: the Ada record of 'xcb_font_iterator_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_17) == 8,
+                       "swig4ada: the Ada record of 'xcb_font_iterator_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_17, data) == 0,
                        "swig4ada: the member 'data' of the Ada record of "
                        "'xcb_font_iterator_t' is not where its class has it.")
@@ -36732,6 +36786,9 @@ typedef xcb_gcontext_iterator_t swig_ada_layout_18;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_18) == 16,
                        "swig4ada: the Ada record of 'xcb_gcontext_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_18) == 8,
+                       "swig4ada: the Ada record of 'xcb_gcontext_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_18, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -36748,6 +36805,9 @@ typedef xcb_colormap_iterator_t swig_ada_layout_19;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_19) == 16,
                        "swig4ada: the Ada record of 'xcb_colormap_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_19) == 8,
+                       "swig4ada: the Ada record of 'xcb_colormap_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_19, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -36764,6 +36824,9 @@ typedef xcb_atom_iterator_t swig_ada_layout_20;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_20) == 16,
                        "swig4ada: the Ada record of 'xcb_atom_iterator_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_20) == 8,
+                       "swig4ada: the Ada record of 'xcb_atom_iterator_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_20, data) == 0,
                        "swig4ada: the member 'data' of the Ada record of "
                        "'xcb_atom_iterator_t' is not where its class has it.")
@@ -36777,6 +36840,9 @@ typedef xcb_drawable_iterator_t swig_ada_layout_21;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_21) == 16,
                        "swig4ada: the Ada record of 'xcb_drawable_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_21) == 8,
+                       "swig4ada: the Ada record of 'xcb_drawable_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_21, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -36793,6 +36859,9 @@ typedef xcb_fontable_iterator_t swig_ada_layout_22;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_22) == 16,
                        "swig4ada: the Ada record of 'xcb_fontable_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_22) == 8,
+                       "swig4ada: the Ada record of 'xcb_fontable_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_22, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -36809,6 +36878,9 @@ typedef xcb_bool32_iterator_t swig_ada_layout_23;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_23) == 16,
                        "swig4ada: the Ada record of 'xcb_bool32_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_23) == 8,
+                       "swig4ada: the Ada record of 'xcb_bool32_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_23, data) == 0,
     "swig4ada: the member 'data' of the Ada record of 'xcb_bool32_iterator_t' "
@@ -36825,6 +36897,9 @@ typedef xcb_visualid_iterator_t swig_ada_layout_24;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_24) == 16,
                        "swig4ada: the Ada record of 'xcb_visualid_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_24) == 8,
+                       "swig4ada: the Ada record of 'xcb_visualid_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_24, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -36843,6 +36918,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_timestamp_iterator_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_25) == 8,
+    "swig4ada: the Ada record of 'xcb_timestamp_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_25, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_timestamp_iterator_t' is not where its class has it.")
@@ -36858,6 +36937,9 @@ typedef xcb_keysym_iterator_t swig_ada_layout_26;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_26) == 16,
                        "swig4ada: the Ada record of 'xcb_keysym_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_26) == 8,
+                       "swig4ada: the Ada record of 'xcb_keysym_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_26, data) == 0,
     "swig4ada: the member 'data' of the Ada record of 'xcb_keysym_iterator_t' "
@@ -36874,6 +36956,9 @@ typedef xcb_keycode_iterator_t swig_ada_layout_27;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_27) == 16,
                        "swig4ada: the Ada record of 'xcb_keycode_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_27) == 8,
+                       "swig4ada: the Ada record of 'xcb_keycode_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_27, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -36892,6 +36977,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_keycode32_iterator_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_28) == 8,
+    "swig4ada: the Ada record of 'xcb_keycode32_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_28, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_keycode32_iterator_t' is not where its class has it.")
@@ -36907,6 +36996,9 @@ typedef xcb_button_iterator_t swig_ada_layout_29;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_29) == 16,
                        "swig4ada: the Ada record of 'xcb_button_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_29) == 8,
+                       "swig4ada: the Ada record of 'xcb_button_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_29, data) == 0,
     "swig4ada: the member 'data' of the Ada record of 'xcb_button_iterator_t' "
@@ -36923,6 +37015,9 @@ typedef xcb_point_t swig_ada_layout_30;
 SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_30) == 4,
     "swig4ada: the Ada record of 'xcb_point_t' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_30) == 2,
+                       "swig4ada: the Ada record of 'xcb_point_t' has not the "
+                       "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_30, x) == 0,
                        "swig4ada: the member 'x' of the Ada record of "
                        "'xcb_point_t' is not where its class has it.")
@@ -36933,6 +37028,9 @@ typedef xcb_point_iterator_t swig_ada_layout_31;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_31) == 16,
                        "swig4ada: the Ada record of 'xcb_point_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_31) == 8,
+                       "swig4ada: the Ada record of 'xcb_point_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_31, data) == 0,
                        "swig4ada: the member 'data' of the Ada record of "
                        "'xcb_point_iterator_t' is not where its class has it.")
@@ -36946,6 +37044,9 @@ typedef xcb_rectangle_t swig_ada_layout_32;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_32) == 8,
                        "swig4ada: the Ada record of 'xcb_rectangle_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_32) == 2,
+                       "swig4ada: the Ada record of 'xcb_rectangle_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_32, x) == 0,
                        "swig4ada: the member 'x' of the Ada record of "
                        "'xcb_rectangle_t' is not where its class has it.")
@@ -36964,6 +37065,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_rectangle_iterator_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_33) == 8,
+    "swig4ada: the Ada record of 'xcb_rectangle_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_33, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_rectangle_iterator_t' is not where its class has it.")
@@ -36979,6 +37084,9 @@ typedef xcb_arc_t swig_ada_layout_34;
 SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_34) == 12,
     "swig4ada: the Ada record of 'xcb_arc_t' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_34) == 2,
+                       "swig4ada: the Ada record of 'xcb_arc_t' has not the "
+                       "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_34, x) == 0,
                        "swig4ada: the member 'x' of the Ada record of "
                        "'xcb_arc_t' is not where its class has it.")
@@ -37001,6 +37109,9 @@ typedef xcb_arc_iterator_t swig_ada_layout_35;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_35) == 16,
                        "swig4ada: the Ada record of 'xcb_arc_iterator_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_35) == 8,
+                       "swig4ada: the Ada record of 'xcb_arc_iterator_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_35, data) == 0,
                        "swig4ada: the member 'data' of the Ada record of "
                        "'xcb_arc_iterator_t' is not where its class has it.")
@@ -37014,6 +37125,9 @@ typedef xcb_format_t swig_ada_layout_36;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_36) == 8,
                        "swig4ada: the Ada record of 'xcb_format_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_36) == 1,
+                       "swig4ada: the Ada record of 'xcb_format_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_36, depth) == 0,
                        "swig4ada: the member 'depth' of the Ada record of "
                        "'xcb_format_t' is not where its class has it.")
@@ -37032,6 +37146,9 @@ typedef xcb_format_iterator_t swig_ada_layout_37;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_37) == 16,
                        "swig4ada: the Ada record of 'xcb_format_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_37) == 8,
+                       "swig4ada: the Ada record of 'xcb_format_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_37, data) == 0,
     "swig4ada: the member 'data' of the Ada record of 'xcb_format_iterator_t' "
@@ -37048,6 +37165,9 @@ typedef xcb_visualtype_t swig_ada_layout_38;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_38) == 24,
                        "swig4ada: the Ada record of 'xcb_visualtype_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_38) == 4,
+                       "swig4ada: the Ada record of 'xcb_visualtype_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_38, visual_id) == 0,
                        "swig4ada: the member 'visual_id' of the Ada record of "
                        "'xcb_visualtype_t' is not where its class has it.")
@@ -37082,6 +37202,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_visualtype_iterator_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_39) == 8,
+    "swig4ada: the Ada record of 'xcb_visualtype_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_39, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_visualtype_iterator_t' is not where its class has it.")
@@ -37097,6 +37221,9 @@ typedef xcb_depth_t swig_ada_layout_40;
 SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_40) == 8,
     "swig4ada: the Ada record of 'xcb_depth_t' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_40) == 2,
+                       "swig4ada: the Ada record of 'xcb_depth_t' has not the "
+                       "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_40, depth) == 0,
                        "swig4ada: the member 'depth' of the Ada record of "
                        "'xcb_depth_t' is not where its class has it.")
@@ -37114,6 +37241,9 @@ typedef xcb_depth_iterator_t swig_ada_layout_41;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_41) == 16,
                        "swig4ada: the Ada record of 'xcb_depth_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_41) == 8,
+                       "swig4ada: the Ada record of 'xcb_depth_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_41, data) == 0,
                        "swig4ada: the member 'data' of the Ada record of "
                        "'xcb_depth_iterator_t' is not where its class has it.")
@@ -37127,6 +37257,9 @@ typedef xcb_screen_t swig_ada_layout_42;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_42) == 40,
                        "swig4ada: the Ada record of 'xcb_screen_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_42) == 4,
+                       "swig4ada: the Ada record of 'xcb_screen_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_42, root) == 0,
                        "swig4ada: the member 'root' of the Ada record of "
                        "'xcb_screen_t' is not where its class has it.")
@@ -37194,6 +37327,9 @@ typedef xcb_screen_iterator_t swig_ada_layout_43;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_43) == 16,
                        "swig4ada: the Ada record of 'xcb_screen_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_43) == 8,
+                       "swig4ada: the Ada record of 'xcb_screen_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_43, data) == 0,
     "swig4ada: the member 'data' of the Ada record of 'xcb_screen_iterator_t' "
@@ -37210,6 +37346,9 @@ typedef xcb_setup_request_t swig_ada_layout_44;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_44) == 12,
                        "swig4ada: the Ada record of 'xcb_setup_request_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_44) == 2,
+                       "swig4ada: the Ada record of 'xcb_setup_request_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_44, byte_order) == 0,
     "swig4ada: the member 'byte_order' of the Ada record of "
@@ -37244,6 +37383,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_setup_request_iterator_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_45) == 8,
+    "swig4ada: the Ada record of 'xcb_setup_request_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_45, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_setup_request_iterator_t' is not where its class has it.")
@@ -37259,6 +37402,9 @@ typedef xcb_setup_failed_t swig_ada_layout_46;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_46) == 8,
                        "swig4ada: the Ada record of 'xcb_setup_failed_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_46) == 2,
+                       "swig4ada: the Ada record of 'xcb_setup_failed_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_46, status) == 0,
                        "swig4ada: the member 'status' of the Ada record of "
                        "'xcb_setup_failed_t' is not where its class has it.")
@@ -37283,6 +37429,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_setup_failed_iterator_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_47) == 8,
+    "swig4ada: the Ada record of 'xcb_setup_failed_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_47, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_setup_failed_iterator_t' is not where its class has it.")
@@ -37299,6 +37449,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_48) == 8,
     "swig4ada: the Ada record of 'xcb_setup_authenticate_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_48) == 2,
+    "swig4ada: the Ada record of 'xcb_setup_authenticate_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_48, status) == 0,
     "swig4ada: the member 'status' of the Ada record of "
@@ -37317,6 +37471,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_setup_authenticate_iterator_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_49) == 8,
+    "swig4ada: the Ada record of 'xcb_setup_authenticate_iterator_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_49, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_setup_authenticate_iterator_t' is not where its class has it.")
@@ -37332,6 +37490,9 @@ typedef xcb_setup_iterator_t swig_ada_layout_50;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_50) == 16,
                        "swig4ada: the Ada record of 'xcb_setup_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_50) == 8,
+                       "swig4ada: the Ada record of 'xcb_setup_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_50, data) == 0,
                        "swig4ada: the member 'data' of the Ada record of "
                        "'xcb_setup_iterator_t' is not where its class has it.")
@@ -37345,6 +37506,9 @@ typedef xcb_key_press_event_t swig_ada_layout_51;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_51) == 32,
                        "swig4ada: the Ada record of 'xcb_key_press_event_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_51) == 4,
+                       "swig4ada: the Ada record of 'xcb_key_press_event_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_51, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -37407,6 +37571,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_button_press_event_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_52) == 4,
+    "swig4ada: the Ada record of 'xcb_button_press_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_52, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_button_press_event_t' is not where its class has it.")
@@ -37467,6 +37635,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_53) == 32,
     "swig4ada: the Ada record of 'xcb_motion_notify_event_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_53) == 4,
+    "swig4ada: the Ada record of 'xcb_motion_notify_event_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_53, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -37529,6 +37701,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_enter_notify_event_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_54) == 4,
+    "swig4ada: the Ada record of 'xcb_enter_notify_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_54, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_enter_notify_event_t' is not where its class has it.")
@@ -37588,6 +37764,9 @@ typedef xcb_focus_in_event_t swig_ada_layout_55;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_55) == 12,
                        "swig4ada: the Ada record of 'xcb_focus_in_event_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_55) == 4,
+                       "swig4ada: the Ada record of 'xcb_focus_in_event_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_55, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -37613,6 +37792,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_keymap_notify_event_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_56) == 1,
+    "swig4ada: the Ada record of 'xcb_keymap_notify_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_56, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_keymap_notify_event_t' is not where its class has it.")
@@ -37624,6 +37807,9 @@ typedef xcb_expose_event_t swig_ada_layout_57;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_57) == 20,
                        "swig4ada: the Ada record of 'xcb_expose_event_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_57) == 4,
+                       "swig4ada: the Ada record of 'xcb_expose_event_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_57, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -37660,6 +37846,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_58) == 24,
     "swig4ada: the Ada record of 'xcb_graphics_exposure_event_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_58) == 4,
+    "swig4ada: the Ada record of 'xcb_graphics_exposure_event_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_58, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -37712,6 +37902,9 @@ typedef xcb_no_exposure_event_t swig_ada_layout_59;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_59) == 12,
                        "swig4ada: the Ada record of 'xcb_no_exposure_event_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_59) == 4,
+                       "swig4ada: the Ada record of 'xcb_no_exposure_event_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_59, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -37746,6 +37939,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_visibility_notify_event_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_60) == 4,
+    "swig4ada: the Ada record of 'xcb_visibility_notify_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_60, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_visibility_notify_event_t' is not where its class has it.")
@@ -37774,6 +37971,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_61) == 24,
     "swig4ada: the Ada record of 'xcb_create_notify_event_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_61) == 4,
+    "swig4ada: the Ada record of 'xcb_create_notify_event_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_61, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -37828,6 +38029,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_destroy_notify_event_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_62) == 4,
+    "swig4ada: the Ada record of 'xcb_destroy_notify_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_62, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_destroy_notify_event_t' is not where its class has it.")
@@ -37852,6 +38057,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_63) == 16,
     "swig4ada: the Ada record of 'xcb_unmap_notify_event_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_63) == 4,
+    "swig4ada: the Ada record of 'xcb_unmap_notify_event_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_63, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -37884,6 +38093,9 @@ typedef xcb_map_notify_event_t swig_ada_layout_64;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_64) == 16,
                        "swig4ada: the Ada record of 'xcb_map_notify_event_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_64) == 4,
+                       "swig4ada: the Ada record of 'xcb_map_notify_event_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_64, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -37916,6 +38128,9 @@ typedef xcb_map_request_event_t swig_ada_layout_65;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_65) == 12,
                        "swig4ada: the Ada record of 'xcb_map_request_event_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_65) == 4,
+                       "swig4ada: the Ada record of 'xcb_map_request_event_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_65, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -37941,6 +38156,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_66) == 24,
     "swig4ada: the Ada record of 'xcb_reparent_notify_event_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_66) == 4,
+    "swig4ada: the Ada record of 'xcb_reparent_notify_event_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_66, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -37986,6 +38205,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_67) == 28,
     "swig4ada: the Ada record of 'xcb_configure_notify_event_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_67) == 4,
+    "swig4ada: the Ada record of 'xcb_configure_notify_event_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_67, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -38044,6 +38267,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_configure_request_event_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_68) == 4,
+    "swig4ada: the Ada record of 'xcb_configure_request_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_68, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_configure_request_event_t' is not where its class has it.")
@@ -38097,6 +38324,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_gravity_notify_event_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_69) == 4,
+    "swig4ada: the Ada record of 'xcb_gravity_notify_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_69, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_gravity_notify_event_t' is not where its class has it.")
@@ -38130,6 +38361,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_resize_request_event_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_70) == 4,
+    "swig4ada: the Ada record of 'xcb_resize_request_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_70, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_resize_request_event_t' is not where its class has it.")
@@ -38158,6 +38393,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_71) == 20,
     "swig4ada: the Ada record of 'xcb_circulate_notify_event_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_71) == 4,
+    "swig4ada: the Ada record of 'xcb_circulate_notify_event_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_71, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -38196,6 +38435,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_property_notify_event_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_72) == 4,
+    "swig4ada: the Ada record of 'xcb_property_notify_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_72, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_property_notify_event_t' is not where its class has it.")
@@ -38233,6 +38476,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_selection_clear_event_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_73) == 4,
+    "swig4ada: the Ada record of 'xcb_selection_clear_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_73, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_selection_clear_event_t' is not where its class has it.")
@@ -38261,6 +38508,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_74) == 28,
     "swig4ada: the Ada record of 'xcb_selection_request_event_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_74) == 4,
+    "swig4ada: the Ada record of 'xcb_selection_request_event_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_74, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -38303,6 +38554,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_selection_notify_event_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_75) == 4,
+    "swig4ada: the Ada record of 'xcb_selection_notify_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_75, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_selection_notify_event_t' is not where its class has it.")
@@ -38340,6 +38595,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_colormap_notify_event_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_76) == 4,
+    "swig4ada: the Ada record of 'xcb_colormap_notify_event_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_76, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_colormap_notify_event_t' is not where its class has it.")
@@ -38376,11 +38635,19 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_77) == 20,
     "swig4ada: the Ada record of 'xcb_client_message_data_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_77) == 4,
+    "swig4ada: the Ada record of 'xcb_client_message_data_t' has not the "
+    "alignment of its class.")
 typedef xcb_client_message_data_iterator_t swig_ada_layout_78;
 SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_78) == 16,
     "swig4ada: the Ada record of 'xcb_client_message_data_iterator_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_78) == 8,
+    "swig4ada: the Ada record of 'xcb_client_message_data_iterator_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_78, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -38398,6 +38665,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_79) == 32,
     "swig4ada: the Ada record of 'xcb_client_message_event_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_79) == 4,
+    "swig4ada: the Ada record of 'xcb_client_message_event_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_79, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -38427,6 +38698,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_80) == 8,
     "swig4ada: the Ada record of 'xcb_mapping_notify_event_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_80) == 2,
+    "swig4ada: the Ada record of 'xcb_mapping_notify_event_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_80, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -38459,6 +38734,9 @@ typedef xcb_ge_generic_event_t swig_ada_layout_81;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_81) == 36,
                        "swig4ada: the Ada record of 'xcb_ge_generic_event_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_81) == 4,
+                       "swig4ada: the Ada record of 'xcb_ge_generic_event_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_81, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -38491,6 +38769,9 @@ typedef xcb_request_error_t swig_ada_layout_82;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_82) == 12,
                        "swig4ada: the Ada record of 'xcb_request_error_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_82) == 4,
+                       "swig4ada: the Ada record of 'xcb_request_error_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_82, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -38520,6 +38801,9 @@ typedef xcb_value_error_t swig_ada_layout_83;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_83) == 12,
                        "swig4ada: the Ada record of 'xcb_value_error_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_83) == 4,
+                       "swig4ada: the Ada record of 'xcb_value_error_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_83, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -38550,6 +38834,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_84) == 60,
     "swig4ada: the Ada record of 'xcb_create_window_value_list_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_84) == 4,
+    "swig4ada: the Ada record of 'xcb_create_window_value_list_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_84, background_pixmap) == 0,
     "swig4ada: the member 'background_pixmap' of the Ada record of "
@@ -38616,6 +38904,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_create_window_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_85) == 4,
+    "swig4ada: the Ada record of 'xcb_create_window_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_85, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_create_window_request_t' is not where its class has it.")
@@ -38672,6 +38964,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_86) == 60,
     "swig4ada: the Ada record of 'xcb_change_window_attributes_value_list_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_86) == 4,
+    "swig4ada: the Ada record of 'xcb_change_window_attributes_value_list_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_86,
                                            background_pixmap)
                            == 0,
@@ -38754,6 +39050,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_change_window_attributes_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_87) == 4,
+    "swig4ada: the Ada record of 'xcb_change_window_attributes_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_87, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_change_window_attributes_request_t' is not where its class has it.")
@@ -38779,6 +39079,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_window_attributes_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_88) == 4,
+    "swig4ada: the Ada record of 'xcb_get_window_attributes_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_88, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_window_attributes_cookie_t' is not where its class has it.")
@@ -38787,6 +39091,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_89) == 8,
     "swig4ada: the Ada record of 'xcb_get_window_attributes_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_89) == 4,
+    "swig4ada: the Ada record of 'xcb_get_window_attributes_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_89, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -38808,6 +39116,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_90) == 44,
     "swig4ada: the Ada record of 'xcb_get_window_attributes_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_90) == 4,
+    "swig4ada: the Ada record of 'xcb_get_window_attributes_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_90, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -38890,6 +39202,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_destroy_window_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_91) == 4,
+    "swig4ada: the Ada record of 'xcb_destroy_window_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_91, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_destroy_window_request_t' is not where its class has it.")
@@ -38910,6 +39226,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_92) == 8,
     "swig4ada: the Ada record of 'xcb_destroy_subwindows_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_92) == 4,
+    "swig4ada: the Ada record of 'xcb_destroy_subwindows_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_92, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -38932,6 +39252,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_change_save_set_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_93) == 4,
+    "swig4ada: the Ada record of 'xcb_change_save_set_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_93, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_change_save_set_request_t' is not where its class has it.")
@@ -38952,6 +39276,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_94) == 16,
     "swig4ada: the Ada record of 'xcb_reparent_window_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_94) == 4,
+    "swig4ada: the Ada record of 'xcb_reparent_window_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_94, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -38986,6 +39314,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_map_window_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_95) == 4,
+    "swig4ada: the Ada record of 'xcb_map_window_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_95, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_map_window_request_t' is not where its class has it.")
@@ -39006,6 +39338,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_96) == 8,
     "swig4ada: the Ada record of 'xcb_map_subwindows_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_96) == 4,
+    "swig4ada: the Ada record of 'xcb_map_subwindows_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_96, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39028,6 +39364,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_unmap_window_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_97) == 4,
+    "swig4ada: the Ada record of 'xcb_unmap_window_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_97, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_unmap_window_request_t' is not where its class has it.")
@@ -39049,6 +39389,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_unmap_subwindows_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_98) == 4,
+    "swig4ada: the Ada record of 'xcb_unmap_subwindows_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_98, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_unmap_subwindows_request_t' is not where its class has it.")
@@ -39069,6 +39413,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_99) == 28,
     "swig4ada: the Ada record of 'xcb_configure_window_value_list_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_99) == 4,
+    "swig4ada: the Ada record of 'xcb_configure_window_value_list_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_99, x) == 0,
     "swig4ada: the member 'x' of the Ada record of "
@@ -39103,6 +39451,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_configure_window_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_100) == 4,
+    "swig4ada: the Ada record of 'xcb_configure_window_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_100, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_configure_window_request_t' is not where its class has it.")
@@ -39132,6 +39484,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_circulate_window_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_101) == 4,
+    "swig4ada: the Ada record of 'xcb_circulate_window_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_101, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_circulate_window_request_t' is not where its class has it.")
@@ -39153,6 +39509,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_geometry_cookie_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_102) == 4,
+    "swig4ada: the Ada record of 'xcb_get_geometry_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_102, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_geometry_cookie_t' is not where its class has it.")
@@ -39161,6 +39521,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_103) == 8,
     "swig4ada: the Ada record of 'xcb_get_geometry_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_103) == 4,
+    "swig4ada: the Ada record of 'xcb_get_geometry_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_103, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39182,6 +39546,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_104) == 24,
     "swig4ada: the Ada record of 'xcb_get_geometry_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_104) == 4,
+    "swig4ada: the Ada record of 'xcb_get_geometry_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_104, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -39230,6 +39598,9 @@ typedef xcb_query_tree_cookie_t swig_ada_layout_105;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_105) == 4,
                        "swig4ada: the Ada record of 'xcb_query_tree_cookie_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_105) == 4,
+                       "swig4ada: the Ada record of 'xcb_query_tree_cookie_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_105, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
@@ -39239,6 +39610,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_106) == 8,
     "swig4ada: the Ada record of 'xcb_query_tree_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_106) == 4,
+    "swig4ada: the Ada record of 'xcb_query_tree_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_106, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39259,6 +39634,9 @@ typedef xcb_query_tree_reply_t swig_ada_layout_107;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_107) == 32,
                        "swig4ada: the Ada record of 'xcb_query_tree_reply_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_107) == 4,
+                       "swig4ada: the Ada record of 'xcb_query_tree_reply_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_107, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -39297,6 +39675,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_intern_atom_cookie_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_108) == 4,
+    "swig4ada: the Ada record of 'xcb_intern_atom_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_108, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_intern_atom_cookie_t' is not where its class has it.")
@@ -39305,6 +39687,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_109) == 8,
     "swig4ada: the Ada record of 'xcb_intern_atom_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_109) == 2,
+    "swig4ada: the Ada record of 'xcb_intern_atom_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_109, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39329,6 +39715,9 @@ typedef xcb_intern_atom_reply_t swig_ada_layout_110;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_110) == 12,
                        "swig4ada: the Ada record of 'xcb_intern_atom_reply_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_110) == 4,
+                       "swig4ada: the Ada record of 'xcb_intern_atom_reply_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_110, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -39355,6 +39744,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_atom_name_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_111) == 4,
+    "swig4ada: the Ada record of 'xcb_get_atom_name_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_111, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_atom_name_cookie_t' is not where its class has it.")
@@ -39363,6 +39756,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_112) == 8,
     "swig4ada: the Ada record of 'xcb_get_atom_name_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_112) == 4,
+    "swig4ada: the Ada record of 'xcb_get_atom_name_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_112, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39384,6 +39781,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_113) == 32,
     "swig4ada: the Ada record of 'xcb_get_atom_name_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_113) == 4,
+    "swig4ada: the Ada record of 'xcb_get_atom_name_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_113, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -39413,6 +39814,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_114) == 24,
     "swig4ada: the Ada record of 'xcb_change_property_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_114) == 4,
+    "swig4ada: the Ada record of 'xcb_change_property_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_114, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39455,6 +39860,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_delete_property_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_115) == 4,
+    "swig4ada: the Ada record of 'xcb_delete_property_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_115, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_delete_property_request_t' is not where its class has it.")
@@ -39480,6 +39889,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_property_cookie_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_116) == 4,
+    "swig4ada: the Ada record of 'xcb_get_property_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_116, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_property_cookie_t' is not where its class has it.")
@@ -39488,6 +39901,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_117) == 24,
     "swig4ada: the Ada record of 'xcb_get_property_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_117) == 4,
+    "swig4ada: the Ada record of 'xcb_get_property_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_117, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39526,6 +39943,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_property_reply_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_118) == 4,
+    "swig4ada: the Ada record of 'xcb_get_property_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_118, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_get_property_reply_t' is not where its class has it.")
@@ -39563,6 +39984,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_list_properties_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_119) == 4,
+    "swig4ada: the Ada record of 'xcb_list_properties_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_119, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_list_properties_cookie_t' is not where its class has it.")
@@ -39571,6 +39996,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_120) == 8,
     "swig4ada: the Ada record of 'xcb_list_properties_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_120) == 4,
+    "swig4ada: the Ada record of 'xcb_list_properties_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_120, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39592,6 +40021,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_121) == 32,
     "swig4ada: the Ada record of 'xcb_list_properties_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_121) == 4,
+    "swig4ada: the Ada record of 'xcb_list_properties_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_121, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -39622,6 +40055,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_set_selection_owner_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_122) == 4,
+    "swig4ada: the Ada record of 'xcb_set_selection_owner_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_122, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_set_selection_owner_request_t' is not where its class has it.")
@@ -39651,6 +40088,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_selection_owner_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_123) == 4,
+    "swig4ada: the Ada record of 'xcb_get_selection_owner_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_123, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_selection_owner_cookie_t' is not where its class has it.")
@@ -39659,6 +40100,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_124) == 8,
     "swig4ada: the Ada record of 'xcb_get_selection_owner_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_124) == 4,
+    "swig4ada: the Ada record of 'xcb_get_selection_owner_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_124, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39680,6 +40125,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_125) == 12,
     "swig4ada: the Ada record of 'xcb_get_selection_owner_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_125) == 4,
+    "swig4ada: the Ada record of 'xcb_get_selection_owner_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_125, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -39705,6 +40154,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_126) == 24,
     "swig4ada: the Ada record of 'xcb_convert_selection_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_126) == 4,
+    "swig4ada: the Ada record of 'xcb_convert_selection_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_126, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39743,6 +40196,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_send_event_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_127) == 4,
+    "swig4ada: the Ada record of 'xcb_send_event_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_127, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_send_event_request_t' is not where its class has it.")
@@ -39772,6 +40229,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_grab_pointer_cookie_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_128) == 4,
+    "swig4ada: the Ada record of 'xcb_grab_pointer_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_128, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_grab_pointer_cookie_t' is not where its class has it.")
@@ -39780,6 +40241,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_129) == 24,
     "swig4ada: the Ada record of 'xcb_grab_pointer_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_129) == 4,
+    "swig4ada: the Ada record of 'xcb_grab_pointer_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_129, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39826,6 +40291,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_grab_pointer_reply_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_130) == 4,
+    "swig4ada: the Ada record of 'xcb_grab_pointer_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_130, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_grab_pointer_reply_t' is not where its class has it.")
@@ -39847,6 +40316,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_ungrab_pointer_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_131) == 4,
+    "swig4ada: the Ada record of 'xcb_ungrab_pointer_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_131, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_ungrab_pointer_request_t' is not where its class has it.")
@@ -39867,6 +40340,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_132) == 24,
     "swig4ada: the Ada record of 'xcb_grab_button_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_132) == 4,
+    "swig4ada: the Ada record of 'xcb_grab_button_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_132, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -39921,6 +40398,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_ungrab_button_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_133) == 4,
+    "swig4ada: the Ada record of 'xcb_ungrab_button_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_133, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_ungrab_button_request_t' is not where its class has it.")
@@ -39949,6 +40430,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_134) == 16,
     "swig4ada: the Ada record of 'xcb_change_active_pointer_grab_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_134) == 4,
+    "swig4ada: the Ada record of 'xcb_change_active_pointer_grab_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_134, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -39985,6 +40470,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_grab_keyboard_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_135) == 4,
+    "swig4ada: the Ada record of 'xcb_grab_keyboard_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_135, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_grab_keyboard_cookie_t' is not where its class has it.")
@@ -39993,6 +40482,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_136) == 16,
     "swig4ada: the Ada record of 'xcb_grab_keyboard_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_136) == 4,
+    "swig4ada: the Ada record of 'xcb_grab_keyboard_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_136, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40031,6 +40524,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_grab_keyboard_reply_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_137) == 4,
+    "swig4ada: the Ada record of 'xcb_grab_keyboard_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_137, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_grab_keyboard_reply_t' is not where its class has it.")
@@ -40052,6 +40549,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_ungrab_keyboard_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_138) == 4,
+    "swig4ada: the Ada record of 'xcb_ungrab_keyboard_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_138, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_ungrab_keyboard_request_t' is not where its class has it.")
@@ -40071,6 +40572,9 @@ typedef xcb_grab_key_request_t swig_ada_layout_139;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_139) == 16,
                        "swig4ada: the Ada record of 'xcb_grab_key_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_139) == 4,
+                       "swig4ada: the Ada record of 'xcb_grab_key_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_139, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40113,6 +40617,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_ungrab_key_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_140) == 4,
+    "swig4ada: the Ada record of 'xcb_ungrab_key_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_140, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_ungrab_key_request_t' is not where its class has it.")
@@ -40142,6 +40650,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_allow_events_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_141) == 4,
+    "swig4ada: the Ada record of 'xcb_allow_events_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_141, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_allow_events_request_t' is not where its class has it.")
@@ -40163,6 +40675,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_grab_server_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_142) == 2,
+    "swig4ada: the Ada record of 'xcb_grab_server_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_142, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_grab_server_request_t' is not where its class has it.")
@@ -40179,6 +40695,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_143) == 4,
     "swig4ada: the Ada record of 'xcb_ungrab_server_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_143) == 2,
+    "swig4ada: the Ada record of 'xcb_ungrab_server_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_143, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40197,6 +40717,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_query_pointer_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_144) == 4,
+    "swig4ada: the Ada record of 'xcb_query_pointer_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_144, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_query_pointer_cookie_t' is not where its class has it.")
@@ -40205,6 +40729,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_145) == 8,
     "swig4ada: the Ada record of 'xcb_query_pointer_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_145) == 4,
+    "swig4ada: the Ada record of 'xcb_query_pointer_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_145, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40226,6 +40754,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_146) == 28,
     "swig4ada: the Ada record of 'xcb_query_pointer_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_146) == 4,
+    "swig4ada: the Ada record of 'xcb_query_pointer_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_146, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -40278,6 +40810,9 @@ typedef xcb_timecoord_t swig_ada_layout_147;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_147) == 8,
                        "swig4ada: the Ada record of 'xcb_timecoord_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_147) == 4,
+                       "swig4ada: the Ada record of 'xcb_timecoord_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_147, time) == 0,
                        "swig4ada: the member 'time' of the Ada record of "
                        "'xcb_timecoord_t' is not where its class has it.")
@@ -40292,6 +40827,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_148) == 16,
     "swig4ada: the Ada record of 'xcb_timecoord_iterator_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_148) == 8,
+    "swig4ada: the Ada record of 'xcb_timecoord_iterator_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_148, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -40310,6 +40849,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_motion_events_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_149) == 4,
+    "swig4ada: the Ada record of 'xcb_get_motion_events_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_149, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_motion_events_cookie_t' is not where its class has it.")
@@ -40318,6 +40861,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_150) == 16,
     "swig4ada: the Ada record of 'xcb_get_motion_events_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_150) == 4,
+    "swig4ada: the Ada record of 'xcb_get_motion_events_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_150, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40348,6 +40895,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_motion_events_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_151) == 4,
+    "swig4ada: the Ada record of 'xcb_get_motion_events_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_151, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_get_motion_events_reply_t' is not where its class has it.")
@@ -40377,6 +40928,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_translate_coordinates_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_152) == 4,
+    "swig4ada: the Ada record of 'xcb_translate_coordinates_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_152, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_translate_coordinates_cookie_t' is not where its class has it.")
@@ -40385,6 +40940,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_153) == 16,
     "swig4ada: the Ada record of 'xcb_translate_coordinates_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_153) == 4,
+    "swig4ada: the Ada record of 'xcb_translate_coordinates_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_153, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40419,6 +40978,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_translate_coordinates_reply_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_154) == 4,
+    "swig4ada: the Ada record of 'xcb_translate_coordinates_reply_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_154, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_translate_coordinates_reply_t' is not where its class has it.")
@@ -40451,6 +41014,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_155) == 24,
     "swig4ada: the Ada record of 'xcb_warp_pointer_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_155) == 4,
+    "swig4ada: the Ada record of 'xcb_warp_pointer_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_155, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40501,6 +41068,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_set_input_focus_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_156) == 4,
+    "swig4ada: the Ada record of 'xcb_set_input_focus_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_156, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_set_input_focus_request_t' is not where its class has it.")
@@ -40526,6 +41097,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_input_focus_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_157) == 4,
+    "swig4ada: the Ada record of 'xcb_get_input_focus_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_157, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_input_focus_cookie_t' is not where its class has it.")
@@ -40534,6 +41109,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_158) == 4,
     "swig4ada: the Ada record of 'xcb_get_input_focus_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_158) == 2,
+    "swig4ada: the Ada record of 'xcb_get_input_focus_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_158, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40551,6 +41130,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_159) == 12,
     "swig4ada: the Ada record of 'xcb_get_input_focus_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_159) == 4,
+    "swig4ada: the Ada record of 'xcb_get_input_focus_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_159, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -40577,6 +41160,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_query_keymap_cookie_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_160) == 4,
+    "swig4ada: the Ada record of 'xcb_query_keymap_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_160, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_query_keymap_cookie_t' is not where its class has it.")
@@ -40585,6 +41172,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_161) == 4,
     "swig4ada: the Ada record of 'xcb_query_keymap_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_161) == 2,
+    "swig4ada: the Ada record of 'xcb_query_keymap_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_161, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40602,6 +41193,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_162) == 40,
     "swig4ada: the Ada record of 'xcb_query_keymap_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_162) == 4,
+    "swig4ada: the Ada record of 'xcb_query_keymap_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_162, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -40626,6 +41221,9 @@ typedef xcb_open_font_request_t swig_ada_layout_163;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_163) == 12,
                        "swig4ada: the Ada record of 'xcb_open_font_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_163) == 4,
+                       "swig4ada: the Ada record of 'xcb_open_font_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_163, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40656,6 +41254,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_close_font_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_164) == 4,
+    "swig4ada: the Ada record of 'xcb_close_font_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_164, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_close_font_request_t' is not where its class has it.")
@@ -40675,6 +41277,9 @@ typedef xcb_fontprop_t swig_ada_layout_165;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_165) == 8,
                        "swig4ada: the Ada record of 'xcb_fontprop_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_165) == 4,
+                       "swig4ada: the Ada record of 'xcb_fontprop_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_165, name) == 0,
                        "swig4ada: the member 'name' of the Ada record of "
                        "'xcb_fontprop_t' is not where its class has it.")
@@ -40685,6 +41290,9 @@ typedef xcb_fontprop_iterator_t swig_ada_layout_166;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_166) == 16,
                        "swig4ada: the Ada record of 'xcb_fontprop_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_166) == 8,
+                       "swig4ada: the Ada record of 'xcb_fontprop_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_166, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -40701,6 +41309,9 @@ typedef xcb_charinfo_t swig_ada_layout_167;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_167) == 12,
                        "swig4ada: the Ada record of 'xcb_charinfo_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_167) == 2,
+                       "swig4ada: the Ada record of 'xcb_charinfo_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_167, left_side_bearing) == 0,
     "swig4ada: the member 'left_side_bearing' of the Ada record of "
@@ -40727,6 +41338,9 @@ typedef xcb_charinfo_iterator_t swig_ada_layout_168;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_168) == 16,
                        "swig4ada: the Ada record of 'xcb_charinfo_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_168) == 8,
+                       "swig4ada: the Ada record of 'xcb_charinfo_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_168, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -40743,6 +41357,9 @@ typedef xcb_query_font_cookie_t swig_ada_layout_169;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_169) == 4,
                        "swig4ada: the Ada record of 'xcb_query_font_cookie_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_169) == 4,
+                       "swig4ada: the Ada record of 'xcb_query_font_cookie_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_169, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
@@ -40752,6 +41369,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_170) == 8,
     "swig4ada: the Ada record of 'xcb_query_font_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_170) == 4,
+    "swig4ada: the Ada record of 'xcb_query_font_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_170, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40772,6 +41393,9 @@ typedef xcb_query_font_reply_t swig_ada_layout_171;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_171) == 60,
                        "swig4ada: the Ada record of 'xcb_query_font_reply_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_171) == 4,
+                       "swig4ada: the Ada record of 'xcb_query_font_reply_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_171, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -40854,6 +41478,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_query_text_extents_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_172) == 4,
+    "swig4ada: the Ada record of 'xcb_query_text_extents_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_172, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_query_text_extents_cookie_t' is not where its class has it.")
@@ -40862,6 +41490,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_173) == 8,
     "swig4ada: the Ada record of 'xcb_query_text_extents_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_173) == 4,
+    "swig4ada: the Ada record of 'xcb_query_text_extents_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_173, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40883,6 +41515,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_174) == 28,
     "swig4ada: the Ada record of 'xcb_query_text_extents_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_174) == 4,
+    "swig4ada: the Ada record of 'xcb_query_text_extents_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_174, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -40931,6 +41567,9 @@ typedef xcb_str_t swig_ada_layout_175;
 SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_175) == 1,
     "swig4ada: the Ada record of 'xcb_str_t' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_175) == 1,
+                       "swig4ada: the Ada record of 'xcb_str_t' has not the "
+                       "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_175, name_len) == 0,
                        "swig4ada: the member 'name_len' of the Ada record of "
                        "'xcb_str_t' is not where its class has it.")
@@ -40938,6 +41577,9 @@ typedef xcb_str_iterator_t swig_ada_layout_176;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_176) == 16,
                        "swig4ada: the Ada record of 'xcb_str_iterator_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_176) == 8,
+                       "swig4ada: the Ada record of 'xcb_str_iterator_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_176, data) == 0,
                        "swig4ada: the member 'data' of the Ada record of "
                        "'xcb_str_iterator_t' is not where its class has it.")
@@ -40951,6 +41593,9 @@ typedef xcb_list_fonts_cookie_t swig_ada_layout_177;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_177) == 4,
                        "swig4ada: the Ada record of 'xcb_list_fonts_cookie_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_177) == 4,
+                       "swig4ada: the Ada record of 'xcb_list_fonts_cookie_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_177, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
@@ -40960,6 +41605,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_178) == 8,
     "swig4ada: the Ada record of 'xcb_list_fonts_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_178) == 2,
+    "swig4ada: the Ada record of 'xcb_list_fonts_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_178, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -40984,6 +41633,9 @@ typedef xcb_list_fonts_reply_t swig_ada_layout_179;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_179) == 32,
                        "swig4ada: the Ada record of 'xcb_list_fonts_reply_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_179) == 4,
+                       "swig4ada: the Ada record of 'xcb_list_fonts_reply_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_179, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -41014,6 +41666,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_list_fonts_with_info_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_180) == 4,
+    "swig4ada: the Ada record of 'xcb_list_fonts_with_info_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_180, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_list_fonts_with_info_cookie_t' is not where its class has it.")
@@ -41022,6 +41678,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_181) == 8,
     "swig4ada: the Ada record of 'xcb_list_fonts_with_info_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_181) == 2,
+    "swig4ada: the Ada record of 'xcb_list_fonts_with_info_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_181, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41047,6 +41707,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_182) == 60,
     "swig4ada: the Ada record of 'xcb_list_fonts_with_info_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_182) == 4,
+    "swig4ada: the Ada record of 'xcb_list_fonts_with_info_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_182, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -41129,6 +41793,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_set_font_path_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_183) == 2,
+    "swig4ada: the Ada record of 'xcb_set_font_path_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_183, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_set_font_path_request_t' is not where its class has it.")
@@ -41154,6 +41822,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_font_path_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_184) == 4,
+    "swig4ada: the Ada record of 'xcb_get_font_path_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_184, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_font_path_cookie_t' is not where its class has it.")
@@ -41162,6 +41834,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_185) == 4,
     "swig4ada: the Ada record of 'xcb_get_font_path_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_185) == 2,
+    "swig4ada: the Ada record of 'xcb_get_font_path_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_185, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41179,6 +41855,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_186) == 32,
     "swig4ada: the Ada record of 'xcb_get_font_path_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_186) == 4,
+    "swig4ada: the Ada record of 'xcb_get_font_path_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_186, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -41208,6 +41888,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_187) == 16,
     "swig4ada: the Ada record of 'xcb_create_pixmap_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_187) == 4,
+    "swig4ada: the Ada record of 'xcb_create_pixmap_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_187, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41242,6 +41926,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_free_pixmap_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_188) == 4,
+    "swig4ada: the Ada record of 'xcb_free_pixmap_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_188, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_free_pixmap_request_t' is not where its class has it.")
@@ -41262,6 +41950,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_189) == 92,
     "swig4ada: the Ada record of 'xcb_create_gc_value_list_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_189) == 4,
+    "swig4ada: the Ada record of 'xcb_create_gc_value_list_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_189, function) == 0,
     "swig4ada: the member 'function' of the Ada record of "
@@ -41358,6 +42050,9 @@ typedef xcb_create_gc_request_t swig_ada_layout_190;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_190) == 16,
                        "swig4ada: the Ada record of 'xcb_create_gc_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_190) == 4,
+                       "swig4ada: the Ada record of 'xcb_create_gc_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_190, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41387,6 +42082,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_191) == 92,
     "swig4ada: the Ada record of 'xcb_change_gc_value_list_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_191) == 4,
+    "swig4ada: the Ada record of 'xcb_change_gc_value_list_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_191, function) == 0,
     "swig4ada: the member 'function' of the Ada record of "
@@ -41483,6 +42182,9 @@ typedef xcb_change_gc_request_t swig_ada_layout_192;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_192) == 12,
                        "swig4ada: the Ada record of 'xcb_change_gc_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_192) == 4,
+                       "swig4ada: the Ada record of 'xcb_change_gc_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_192, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41507,6 +42209,9 @@ typedef xcb_copy_gc_request_t swig_ada_layout_193;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_193) == 16,
                        "swig4ada: the Ada record of 'xcb_copy_gc_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_193) == 4,
+                       "swig4ada: the Ada record of 'xcb_copy_gc_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_193, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41537,6 +42242,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_set_dashes_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_194) == 4,
+    "swig4ada: the Ada record of 'xcb_set_dashes_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_194, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_set_dashes_request_t' is not where its class has it.")
@@ -41566,6 +42275,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_set_clip_rectangles_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_195) == 4,
+    "swig4ada: the Ada record of 'xcb_set_clip_rectangles_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_195, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_set_clip_rectangles_request_t' is not where its class has it.")
@@ -41593,6 +42306,9 @@ typedef xcb_free_gc_request_t swig_ada_layout_196;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_196) == 8,
                        "swig4ada: the Ada record of 'xcb_free_gc_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_196) == 4,
+                       "swig4ada: the Ada record of 'xcb_free_gc_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_196, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41614,6 +42330,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_197) == 16,
     "swig4ada: the Ada record of 'xcb_clear_area_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_197) == 4,
+    "swig4ada: the Ada record of 'xcb_clear_area_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_197, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41650,6 +42370,9 @@ typedef xcb_copy_area_request_t swig_ada_layout_198;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_198) == 28,
                        "swig4ada: the Ada record of 'xcb_copy_area_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_198) == 4,
+                       "swig4ada: the Ada record of 'xcb_copy_area_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_198, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41703,6 +42426,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_199) == 32,
     "swig4ada: the Ada record of 'xcb_copy_plane_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_199) == 4,
+    "swig4ada: the Ada record of 'xcb_copy_plane_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_199, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41761,6 +42488,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_poly_point_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_200) == 4,
+    "swig4ada: the Ada record of 'xcb_poly_point_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_200, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_poly_point_request_t' is not where its class has it.")
@@ -41784,6 +42515,9 @@ typedef xcb_poly_line_request_t swig_ada_layout_201;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_201) == 12,
                        "swig4ada: the Ada record of 'xcb_poly_line_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_201) == 4,
+                       "swig4ada: the Ada record of 'xcb_poly_line_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_201, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41808,6 +42542,9 @@ typedef xcb_segment_t swig_ada_layout_202;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_202) == 8,
                        "swig4ada: the Ada record of 'xcb_segment_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_202) == 2,
+                       "swig4ada: the Ada record of 'xcb_segment_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_202, x1) == 0,
                        "swig4ada: the member 'x1' of the Ada record of "
                        "'xcb_segment_t' is not where its class has it.")
@@ -41824,6 +42561,9 @@ typedef xcb_segment_iterator_t swig_ada_layout_203;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_203) == 16,
                        "swig4ada: the Ada record of 'xcb_segment_iterator_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_203) == 8,
+                       "swig4ada: the Ada record of 'xcb_segment_iterator_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_203, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -41841,6 +42581,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_204) == 12,
     "swig4ada: the Ada record of 'xcb_poly_segment_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_204) == 4,
+    "swig4ada: the Ada record of 'xcb_poly_segment_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_204, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41867,6 +42611,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_poly_rectangle_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_205) == 4,
+    "swig4ada: the Ada record of 'xcb_poly_rectangle_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_205, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_poly_rectangle_request_t' is not where its class has it.")
@@ -41890,6 +42638,9 @@ typedef xcb_poly_arc_request_t swig_ada_layout_206;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_206) == 12,
                        "swig4ada: the Ada record of 'xcb_poly_arc_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_206) == 4,
+                       "swig4ada: the Ada record of 'xcb_poly_arc_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_206, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41914,6 +42665,9 @@ typedef xcb_fill_poly_request_t swig_ada_layout_207;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_207) == 16,
                        "swig4ada: the Ada record of 'xcb_fill_poly_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_207) == 4,
+                       "swig4ada: the Ada record of 'xcb_fill_poly_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_207, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -41952,6 +42706,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_poly_fill_rectangle_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_208) == 4,
+    "swig4ada: the Ada record of 'xcb_poly_fill_rectangle_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_208, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_poly_fill_rectangle_request_t' is not where its class has it.")
@@ -41977,6 +42735,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_poly_fill_arc_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_209) == 4,
+    "swig4ada: the Ada record of 'xcb_poly_fill_arc_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_209, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_poly_fill_arc_request_t' is not where its class has it.")
@@ -42000,6 +42762,9 @@ typedef xcb_put_image_request_t swig_ada_layout_210;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_210) == 24,
                        "swig4ada: the Ada record of 'xcb_put_image_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_210) == 4,
+                       "swig4ada: the Ada record of 'xcb_put_image_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_210, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42052,6 +42817,9 @@ typedef xcb_get_image_cookie_t swig_ada_layout_211;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_211) == 4,
                        "swig4ada: the Ada record of 'xcb_get_image_cookie_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_211) == 4,
+                       "swig4ada: the Ada record of 'xcb_get_image_cookie_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_211, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
@@ -42060,6 +42828,9 @@ typedef xcb_get_image_request_t swig_ada_layout_212;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_212) == 20,
                        "swig4ada: the Ada record of 'xcb_get_image_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_212) == 4,
+                       "swig4ada: the Ada record of 'xcb_get_image_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_212, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42100,6 +42871,9 @@ typedef xcb_get_image_reply_t swig_ada_layout_213;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_213) == 32,
                        "swig4ada: the Ada record of 'xcb_get_image_reply_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_213) == 4,
+                       "swig4ada: the Ada record of 'xcb_get_image_reply_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_213, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -42129,6 +42903,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_214) == 16,
     "swig4ada: the Ada record of 'xcb_poly_text_8_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_214) == 4,
+    "swig4ada: the Ada record of 'xcb_poly_text_8_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_214, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42163,6 +42941,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_poly_text_16_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_215) == 4,
+    "swig4ada: the Ada record of 'xcb_poly_text_16_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_215, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_poly_text_16_request_t' is not where its class has it.")
@@ -42195,6 +42977,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_216) == 16,
     "swig4ada: the Ada record of 'xcb_image_text_8_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_216) == 4,
+    "swig4ada: the Ada record of 'xcb_image_text_8_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_216, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42229,6 +43015,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_image_text_16_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_217) == 4,
+    "swig4ada: the Ada record of 'xcb_image_text_16_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_217, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_image_text_16_request_t' is not where its class has it.")
@@ -42262,6 +43052,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_create_colormap_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_218) == 4,
+    "swig4ada: the Ada record of 'xcb_create_colormap_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_218, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_create_colormap_request_t' is not where its class has it.")
@@ -42291,6 +43085,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_free_colormap_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_219) == 4,
+    "swig4ada: the Ada record of 'xcb_free_colormap_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_219, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_free_colormap_request_t' is not where its class has it.")
@@ -42311,6 +43109,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_220) == 12,
     "swig4ada: the Ada record of 'xcb_copy_colormap_and_free_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_220) == 4,
+    "swig4ada: the Ada record of 'xcb_copy_colormap_and_free_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_220, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42337,6 +43139,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_install_colormap_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_221) == 4,
+    "swig4ada: the Ada record of 'xcb_install_colormap_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_221, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_install_colormap_request_t' is not where its class has it.")
@@ -42357,6 +43163,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_222) == 8,
     "swig4ada: the Ada record of 'xcb_uninstall_colormap_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_222) == 4,
+    "swig4ada: the Ada record of 'xcb_uninstall_colormap_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_222, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42379,6 +43189,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_list_installed_colormaps_cookie_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_223) == 4,
+    "swig4ada: the Ada record of 'xcb_list_installed_colormaps_cookie_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_223, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_list_installed_colormaps_cookie_t' is not where its class has it.")
@@ -42387,6 +43201,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_224) == 8,
     "swig4ada: the Ada record of 'xcb_list_installed_colormaps_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_224) == 4,
+    "swig4ada: the Ada record of 'xcb_list_installed_colormaps_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_224, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42408,6 +43226,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_225) == 32,
     "swig4ada: the Ada record of 'xcb_list_installed_colormaps_reply_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_225) == 4,
+    "swig4ada: the Ada record of 'xcb_list_installed_colormaps_reply_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_225, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -42438,6 +43260,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_alloc_color_cookie_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_226) == 4,
+    "swig4ada: the Ada record of 'xcb_alloc_color_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_226, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_alloc_color_cookie_t' is not where its class has it.")
@@ -42446,6 +43272,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_227) == 16,
     "swig4ada: the Ada record of 'xcb_alloc_color_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_227) == 4,
+    "swig4ada: the Ada record of 'xcb_alloc_color_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_227, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42482,6 +43312,9 @@ typedef xcb_alloc_color_reply_t swig_ada_layout_228;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_228) == 20,
                        "swig4ada: the Ada record of 'xcb_alloc_color_reply_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_228) == 4,
+                       "swig4ada: the Ada record of 'xcb_alloc_color_reply_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_228, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -42524,6 +43357,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_alloc_named_color_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_229) == 4,
+    "swig4ada: the Ada record of 'xcb_alloc_named_color_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_229, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_alloc_named_color_cookie_t' is not where its class has it.")
@@ -42532,6 +43369,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_230) == 12,
     "swig4ada: the Ada record of 'xcb_alloc_named_color_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_230) == 4,
+    "swig4ada: the Ada record of 'xcb_alloc_named_color_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_230, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42561,6 +43402,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_231) == 24,
     "swig4ada: the Ada record of 'xcb_alloc_named_color_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_231) == 4,
+    "swig4ada: the Ada record of 'xcb_alloc_named_color_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_231, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -42611,6 +43456,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_alloc_color_cells_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_232) == 4,
+    "swig4ada: the Ada record of 'xcb_alloc_color_cells_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_232, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_alloc_color_cells_cookie_t' is not where its class has it.")
@@ -42619,6 +43468,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_233) == 12,
     "swig4ada: the Ada record of 'xcb_alloc_color_cells_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_233) == 4,
+    "swig4ada: the Ada record of 'xcb_alloc_color_cells_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_233, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42648,6 +43501,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_234) == 32,
     "swig4ada: the Ada record of 'xcb_alloc_color_cells_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_234) == 4,
+    "swig4ada: the Ada record of 'xcb_alloc_color_cells_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_234, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -42682,6 +43539,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_alloc_color_planes_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_235) == 4,
+    "swig4ada: the Ada record of 'xcb_alloc_color_planes_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_235, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_alloc_color_planes_cookie_t' is not where its class has it.")
@@ -42690,6 +43551,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_236) == 16,
     "swig4ada: the Ada record of 'xcb_alloc_color_planes_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_236) == 4,
+    "swig4ada: the Ada record of 'xcb_alloc_color_planes_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_236, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42727,6 +43592,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_237) == 32,
     "swig4ada: the Ada record of 'xcb_alloc_color_planes_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_237) == 4,
+    "swig4ada: the Ada record of 'xcb_alloc_color_planes_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_237, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -42773,6 +43642,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_free_colors_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_238) == 4,
+    "swig4ada: the Ada record of 'xcb_free_colors_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_238, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_free_colors_request_t' is not where its class has it.")
@@ -42796,6 +43669,9 @@ typedef xcb_coloritem_t swig_ada_layout_239;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_239) == 12,
                        "swig4ada: the Ada record of 'xcb_coloritem_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_239) == 4,
+                       "swig4ada: the Ada record of 'xcb_coloritem_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_239, pixel) == 0,
                        "swig4ada: the member 'pixel' of the Ada record of "
                        "'xcb_coloritem_t' is not where its class has it.")
@@ -42820,6 +43696,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_coloritem_iterator_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_240) == 8,
+    "swig4ada: the Ada record of 'xcb_coloritem_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_240, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_coloritem_iterator_t' is not where its class has it.")
@@ -42836,6 +43716,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_241) == 8,
     "swig4ada: the Ada record of 'xcb_store_colors_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_241) == 4,
+    "swig4ada: the Ada record of 'xcb_store_colors_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_241, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42857,6 +43741,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_242) == 16,
     "swig4ada: the Ada record of 'xcb_store_named_color_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_242) == 4,
+    "swig4ada: the Ada record of 'xcb_store_named_color_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_242, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42889,6 +43777,9 @@ typedef xcb_rgb_t swig_ada_layout_243;
 SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_243) == 8,
     "swig4ada: the Ada record of 'xcb_rgb_t' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_243) == 2,
+                       "swig4ada: the Ada record of 'xcb_rgb_t' has not the "
+                       "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_243, red) == 0,
                        "swig4ada: the member 'red' of the Ada record of "
                        "'xcb_rgb_t' is not where its class has it.")
@@ -42905,6 +43796,9 @@ typedef xcb_rgb_iterator_t swig_ada_layout_244;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_244) == 16,
                        "swig4ada: the Ada record of 'xcb_rgb_iterator_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_244) == 8,
+                       "swig4ada: the Ada record of 'xcb_rgb_iterator_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_244, data) == 0,
                        "swig4ada: the member 'data' of the Ada record of "
                        "'xcb_rgb_iterator_t' is not where its class has it.")
@@ -42920,6 +43814,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_query_colors_cookie_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_245) == 4,
+    "swig4ada: the Ada record of 'xcb_query_colors_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_245, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_query_colors_cookie_t' is not where its class has it.")
@@ -42928,6 +43826,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_246) == 8,
     "swig4ada: the Ada record of 'xcb_query_colors_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_246) == 4,
+    "swig4ada: the Ada record of 'xcb_query_colors_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_246, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -42949,6 +43851,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_247) == 32,
     "swig4ada: the Ada record of 'xcb_query_colors_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_247) == 4,
+    "swig4ada: the Ada record of 'xcb_query_colors_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_247, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -42979,6 +43885,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_lookup_color_cookie_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_248) == 4,
+    "swig4ada: the Ada record of 'xcb_lookup_color_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_248, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_lookup_color_cookie_t' is not where its class has it.")
@@ -42987,6 +43897,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_249) == 12,
     "swig4ada: the Ada record of 'xcb_lookup_color_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_249) == 4,
+    "swig4ada: the Ada record of 'xcb_lookup_color_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_249, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43016,6 +43930,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_250) == 20,
     "swig4ada: the Ada record of 'xcb_lookup_color_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_250) == 4,
+    "swig4ada: the Ada record of 'xcb_lookup_color_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_250, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -43061,6 +43979,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_251) == 32,
     "swig4ada: the Ada record of 'xcb_create_cursor_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_251) == 4,
+    "swig4ada: the Ada record of 'xcb_create_cursor_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_251, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43123,6 +44045,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_create_glyph_cursor_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_252) == 4,
+    "swig4ada: the Ada record of 'xcb_create_glyph_cursor_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_252, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_create_glyph_cursor_request_t' is not where its class has it.")
@@ -43184,6 +44110,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_free_cursor_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_253) == 4,
+    "swig4ada: the Ada record of 'xcb_free_cursor_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_253, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_free_cursor_request_t' is not where its class has it.")
@@ -43204,6 +44134,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_254) == 20,
     "swig4ada: the Ada record of 'xcb_recolor_cursor_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_254) == 4,
+    "swig4ada: the Ada record of 'xcb_recolor_cursor_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_254, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43250,6 +44184,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_query_best_size_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_255) == 4,
+    "swig4ada: the Ada record of 'xcb_query_best_size_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_255, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_query_best_size_cookie_t' is not where its class has it.")
@@ -43258,6 +44196,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_256) == 12,
     "swig4ada: the Ada record of 'xcb_query_best_size_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_256) == 4,
+    "swig4ada: the Ada record of 'xcb_query_best_size_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_256, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43288,6 +44230,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_query_best_size_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_257) == 4,
+    "swig4ada: the Ada record of 'xcb_query_best_size_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_257, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_query_best_size_reply_t' is not where its class has it.")
@@ -43317,6 +44263,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_query_extension_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_258) == 4,
+    "swig4ada: the Ada record of 'xcb_query_extension_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_258, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_query_extension_cookie_t' is not where its class has it.")
@@ -43325,6 +44275,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_259) == 8,
     "swig4ada: the Ada record of 'xcb_query_extension_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_259) == 2,
+    "swig4ada: the Ada record of 'xcb_query_extension_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_259, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43351,6 +44305,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_list_extensions_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_260) == 4,
+    "swig4ada: the Ada record of 'xcb_list_extensions_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_260, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_list_extensions_cookie_t' is not where its class has it.")
@@ -43359,6 +44317,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_261) == 4,
     "swig4ada: the Ada record of 'xcb_list_extensions_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_261) == 2,
+    "swig4ada: the Ada record of 'xcb_list_extensions_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_261, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43376,6 +44338,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_262) == 32,
     "swig4ada: the Ada record of 'xcb_list_extensions_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_262) == 4,
+    "swig4ada: the Ada record of 'xcb_list_extensions_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_262, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -43401,6 +44367,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_263) == 8,
     "swig4ada: the Ada record of 'xcb_change_keyboard_mapping_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_263) == 2,
+    "swig4ada: the Ada record of 'xcb_change_keyboard_mapping_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_263, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43431,6 +44401,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_keyboard_mapping_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_264) == 4,
+    "swig4ada: the Ada record of 'xcb_get_keyboard_mapping_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_264, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_keyboard_mapping_cookie_t' is not where its class has it.")
@@ -43439,6 +44413,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_265) == 6,
     "swig4ada: the Ada record of 'xcb_get_keyboard_mapping_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_265) == 2,
+    "swig4ada: the Ada record of 'xcb_get_keyboard_mapping_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_265, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43465,6 +44443,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_keyboard_mapping_reply_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_266) == 4,
+    "swig4ada: the Ada record of 'xcb_get_keyboard_mapping_reply_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_266, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_get_keyboard_mapping_reply_t' is not where its class has it.")
@@ -43489,6 +44471,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_267) == 32,
     "swig4ada: the Ada record of 'xcb_change_keyboard_control_value_list_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_267) == 4,
+    "swig4ada: the Ada record of 'xcb_change_keyboard_control_value_list_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_267,
                                            key_click_percent)
                            == 0,
@@ -43535,6 +44521,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_change_keyboard_control_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_268) == 4,
+    "swig4ada: the Ada record of 'xcb_change_keyboard_control_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_268, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_change_keyboard_control_request_t' is not where its class has it.")
@@ -43556,6 +44546,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_keyboard_control_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_269) == 4,
+    "swig4ada: the Ada record of 'xcb_get_keyboard_control_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_269, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_keyboard_control_cookie_t' is not where its class has it.")
@@ -43564,6 +44558,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_270) == 4,
     "swig4ada: the Ada record of 'xcb_get_keyboard_control_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_270) == 2,
+    "swig4ada: the Ada record of 'xcb_get_keyboard_control_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_270, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43581,6 +44579,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_271) == 52,
     "swig4ada: the Ada record of 'xcb_get_keyboard_control_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_271) == 4,
+    "swig4ada: the Ada record of 'xcb_get_keyboard_control_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_271, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -43629,6 +44631,9 @@ typedef xcb_bell_request_t swig_ada_layout_272;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_272) == 4,
                        "swig4ada: the Ada record of 'xcb_bell_request_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_272) == 2,
+                       "swig4ada: the Ada record of 'xcb_bell_request_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_272, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43644,6 +44649,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_273) == 12,
     "swig4ada: the Ada record of 'xcb_change_pointer_control_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_273) == 2,
+    "swig4ada: the Ada record of 'xcb_change_pointer_control_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_273, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43682,6 +44691,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_pointer_control_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_274) == 4,
+    "swig4ada: the Ada record of 'xcb_get_pointer_control_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_274, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_pointer_control_cookie_t' is not where its class has it.")
@@ -43690,6 +44703,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_275) == 4,
     "swig4ada: the Ada record of 'xcb_get_pointer_control_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_275) == 2,
+    "swig4ada: the Ada record of 'xcb_get_pointer_control_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_275, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43707,6 +44724,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_276) == 32,
     "swig4ada: the Ada record of 'xcb_get_pointer_control_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_276) == 4,
+    "swig4ada: the Ada record of 'xcb_get_pointer_control_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_276, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -43745,6 +44766,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_set_screen_saver_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_277) == 2,
+    "swig4ada: the Ada record of 'xcb_set_screen_saver_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_277, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_set_screen_saver_request_t' is not where its class has it.")
@@ -43778,6 +44803,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_screen_saver_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_278) == 4,
+    "swig4ada: the Ada record of 'xcb_get_screen_saver_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_278, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_screen_saver_cookie_t' is not where its class has it.")
@@ -43786,6 +44815,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_279) == 4,
     "swig4ada: the Ada record of 'xcb_get_screen_saver_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_279) == 2,
+    "swig4ada: the Ada record of 'xcb_get_screen_saver_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_279, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43803,6 +44836,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_280) == 32,
     "swig4ada: the Ada record of 'xcb_get_screen_saver_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_280) == 4,
+    "swig4ada: the Ada record of 'xcb_get_screen_saver_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_280, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -43845,6 +44882,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_change_hosts_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_281) == 2,
+    "swig4ada: the Ada record of 'xcb_change_hosts_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_281, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_change_hosts_request_t' is not where its class has it.")
@@ -43872,6 +44913,9 @@ typedef xcb_host_t swig_ada_layout_282;
 SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_282) == 4,
     "swig4ada: the Ada record of 'xcb_host_t' has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_282) == 2,
+                       "swig4ada: the Ada record of 'xcb_host_t' has not the "
+                       "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_282, family) == 0,
                        "swig4ada: the member 'family' of the Ada record of "
                        "'xcb_host_t' is not where its class has it.")
@@ -43886,6 +44930,9 @@ typedef xcb_host_iterator_t swig_ada_layout_283;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_283) == 16,
                        "swig4ada: the Ada record of 'xcb_host_iterator_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_283) == 8,
+                       "swig4ada: the Ada record of 'xcb_host_iterator_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_283, data) == 0,
                        "swig4ada: the member 'data' of the Ada record of "
                        "'xcb_host_iterator_t' is not where its class has it.")
@@ -43899,6 +44946,9 @@ typedef xcb_list_hosts_cookie_t swig_ada_layout_284;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_284) == 4,
                        "swig4ada: the Ada record of 'xcb_list_hosts_cookie_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_284) == 4,
+                       "swig4ada: the Ada record of 'xcb_list_hosts_cookie_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_284, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
@@ -43908,6 +44958,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_285) == 4,
     "swig4ada: the Ada record of 'xcb_list_hosts_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_285) == 2,
+    "swig4ada: the Ada record of 'xcb_list_hosts_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_285, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -43924,6 +44978,9 @@ typedef xcb_list_hosts_reply_t swig_ada_layout_286;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_286) == 32,
                        "swig4ada: the Ada record of 'xcb_list_hosts_reply_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_286) == 4,
+                       "swig4ada: the Ada record of 'xcb_list_hosts_reply_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_286, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -43954,6 +45011,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_set_access_control_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_287) == 2,
+    "swig4ada: the Ada record of 'xcb_set_access_control_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_287, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_set_access_control_request_t' is not where its class has it.")
@@ -43971,6 +45032,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_set_close_down_mode_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_288) == 2,
+    "swig4ada: the Ada record of 'xcb_set_close_down_mode_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_288, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_set_close_down_mode_request_t' is not where its class has it.")
@@ -43987,6 +45052,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_289) == 8,
     "swig4ada: the Ada record of 'xcb_kill_client_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_289) == 4,
+    "swig4ada: the Ada record of 'xcb_kill_client_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_289, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -44008,6 +45077,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_290) == 12,
     "swig4ada: the Ada record of 'xcb_rotate_properties_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_290) == 4,
+    "swig4ada: the Ada record of 'xcb_rotate_properties_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_290, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -44038,6 +45111,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_force_screen_saver_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_291) == 2,
+    "swig4ada: the Ada record of 'xcb_force_screen_saver_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_291, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_force_screen_saver_request_t' is not where its class has it.")
@@ -44055,6 +45132,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_set_pointer_mapping_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_292) == 4,
+    "swig4ada: the Ada record of 'xcb_set_pointer_mapping_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_292, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_set_pointer_mapping_cookie_t' is not where its class has it.")
@@ -44063,6 +45144,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_293) == 4,
     "swig4ada: the Ada record of 'xcb_set_pointer_mapping_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_293) == 2,
+    "swig4ada: the Ada record of 'xcb_set_pointer_mapping_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_293, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -44080,6 +45165,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_294) == 8,
     "swig4ada: the Ada record of 'xcb_set_pointer_mapping_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_294) == 4,
+    "swig4ada: the Ada record of 'xcb_set_pointer_mapping_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_294, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -44102,6 +45191,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_pointer_mapping_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_295) == 4,
+    "swig4ada: the Ada record of 'xcb_get_pointer_mapping_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_295, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_pointer_mapping_cookie_t' is not where its class has it.")
@@ -44110,6 +45203,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_296) == 4,
     "swig4ada: the Ada record of 'xcb_get_pointer_mapping_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_296) == 2,
+    "swig4ada: the Ada record of 'xcb_get_pointer_mapping_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_296, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -44127,6 +45224,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_297) == 32,
     "swig4ada: the Ada record of 'xcb_get_pointer_mapping_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_297) == 4,
+    "swig4ada: the Ada record of 'xcb_get_pointer_mapping_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_297, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -44153,6 +45254,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_set_modifier_mapping_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_298) == 4,
+    "swig4ada: the Ada record of 'xcb_set_modifier_mapping_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_298, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_set_modifier_mapping_cookie_t' is not where its class has it.")
@@ -44161,6 +45266,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_299) == 4,
     "swig4ada: the Ada record of 'xcb_set_modifier_mapping_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_299) == 2,
+    "swig4ada: the Ada record of 'xcb_set_modifier_mapping_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_299, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -44178,6 +45287,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_300) == 8,
     "swig4ada: the Ada record of 'xcb_set_modifier_mapping_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_300) == 4,
+    "swig4ada: the Ada record of 'xcb_set_modifier_mapping_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_300, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -44200,6 +45313,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_get_modifier_mapping_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_301) == 4,
+    "swig4ada: the Ada record of 'xcb_get_modifier_mapping_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_301, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_get_modifier_mapping_cookie_t' is not where its class has it.")
@@ -44208,6 +45325,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_302) == 4,
     "swig4ada: the Ada record of 'xcb_get_modifier_mapping_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_302) == 2,
+    "swig4ada: the Ada record of 'xcb_get_modifier_mapping_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_302, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -44225,6 +45346,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_303) == 32,
     "swig4ada: the Ada record of 'xcb_get_modifier_mapping_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_303) == 4,
+    "swig4ada: the Ada record of 'xcb_get_modifier_mapping_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_303, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -44251,6 +45376,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_no_operation_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_304) == 2,
+    "swig4ada: the Ada record of 'xcb_no_operation_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_304, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_no_operation_request_t' is not where its class has it.")
@@ -44268,6 +45397,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_big_requests_enable_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_305) == 4,
+    "swig4ada: the Ada record of 'xcb_big_requests_enable_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_305, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_big_requests_enable_cookie_t' is not where its class has it.")
@@ -44276,6 +45409,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_306) == 4,
     "swig4ada: the Ada record of 'xcb_big_requests_enable_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_306) == 2,
+    "swig4ada: the Ada record of 'xcb_big_requests_enable_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_306, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -44293,6 +45430,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_307) == 12,
     "swig4ada: the Ada record of 'xcb_big_requests_enable_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_307) == 4,
+    "swig4ada: the Ada record of 'xcb_big_requests_enable_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_307, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -44319,6 +45460,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_glyph_iterator_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_308) == 8,
+    "swig4ada: the Ada record of 'xcb_render_glyph_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_308, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_glyph_iterator_t' is not where its class has it.")
@@ -44335,6 +45480,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_309) == 16,
     "swig4ada: the Ada record of 'xcb_render_glyphset_iterator_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_309) == 8,
+    "swig4ada: the Ada record of 'xcb_render_glyphset_iterator_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_309, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -44353,6 +45502,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_picture_iterator_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_310) == 8,
+    "swig4ada: the Ada record of 'xcb_render_picture_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_310, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_picture_iterator_t' is not where its class has it.")
@@ -44369,6 +45522,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_311) == 16,
     "swig4ada: the Ada record of 'xcb_render_pictformat_iterator_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_311) == 8,
+    "swig4ada: the Ada record of 'xcb_render_pictformat_iterator_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_311, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -44387,6 +45544,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_fixed_iterator_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_312) == 8,
+    "swig4ada: the Ada record of 'xcb_render_fixed_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_312, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_fixed_iterator_t' is not where its class has it.")
@@ -44403,6 +45564,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_313) == 12,
     "swig4ada: the Ada record of 'xcb_render_pict_format_error_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_313) == 4,
+    "swig4ada: the Ada record of 'xcb_render_pict_format_error_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_313, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -44433,6 +45598,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_picture_error_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_314) == 4,
+    "swig4ada: the Ada record of 'xcb_render_picture_error_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_314, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_render_picture_error_t' is not where its class has it.")
@@ -44461,6 +45630,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_315) == 12,
     "swig4ada: the Ada record of 'xcb_render_pict_op_error_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_315) == 4,
+    "swig4ada: the Ada record of 'xcb_render_pict_op_error_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_315, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -44491,6 +45664,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_glyph_set_error_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_316) == 4,
+    "swig4ada: the Ada record of 'xcb_render_glyph_set_error_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_316, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_render_glyph_set_error_t' is not where its class has it.")
@@ -44520,6 +45697,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_glyph_error_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_317) == 4,
+    "swig4ada: the Ada record of 'xcb_render_glyph_error_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_317, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_render_glyph_error_t' is not where its class has it.")
@@ -44548,6 +45729,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_318) == 16,
     "swig4ada: the Ada record of 'xcb_render_directformat_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_318) == 2,
+    "swig4ada: the Ada record of 'xcb_render_directformat_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_318, red_shift) == 0,
     "swig4ada: the member 'red_shift' of the Ada record of "
@@ -44586,6 +45771,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_directformat_iterator_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_319) == 8,
+    "swig4ada: the Ada record of 'xcb_render_directformat_iterator_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_319, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_directformat_iterator_t' is not where its class has it.")
@@ -44602,6 +45791,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_320) == 28,
     "swig4ada: the Ada record of 'xcb_render_pictforminfo_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_320) == 4,
+    "swig4ada: the Ada record of 'xcb_render_pictforminfo_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_320, id) == 0,
     "swig4ada: the member 'id' of the Ada record of "
@@ -44632,6 +45825,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_pictforminfo_iterator_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_321) == 8,
+    "swig4ada: the Ada record of 'xcb_render_pictforminfo_iterator_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_321, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_pictforminfo_iterator_t' is not where its class has it.")
@@ -44647,6 +45844,9 @@ typedef xcb_render_pictvisual_t swig_ada_layout_322;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_322) == 8,
                        "swig4ada: the Ada record of 'xcb_render_pictvisual_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_322) == 4,
+                       "swig4ada: the Ada record of 'xcb_render_pictvisual_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_322, visual) == 0,
     "swig4ada: the member 'visual' of the Ada record of "
@@ -44660,6 +45860,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_323) == 16,
     "swig4ada: the Ada record of 'xcb_render_pictvisual_iterator_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_323) == 8,
+    "swig4ada: the Ada record of 'xcb_render_pictvisual_iterator_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_323, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -44676,6 +45880,9 @@ typedef xcb_render_pictdepth_t swig_ada_layout_324;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_324) == 8,
                        "swig4ada: the Ada record of 'xcb_render_pictdepth_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_324) == 2,
+                       "swig4ada: the Ada record of 'xcb_render_pictdepth_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_324, depth) == 0,
     "swig4ada: the member 'depth' of the Ada record of "
@@ -44698,6 +45905,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_pictdepth_iterator_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_325) == 8,
+    "swig4ada: the Ada record of 'xcb_render_pictdepth_iterator_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_325, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_pictdepth_iterator_t' is not where its class has it.")
@@ -44713,6 +45924,9 @@ typedef xcb_render_pictscreen_t swig_ada_layout_326;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_326) == 8,
                        "swig4ada: the Ada record of 'xcb_render_pictscreen_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_326) == 4,
+                       "swig4ada: the Ada record of 'xcb_render_pictscreen_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_326, num_depths) == 0,
     "swig4ada: the member 'num_depths' of the Ada record of "
@@ -44726,6 +45940,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_327) == 16,
     "swig4ada: the Ada record of 'xcb_render_pictscreen_iterator_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_327) == 8,
+    "swig4ada: the Ada record of 'xcb_render_pictscreen_iterator_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_327, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -44742,6 +45960,9 @@ typedef xcb_render_indexvalue_t swig_ada_layout_328;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_328) == 12,
                        "swig4ada: the Ada record of 'xcb_render_indexvalue_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_328) == 4,
+                       "swig4ada: the Ada record of 'xcb_render_indexvalue_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_328, pixel) == 0,
     "swig4ada: the member 'pixel' of the Ada record of "
@@ -44768,6 +45989,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_indexvalue_iterator_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_329) == 8,
+    "swig4ada: the Ada record of 'xcb_render_indexvalue_iterator_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_329, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_indexvalue_iterator_t' is not where its class has it.")
@@ -44783,6 +46008,9 @@ typedef xcb_render_color_t swig_ada_layout_330;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_330) == 8,
                        "swig4ada: the Ada record of 'xcb_render_color_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_330) == 2,
+                       "swig4ada: the Ada record of 'xcb_render_color_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_330, red) == 0,
                        "swig4ada: the member 'red' of the Ada record of "
                        "'xcb_render_color_t' is not where its class has it.")
@@ -44801,6 +46029,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_color_iterator_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_331) == 8,
+    "swig4ada: the Ada record of 'xcb_render_color_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_331, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_color_iterator_t' is not where its class has it.")
@@ -44816,6 +46048,9 @@ typedef xcb_render_pointfix_t swig_ada_layout_332;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_332) == 8,
                        "swig4ada: the Ada record of 'xcb_render_pointfix_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_332) == 4,
+                       "swig4ada: the Ada record of 'xcb_render_pointfix_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_332, x) == 0,
     "swig4ada: the member 'x' of the Ada record of 'xcb_render_pointfix_t' is "
@@ -44829,6 +46064,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_333) == 16,
     "swig4ada: the Ada record of 'xcb_render_pointfix_iterator_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_333) == 8,
+    "swig4ada: the Ada record of 'xcb_render_pointfix_iterator_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_333, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -44845,6 +46084,9 @@ typedef xcb_render_linefix_t swig_ada_layout_334;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_334) == 16,
                        "swig4ada: the Ada record of 'xcb_render_linefix_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_334) == 4,
+                       "swig4ada: the Ada record of 'xcb_render_linefix_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_334, p1) == 0,
                        "swig4ada: the member 'p1' of the Ada record of "
                        "'xcb_render_linefix_t' is not where its class has it.")
@@ -44856,6 +46098,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_335) == 16,
     "swig4ada: the Ada record of 'xcb_render_linefix_iterator_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_335) == 8,
+    "swig4ada: the Ada record of 'xcb_render_linefix_iterator_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_335, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -44872,6 +46118,9 @@ typedef xcb_render_triangle_t swig_ada_layout_336;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_336) == 24,
                        "swig4ada: the Ada record of 'xcb_render_triangle_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_336) == 4,
+                       "swig4ada: the Ada record of 'xcb_render_triangle_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_336, p1) == 0,
     "swig4ada: the member 'p1' of the Ada record of 'xcb_render_triangle_t' "
@@ -44890,6 +46139,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_triangle_iterator_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_337) == 8,
+    "swig4ada: the Ada record of 'xcb_render_triangle_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_337, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_triangle_iterator_t' is not where its class has it.")
@@ -44905,6 +46158,9 @@ typedef xcb_render_trapezoid_t swig_ada_layout_338;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_338) == 40,
                        "swig4ada: the Ada record of 'xcb_render_trapezoid_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_338) == 4,
+                       "swig4ada: the Ada record of 'xcb_render_trapezoid_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_338, top) == 0,
     "swig4ada: the member 'top' of the Ada record of 'xcb_render_trapezoid_t' "
@@ -44927,6 +46183,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_trapezoid_iterator_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_339) == 8,
+    "swig4ada: the Ada record of 'xcb_render_trapezoid_iterator_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_339, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_trapezoid_iterator_t' is not where its class has it.")
@@ -44942,6 +46202,9 @@ typedef xcb_render_glyphinfo_t swig_ada_layout_340;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_340) == 12,
                        "swig4ada: the Ada record of 'xcb_render_glyphinfo_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_340) == 2,
+                       "swig4ada: the Ada record of 'xcb_render_glyphinfo_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_340, width) == 0,
     "swig4ada: the member 'width' of the Ada record of "
@@ -44972,6 +46235,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_glyphinfo_iterator_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_341) == 8,
+    "swig4ada: the Ada record of 'xcb_render_glyphinfo_iterator_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_341, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_glyphinfo_iterator_t' is not where its class has it.")
@@ -44989,6 +46256,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_query_version_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_342) == 4,
+    "swig4ada: the Ada record of 'xcb_render_query_version_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_342, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_render_query_version_cookie_t' is not where its class has it.")
@@ -44997,6 +46268,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_343) == 12,
     "swig4ada: the Ada record of 'xcb_render_query_version_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_343) == 4,
+    "swig4ada: the Ada record of 'xcb_render_query_version_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_343, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -45022,6 +46297,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_344) == 32,
     "swig4ada: the Ada record of 'xcb_render_query_version_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_344) == 4,
+    "swig4ada: the Ada record of 'xcb_render_query_version_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_344, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -45056,6 +46335,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_query_pict_formats_cookie_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_345) == 4,
+    "swig4ada: the Ada record of 'xcb_render_query_pict_formats_cookie_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_345, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_render_query_pict_formats_cookie_t' is not where its class has it.")
@@ -45064,6 +46347,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_346) == 4,
     "swig4ada: the Ada record of 'xcb_render_query_pict_formats_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_346) == 2,
+    "swig4ada: the Ada record of 'xcb_render_query_pict_formats_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_346, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -45081,6 +46368,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_347) == 32,
     "swig4ada: the Ada record of 'xcb_render_query_pict_formats_reply_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_347) == 4,
+    "swig4ada: the Ada record of 'xcb_render_query_pict_formats_reply_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_347, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -45126,6 +46417,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_348) == 4,
                        "swig4ada: the Ada record of "
                        "'xcb_render_query_pict_index_values_cookie_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_348) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_render_query_pict_index_values_cookie_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_348, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_render_query_pict_index_values_cookie_t' is not "
@@ -45135,6 +46430,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_349) == 8,
                        "swig4ada: the Ada record of "
                        "'xcb_render_query_pict_index_values_request_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_349) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_render_query_pict_index_values_request_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_349, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -45158,6 +46457,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_350) == 32,
     "swig4ada: the Ada record of 'xcb_render_query_pict_index_values_reply_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_350) == 4,
+    "swig4ada: the Ada record of 'xcb_render_query_pict_index_values_reply_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_350, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -45189,6 +46492,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_351) == 52,
     "swig4ada: the Ada record of 'xcb_render_create_picture_value_list_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_351) == 4,
+    "swig4ada: the Ada record of 'xcb_render_create_picture_value_list_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_351, repeat) == 0,
     "swig4ada: the member 'repeat' of the Ada record of "
@@ -45247,6 +46554,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_create_picture_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_352) == 4,
+    "swig4ada: the Ada record of 'xcb_render_create_picture_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_352, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_create_picture_request_t' is not where its class has it.")
@@ -45279,6 +46590,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_353) == 52,
     "swig4ada: the Ada record of 'xcb_render_change_picture_value_list_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_353) == 4,
+    "swig4ada: the Ada record of 'xcb_render_change_picture_value_list_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_353, repeat) == 0,
     "swig4ada: the member 'repeat' of the Ada record of "
@@ -45337,6 +46652,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_change_picture_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_354) == 4,
+    "swig4ada: the Ada record of 'xcb_render_change_picture_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_354, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_change_picture_request_t' is not where its class has it.")
@@ -45361,6 +46680,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_355) == 12,
                        "swig4ada: the Ada record of "
                        "'xcb_render_set_picture_clip_rectangles_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_355) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_render_set_picture_clip_rectangles_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_355, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -45395,6 +46718,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_free_picture_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_356) == 4,
+    "swig4ada: the Ada record of 'xcb_render_free_picture_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_356, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_free_picture_request_t' is not where its class has it.")
@@ -45415,6 +46742,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_357) == 36,
     "swig4ada: the Ada record of 'xcb_render_composite_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_357) == 4,
+    "swig4ada: the Ada record of 'xcb_render_composite_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_357, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -45485,6 +46816,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_trapezoids_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_358) == 4,
+    "swig4ada: the Ada record of 'xcb_render_trapezoids_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_358, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_trapezoids_request_t' is not where its class has it.")
@@ -45529,6 +46864,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_359) == 24,
     "swig4ada: the Ada record of 'xcb_render_triangles_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_359) == 4,
+    "swig4ada: the Ada record of 'xcb_render_triangles_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_359, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -45575,6 +46914,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_tri_strip_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_360) == 4,
+    "swig4ada: the Ada record of 'xcb_render_tri_strip_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_360, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_tri_strip_request_t' is not where its class has it.")
@@ -45619,6 +46962,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_361) == 24,
     "swig4ada: the Ada record of 'xcb_render_tri_fan_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_361) == 4,
+    "swig4ada: the Ada record of 'xcb_render_tri_fan_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_361, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -45665,6 +47012,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_create_glyph_set_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_362) == 4,
+    "swig4ada: the Ada record of 'xcb_render_create_glyph_set_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_362, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_create_glyph_set_request_t' is not where its class has it.")
@@ -45689,6 +47040,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_363) == 12,
     "swig4ada: the Ada record of 'xcb_render_reference_glyph_set_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_363) == 4,
+    "swig4ada: the Ada record of 'xcb_render_reference_glyph_set_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_363, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -45717,6 +47072,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_free_glyph_set_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_364) == 4,
+    "swig4ada: the Ada record of 'xcb_render_free_glyph_set_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_364, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_free_glyph_set_request_t' is not where its class has it.")
@@ -45737,6 +47096,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_365) == 12,
     "swig4ada: the Ada record of 'xcb_render_add_glyphs_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_365) == 4,
+    "swig4ada: the Ada record of 'xcb_render_add_glyphs_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_365, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -45763,6 +47126,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_free_glyphs_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_366) == 4,
+    "swig4ada: the Ada record of 'xcb_render_free_glyphs_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_366, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_free_glyphs_request_t' is not where its class has it.")
@@ -45783,6 +47150,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_367) == 28,
     "swig4ada: the Ada record of 'xcb_render_composite_glyphs_8_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_367) == 4,
+    "swig4ada: the Ada record of 'xcb_render_composite_glyphs_8_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_367, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -45832,6 +47203,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_368) == 28,
     "swig4ada: the Ada record of 'xcb_render_composite_glyphs_16_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_368) == 4,
+    "swig4ada: the Ada record of 'xcb_render_composite_glyphs_16_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_368, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -45885,6 +47260,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_369) == 28,
     "swig4ada: the Ada record of 'xcb_render_composite_glyphs_32_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_369) == 4,
+    "swig4ada: the Ada record of 'xcb_render_composite_glyphs_32_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_369, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -45939,6 +47318,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_fill_rectangles_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_370) == 4,
+    "swig4ada: the Ada record of 'xcb_render_fill_rectangles_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_370, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_fill_rectangles_request_t' is not where its class has it.")
@@ -45972,6 +47355,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_create_cursor_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_371) == 4,
+    "swig4ada: the Ada record of 'xcb_render_create_cursor_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_371, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_create_cursor_request_t' is not where its class has it.")
@@ -46003,6 +47390,9 @@ typedef xcb_render_transform_t swig_ada_layout_372;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_372) == 36,
                        "swig4ada: the Ada record of 'xcb_render_transform_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_372) == 4,
+                       "swig4ada: the Ada record of 'xcb_render_transform_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_372, matrix11) == 0,
     "swig4ada: the member 'matrix11' of the Ada record of "
@@ -46045,6 +47435,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_transform_iterator_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_373) == 8,
+    "swig4ada: the Ada record of 'xcb_render_transform_iterator_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_373, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_render_transform_iterator_t' is not where its class has it.")
@@ -46061,6 +47455,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_374) == 44,
     "swig4ada: the Ada record of 'xcb_render_set_picture_transform_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_374) == 4,
+    "swig4ada: the Ada record of 'xcb_render_set_picture_transform_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_374, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -46090,6 +47488,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_query_filters_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_375) == 4,
+    "swig4ada: the Ada record of 'xcb_render_query_filters_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_375, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_render_query_filters_cookie_t' is not where its class has it.")
@@ -46098,6 +47500,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_376) == 8,
     "swig4ada: the Ada record of 'xcb_render_query_filters_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_376) == 4,
+    "swig4ada: the Ada record of 'xcb_render_query_filters_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_376, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -46119,6 +47525,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_377) == 32,
     "swig4ada: the Ada record of 'xcb_render_query_filters_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_377) == 4,
+    "swig4ada: the Ada record of 'xcb_render_query_filters_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_377, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -46153,6 +47563,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_set_picture_filter_request_t' "
     "has not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_378) == 4,
+    "swig4ada: the Ada record of 'xcb_render_set_picture_filter_request_t' "
+    "has not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_378, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_set_picture_filter_request_t' is not where its class has it.")
@@ -46182,6 +47596,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_animcursorelt_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_379) == 4,
+    "swig4ada: the Ada record of 'xcb_render_animcursorelt_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_379, cursor) == 0,
     "swig4ada: the member 'cursor' of the Ada record of "
     "'xcb_render_animcursorelt_t' is not where its class has it.")
@@ -46194,6 +47612,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_380) == 16,
     "swig4ada: the Ada record of 'xcb_render_animcursorelt_iterator_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_380) == 8,
+    "swig4ada: the Ada record of 'xcb_render_animcursorelt_iterator_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_380, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -46211,6 +47633,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_381) == 8,
     "swig4ada: the Ada record of 'xcb_render_create_anim_cursor_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_381) == 4,
+    "swig4ada: the Ada record of 'xcb_render_create_anim_cursor_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_381, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -46231,6 +47657,9 @@ typedef xcb_render_spanfix_t swig_ada_layout_382;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_382) == 12,
                        "swig4ada: the Ada record of 'xcb_render_spanfix_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_382) == 4,
+                       "swig4ada: the Ada record of 'xcb_render_spanfix_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_382, l) == 0,
                        "swig4ada: the member 'l' of the Ada record of "
                        "'xcb_render_spanfix_t' is not where its class has it.")
@@ -46245,6 +47674,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_383) == 16,
     "swig4ada: the Ada record of 'xcb_render_spanfix_iterator_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_383) == 8,
+    "swig4ada: the Ada record of 'xcb_render_spanfix_iterator_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_383, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -46261,6 +47694,9 @@ typedef xcb_render_trap_t swig_ada_layout_384;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_384) == 24,
                        "swig4ada: the Ada record of 'xcb_render_trap_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_384) == 4,
+                       "swig4ada: the Ada record of 'xcb_render_trap_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_384, top) == 0,
                        "swig4ada: the member 'top' of the Ada record of "
                        "'xcb_render_trap_t' is not where its class has it.")
@@ -46272,6 +47708,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_385) == 16,
     "swig4ada: the Ada record of 'xcb_render_trap_iterator_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_385) == 8,
+    "swig4ada: the Ada record of 'xcb_render_trap_iterator_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_385, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -46289,6 +47729,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_386) == 12,
     "swig4ada: the Ada record of 'xcb_render_add_traps_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_386) == 4,
+    "swig4ada: the Ada record of 'xcb_render_add_traps_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_386, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -46319,6 +47763,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_render_create_solid_fill_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_387) == 4,
+    "swig4ada: the Ada record of 'xcb_render_create_solid_fill_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_387, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_render_create_solid_fill_request_t' is not where its class has it.")
@@ -46343,6 +47791,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_388) == 28,
                        "swig4ada: the Ada record of "
                        "'xcb_render_create_linear_gradient_request_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_388) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_render_create_linear_gradient_request_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_388, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -46379,6 +47831,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_389) == 36,
                        "swig4ada: the Ada record of "
                        "'xcb_render_create_radial_gradient_request_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_389) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_render_create_radial_gradient_request_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_389, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -46425,6 +47881,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_390) == 24,
                        "swig4ada: the Ada record of "
                        "'xcb_render_create_conical_gradient_request_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_390) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_render_create_conical_gradient_request_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_390, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -46460,6 +47920,9 @@ typedef xcb_protocol_request_t swig_ada_layout_391;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_391) == 24,
                        "swig4ada: the Ada record of 'xcb_protocol_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_391) == 8,
+                       "swig4ada: the Ada record of 'xcb_protocol_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_391, count) == 0,
     "swig4ada: the member 'count' of the Ada record of "
@@ -46482,6 +47945,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_xc_misc_get_version_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_392) == 4,
+    "swig4ada: the Ada record of 'xcb_xc_misc_get_version_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_392, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_xc_misc_get_version_cookie_t' is not where its class has it.")
@@ -46490,6 +47957,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_393) == 8,
     "swig4ada: the Ada record of 'xcb_xc_misc_get_version_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_393) == 2,
+    "swig4ada: the Ada record of 'xcb_xc_misc_get_version_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_393, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -46515,6 +47986,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_394) == 12,
     "swig4ada: the Ada record of 'xcb_xc_misc_get_version_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_394) == 4,
+    "swig4ada: the Ada record of 'xcb_xc_misc_get_version_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_394, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -46545,6 +48020,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_range_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_395) == 4,
+    "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_range_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_395, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_xc_misc_get_xid_range_cookie_t' is not where its class has it.")
@@ -46553,6 +48032,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_396) == 4,
     "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_range_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_396) == 2,
+    "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_range_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_396, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -46570,6 +48053,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_397) == 16,
     "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_range_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_397) == 4,
+    "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_range_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_397, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -46600,6 +48087,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_list_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_398) == 4,
+    "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_list_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_398, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_xc_misc_get_xid_list_cookie_t' is not where its class has it.")
@@ -46608,6 +48099,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_399) == 8,
     "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_list_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_399) == 4,
+    "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_list_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_399, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -46629,6 +48124,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_400) == 32,
     "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_list_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_400) == 4,
+    "swig4ada: the Ada record of 'xcb_xc_misc_get_xid_list_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_400, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -46659,6 +48158,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_pixmap_iterator_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_401) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_pixmap_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_401, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_glx_pixmap_iterator_t' is not where its class has it.")
@@ -46675,6 +48178,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_402) == 16,
     "swig4ada: the Ada record of 'xcb_glx_context_iterator_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_402) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_context_iterator_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_402, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -46693,6 +48200,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_pbuffer_iterator_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_403) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_pbuffer_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_403, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_glx_pbuffer_iterator_t' is not where its class has it.")
@@ -46709,6 +48220,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_404) == 16,
     "swig4ada: the Ada record of 'xcb_glx_window_iterator_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_404) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_window_iterator_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_404, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -46727,6 +48242,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_fbconfig_iterator_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_405) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_fbconfig_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_405, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_glx_fbconfig_iterator_t' is not where its class has it.")
@@ -46743,6 +48262,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_406) == 16,
     "swig4ada: the Ada record of 'xcb_glx_drawable_iterator_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_406) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_drawable_iterator_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_406, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -46761,6 +48284,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_float32_iterator_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_407) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_float32_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_407, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_glx_float32_iterator_t' is not where its class has it.")
@@ -46777,6 +48304,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_408) == 16,
     "swig4ada: the Ada record of 'xcb_glx_float64_iterator_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_408) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_float64_iterator_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_408, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
@@ -46795,6 +48326,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_bool32_iterator_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_409) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_bool32_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_409, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_glx_bool32_iterator_t' is not where its class has it.")
@@ -46812,6 +48347,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_context_tag_iterator_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_410) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_context_tag_iterator_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_410, data) == 0,
     "swig4ada: the member 'data' of the Ada record of "
     "'xcb_glx_context_tag_iterator_t' is not where its class has it.")
@@ -46827,6 +48366,9 @@ typedef xcb_glx_generic_error_t swig_ada_layout_411;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_411) == 32,
                        "swig4ada: the Ada record of 'xcb_glx_generic_error_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_411) == 4,
+                       "swig4ada: the Ada record of 'xcb_glx_generic_error_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_411, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -46860,6 +48402,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_412) == 32,
     "swig4ada: the Ada record of 'xcb_glx_pbuffer_clobber_event_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_412) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_pbuffer_clobber_event_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_412, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -46922,6 +48468,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_buffer_swap_complete_event_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_413) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_buffer_swap_complete_event_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_413, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_buffer_swap_complete_event_t' is not where its class has it.")
@@ -46971,6 +48521,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_render_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_414) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_render_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_414, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_render_request_t' is not where its class has it.")
@@ -46991,6 +48545,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_415) == 16,
     "swig4ada: the Ada record of 'xcb_glx_render_large_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_415) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_render_large_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_415, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47024,6 +48582,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_416) == 24,
     "swig4ada: the Ada record of 'xcb_glx_create_context_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_416) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_create_context_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_416, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47066,6 +48628,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_destroy_context_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_417) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_destroy_context_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_417, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_destroy_context_request_t' is not where its class has it.")
@@ -47087,6 +48653,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_make_current_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_418) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_make_current_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_418, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_make_current_cookie_t' is not where its class has it.")
@@ -47095,6 +48665,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_419) == 16,
     "swig4ada: the Ada record of 'xcb_glx_make_current_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_419) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_make_current_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_419, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47125,6 +48699,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_make_current_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_420) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_make_current_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_420, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_make_current_reply_t' is not where its class has it.")
@@ -47154,6 +48732,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_is_direct_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_421) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_direct_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_421, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_is_direct_cookie_t' is not where its class has it.")
@@ -47162,6 +48744,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_422) == 8,
     "swig4ada: the Ada record of 'xcb_glx_is_direct_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_422) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_direct_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_422, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47183,6 +48769,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_423) == 32,
     "swig4ada: the Ada record of 'xcb_glx_is_direct_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_423) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_direct_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_423, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -47213,6 +48803,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_query_version_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_424) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_version_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_424, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_query_version_cookie_t' is not where its class has it.")
@@ -47221,6 +48815,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_425) == 12,
     "swig4ada: the Ada record of 'xcb_glx_query_version_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_425) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_version_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_425, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47246,6 +48844,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_426) == 32,
     "swig4ada: the Ada record of 'xcb_glx_query_version_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_426) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_version_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_426, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -47280,6 +48882,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_wait_gl_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_427) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_wait_gl_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_427, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_wait_gl_request_t' is not where its class has it.")
@@ -47301,6 +48907,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_wait_x_request_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_428) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_wait_x_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_428, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_wait_x_request_t' is not where its class has it.")
@@ -47321,6 +48931,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_429) == 20,
     "swig4ada: the Ada record of 'xcb_glx_copy_context_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_429) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_copy_context_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_429, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47355,6 +48969,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_swap_buffers_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_430) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_swap_buffers_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_430, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_swap_buffers_request_t' is not where its class has it.")
@@ -47379,6 +48997,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_431) == 24,
     "swig4ada: the Ada record of 'xcb_glx_use_x_font_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_431) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_use_x_font_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_431, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47417,6 +49039,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_create_glx_pixmap_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_432) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_create_glx_pixmap_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_432, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_create_glx_pixmap_request_t' is not where its class has it.")
@@ -47450,6 +49076,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_visual_configs_cookie_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_433) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_visual_configs_cookie_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_433, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_visual_configs_cookie_t' is not where its class has it.")
@@ -47458,6 +49088,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_434) == 8,
     "swig4ada: the Ada record of 'xcb_glx_get_visual_configs_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_434) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_visual_configs_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_434, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47479,6 +49113,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_435) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_visual_configs_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_435) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_visual_configs_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_435, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -47513,6 +49151,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_destroy_glx_pixmap_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_436) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_destroy_glx_pixmap_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_436, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_destroy_glx_pixmap_request_t' is not where its class has it.")
@@ -47533,6 +49175,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_437) == 12,
     "swig4ada: the Ada record of 'xcb_glx_vendor_private_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_437) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_vendor_private_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_437, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47558,6 +49204,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_438) == 4,
     "swig4ada: the Ada record of 'xcb_glx_vendor_private_with_reply_cookie_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_438) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_vendor_private_with_reply_cookie_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_438, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_vendor_private_with_reply_cookie_t' is not "
@@ -47567,6 +49217,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_439) == 12,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_vendor_private_with_reply_request_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_439) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_vendor_private_with_reply_request_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_439, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -47596,6 +49250,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_440) == 36,
     "swig4ada: the Ada record of 'xcb_glx_vendor_private_with_reply_reply_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_440) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_vendor_private_with_reply_reply_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_440, response_type)
                            == 0,
                        "swig4ada: the member 'response_type' of the Ada "
@@ -47626,6 +49284,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_441) == 4,
     "swig4ada: the Ada record of 'xcb_glx_query_extensions_string_cookie_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_441) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_extensions_string_cookie_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_441, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_query_extensions_string_cookie_t' is not "
@@ -47635,6 +49297,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_442) == 8,
     "swig4ada: the Ada record of 'xcb_glx_query_extensions_string_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_442) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_extensions_string_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_442, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -47658,6 +49324,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_443) == 32,
     "swig4ada: the Ada record of 'xcb_glx_query_extensions_string_reply_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_443) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_extensions_string_reply_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_443, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -47692,6 +49362,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_query_server_string_cookie_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_444) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_server_string_cookie_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_444, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_query_server_string_cookie_t' is not where its class has it.")
@@ -47700,6 +49374,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_445) == 12,
     "swig4ada: the Ada record of 'xcb_glx_query_server_string_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_445) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_server_string_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_445, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47725,6 +49403,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_446) == 32,
     "swig4ada: the Ada record of 'xcb_glx_query_server_string_reply_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_446) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_server_string_reply_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_446, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -47759,6 +49441,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_client_info_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_447) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_client_info_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_447, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_client_info_request_t' is not where its class has it.")
@@ -47788,6 +49474,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_fb_configs_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_448) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_fb_configs_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_448, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_fb_configs_cookie_t' is not where its class has it.")
@@ -47796,6 +49486,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_449) == 8,
     "swig4ada: the Ada record of 'xcb_glx_get_fb_configs_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_449) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_fb_configs_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_449, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47817,6 +49511,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_450) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_fb_configs_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_450) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_fb_configs_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_450, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -47850,6 +49548,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_451) == 24,
     "swig4ada: the Ada record of 'xcb_glx_create_pixmap_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_451) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_create_pixmap_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_451, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47888,6 +49590,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_destroy_pixmap_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_452) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_destroy_pixmap_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_452, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_destroy_pixmap_request_t' is not where its class has it.")
@@ -47908,6 +49614,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_453) == 28,
     "swig4ada: the Ada record of 'xcb_glx_create_new_context_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_453) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_create_new_context_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_453, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47954,6 +49664,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_query_context_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_454) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_context_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_454, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_query_context_cookie_t' is not where its class has it.")
@@ -47962,6 +49676,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_455) == 8,
     "swig4ada: the Ada record of 'xcb_glx_query_context_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_455) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_context_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_455, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -47983,6 +49701,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_456) == 32,
     "swig4ada: the Ada record of 'xcb_glx_query_context_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_456) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_query_context_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_456, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -48013,6 +49735,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_make_context_current_cookie_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_457) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_make_context_current_cookie_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_457, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_make_context_current_cookie_t' is not where its class has it.")
@@ -48021,6 +49747,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_458) == 20,
     "swig4ada: the Ada record of 'xcb_glx_make_context_current_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_458) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_make_context_current_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_458, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48055,6 +49785,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_make_context_current_reply_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_459) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_make_context_current_reply_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_459, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_make_context_current_reply_t' is not where its class has it.")
@@ -48083,6 +49817,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_460) == 20,
     "swig4ada: the Ada record of 'xcb_glx_create_pbuffer_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_460) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_create_pbuffer_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_460, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48117,6 +49855,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_destroy_pbuffer_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_461) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_destroy_pbuffer_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_461, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_destroy_pbuffer_request_t' is not where its class has it.")
@@ -48137,6 +49879,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_462) == 4,
     "swig4ada: the Ada record of 'xcb_glx_get_drawable_attributes_cookie_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_462) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_drawable_attributes_cookie_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_462, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_get_drawable_attributes_cookie_t' is not "
@@ -48146,6 +49892,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_463) == 8,
     "swig4ada: the Ada record of 'xcb_glx_get_drawable_attributes_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_463) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_drawable_attributes_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_463, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -48169,6 +49919,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_464) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_drawable_attributes_reply_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_464) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_drawable_attributes_reply_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_464, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -48198,6 +49952,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_465) == 12,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_change_drawable_attributes_request_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_465) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_change_drawable_attributes_request_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_465, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -48226,6 +49984,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_466) == 24,
     "swig4ada: the Ada record of 'xcb_glx_create_window_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_466) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_create_window_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_466, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48264,6 +50026,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_delete_window_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_467) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_delete_window_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_467, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_delete_window_request_t' is not where its class has it.")
@@ -48284,6 +50050,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_468) == 24,
     "swig4ada: the Ada record of 'xcb_glx_set_client_info_arb_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_468) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_set_client_info_arb_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_468, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48321,6 +50091,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_469) == 28,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_create_context_attribs_arb_request_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_469) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_create_context_attribs_arb_request_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_469, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -48372,6 +50146,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_set_client_info_2arb_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_470) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_set_client_info_2arb_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_470, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_set_client_info_2arb_request_t' is not where its class has it.")
@@ -48409,6 +50187,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_new_list_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_471) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_new_list_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_471, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_new_list_request_t' is not where its class has it.")
@@ -48438,6 +50220,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_end_list_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_472) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_end_list_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_472, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_end_list_request_t' is not where its class has it.")
@@ -48458,6 +50244,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_473) == 16,
     "swig4ada: the Ada record of 'xcb_glx_delete_lists_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_473) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_delete_lists_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_473, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48488,6 +50278,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_gen_lists_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_474) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_gen_lists_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_474, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_gen_lists_cookie_t' is not where its class has it.")
@@ -48496,6 +50290,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_475) == 12,
     "swig4ada: the Ada record of 'xcb_glx_gen_lists_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_475) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_gen_lists_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_475, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48522,6 +50320,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_gen_lists_reply_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_476) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_gen_lists_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_476, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_gen_lists_reply_t' is not where its class has it.")
@@ -48546,6 +50348,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_477) == 16,
     "swig4ada: the Ada record of 'xcb_glx_feedback_buffer_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_477) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_feedback_buffer_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_477, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48576,6 +50382,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_select_buffer_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_478) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_select_buffer_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_478, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_select_buffer_request_t' is not where its class has it.")
@@ -48601,6 +50411,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_render_mode_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_479) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_render_mode_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_479, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_render_mode_cookie_t' is not where its class has it.")
@@ -48609,6 +50423,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_480) == 12,
     "swig4ada: the Ada record of 'xcb_glx_render_mode_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_480) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_render_mode_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_480, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48634,6 +50452,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_481) == 32,
     "swig4ada: the Ada record of 'xcb_glx_render_mode_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_481) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_render_mode_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_481, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -48670,6 +50492,9 @@ typedef xcb_glx_finish_cookie_t swig_ada_layout_482;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_482) == 4,
                        "swig4ada: the Ada record of 'xcb_glx_finish_cookie_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_482) == 4,
+                       "swig4ada: the Ada record of 'xcb_glx_finish_cookie_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_482, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
@@ -48679,6 +50504,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_483) == 8,
     "swig4ada: the Ada record of 'xcb_glx_finish_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_483) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_finish_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_483, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48699,6 +50528,9 @@ typedef xcb_glx_finish_reply_t swig_ada_layout_484;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_484) == 8,
                        "swig4ada: the Ada record of 'xcb_glx_finish_reply_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_484) == 4,
+                       "swig4ada: the Ada record of 'xcb_glx_finish_reply_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_484, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -48720,6 +50552,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_485) == 16,
     "swig4ada: the Ada record of 'xcb_glx_pixel_storef_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_485) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_pixel_storef_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_485, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48750,6 +50586,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_pixel_storei_request_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_486) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_pixel_storei_request_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_486, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_pixel_storei_request_t' is not where its class has it.")
@@ -48779,6 +50619,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_read_pixels_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_487) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_read_pixels_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_487, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_read_pixels_cookie_t' is not where its class has it.")
@@ -48787,6 +50631,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_488) == 36,
     "swig4ada: the Ada record of 'xcb_glx_read_pixels_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_488) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_read_pixels_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_488, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48841,6 +50689,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_read_pixels_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_489) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_read_pixels_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_489, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_read_pixels_reply_t' is not where its class has it.")
@@ -48866,6 +50718,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_booleanv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_490) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_booleanv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_490, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_booleanv_cookie_t' is not where its class has it.")
@@ -48874,6 +50730,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_491) == 12,
     "swig4ada: the Ada record of 'xcb_glx_get_booleanv_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_491) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_booleanv_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_491, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48899,6 +50759,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_492) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_booleanv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_492) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_booleanv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_492, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -48937,6 +50801,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_clip_plane_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_493) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_clip_plane_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_493, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_clip_plane_cookie_t' is not where its class has it.")
@@ -48945,6 +50813,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_494) == 12,
     "swig4ada: the Ada record of 'xcb_glx_get_clip_plane_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_494) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_clip_plane_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_494, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -48971,6 +50843,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_clip_plane_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_495) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_clip_plane_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_495, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_get_clip_plane_reply_t' is not where its class has it.")
@@ -48996,6 +50872,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_doublev_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_496) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_doublev_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_496, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_doublev_cookie_t' is not where its class has it.")
@@ -49004,6 +50884,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_497) == 12,
     "swig4ada: the Ada record of 'xcb_glx_get_doublev_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_497) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_doublev_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_497, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49029,6 +50913,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_498) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_doublev_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_498) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_get_doublev_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_498, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49067,6 +50955,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_error_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_499) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_error_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_499, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_error_cookie_t' is not where its class has it.")
@@ -49075,6 +50967,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_500) == 8,
     "swig4ada: the Ada record of 'xcb_glx_get_error_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_500) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_error_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_500, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49096,6 +50992,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_501) == 12,
     "swig4ada: the Ada record of 'xcb_glx_get_error_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_501) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_error_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_501, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49122,6 +51022,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_floatv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_502) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_floatv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_502, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_floatv_cookie_t' is not where its class has it.")
@@ -49130,6 +51034,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_503) == 12,
     "swig4ada: the Ada record of 'xcb_glx_get_floatv_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_503) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_floatv_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_503, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49155,6 +51063,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_504) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_floatv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_504) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_floatv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_504, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49193,6 +51105,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_integerv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_505) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_integerv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_505, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_integerv_cookie_t' is not where its class has it.")
@@ -49201,6 +51117,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_506) == 12,
     "swig4ada: the Ada record of 'xcb_glx_get_integerv_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_506) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_integerv_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_506, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49226,6 +51146,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_507) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_integerv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_507) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_integerv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_507, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49264,6 +51188,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_lightfv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_508) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_lightfv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_508, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_lightfv_cookie_t' is not where its class has it.")
@@ -49272,6 +51200,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_509) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_lightfv_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_509) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_lightfv_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_509, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49301,6 +51233,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_510) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_lightfv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_510) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_lightfv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_510, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49339,6 +51275,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_lightiv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_511) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_lightiv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_511, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_lightiv_cookie_t' is not where its class has it.")
@@ -49347,6 +51287,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_512) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_lightiv_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_512) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_lightiv_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_512, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49376,6 +51320,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_513) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_lightiv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_513) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_lightiv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_513, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49414,6 +51362,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_mapdv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_514) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_mapdv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_514, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_mapdv_cookie_t' is not where its class has it.")
@@ -49422,6 +51374,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_515) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_mapdv_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_515) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_mapdv_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_515, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49451,6 +51407,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_516) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_mapdv_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_516) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_get_mapdv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_516, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49489,6 +51449,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_mapfv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_517) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_mapfv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_517, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_mapfv_cookie_t' is not where its class has it.")
@@ -49497,6 +51461,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_518) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_mapfv_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_518) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_mapfv_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_518, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49526,6 +51494,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_519) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_mapfv_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_519) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_mapfv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_519, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49564,6 +51536,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_mapiv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_520) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_mapiv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_520, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_mapiv_cookie_t' is not where its class has it.")
@@ -49572,6 +51548,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_521) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_mapiv_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_521) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_mapiv_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_521, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49601,6 +51581,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_522) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_mapiv_reply_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_522) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_mapiv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_522, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49639,6 +51623,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_materialfv_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_523) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_materialfv_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_523, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_materialfv_cookie_t' is not where its class has it.")
@@ -49647,6 +51635,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_524) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_materialfv_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_524) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_materialfv_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_524, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49676,6 +51668,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_525) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_materialfv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_525) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_materialfv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_525, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49714,6 +51710,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_materialiv_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_526) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_materialiv_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_526, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_materialiv_cookie_t' is not where its class has it.")
@@ -49722,6 +51722,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_527) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_materialiv_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_527) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_materialiv_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_527, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49751,6 +51755,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_528) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_materialiv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_528) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_materialiv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_528, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49789,6 +51797,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapfv_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_529) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapfv_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_529, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_pixel_mapfv_cookie_t' is not where its class has it.")
@@ -49797,6 +51809,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_530) == 12,
     "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapfv_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_530) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapfv_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_530, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49822,6 +51838,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_531) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapfv_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_531) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapfv_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_531, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49860,6 +51880,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapuiv_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_532) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapuiv_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_532, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_pixel_mapuiv_cookie_t' is not where its class has it.")
@@ -49868,6 +51892,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_533) == 12,
     "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapuiv_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_533) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapuiv_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_533, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49893,6 +51921,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_534) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapuiv_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_534) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapuiv_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_534, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -49931,6 +51963,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapusv_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_535) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapusv_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_535, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_pixel_mapusv_cookie_t' is not where its class has it.")
@@ -49939,6 +51975,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_536) == 12,
     "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapusv_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_536) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapusv_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_536, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -49964,6 +52004,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_537) == 36,
     "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapusv_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_537) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_pixel_mapusv_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_537, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -50002,6 +52046,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_polygon_stipple_cookie_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_538) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_polygon_stipple_cookie_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_538, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_polygon_stipple_cookie_t' is not where its class has it.")
@@ -50010,6 +52058,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_539) == 12,
     "swig4ada: the Ada record of 'xcb_glx_get_polygon_stipple_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_539) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_polygon_stipple_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_539, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -50036,6 +52088,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_polygon_stipple_reply_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_540) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_polygon_stipple_reply_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_540, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_get_polygon_stipple_reply_t' is not where its class has it.")
@@ -50061,6 +52117,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_string_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_541) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_string_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_541, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_string_cookie_t' is not where its class has it.")
@@ -50069,6 +52129,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_542) == 12,
     "swig4ada: the Ada record of 'xcb_glx_get_string_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_542) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_string_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_542, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -50094,6 +52158,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_543) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_string_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_543) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_string_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_543, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -50128,6 +52196,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_tex_envfv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_544) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_envfv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_544, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_tex_envfv_cookie_t' is not where its class has it.")
@@ -50136,6 +52208,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_545) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_envfv_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_545) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_envfv_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_545, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -50165,6 +52241,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_546) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_envfv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_546) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_envfv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_546, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -50203,6 +52283,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_tex_enviv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_547) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_enviv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_547, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_tex_enviv_cookie_t' is not where its class has it.")
@@ -50211,6 +52295,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_548) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_enviv_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_548) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_enviv_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_548, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -50240,6 +52328,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_549) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_enviv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_549) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_enviv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_549, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -50278,6 +52370,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_tex_gendv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_550) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_gendv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_550, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_tex_gendv_cookie_t' is not where its class has it.")
@@ -50286,6 +52382,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_551) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_gendv_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_551) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_gendv_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_551, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -50315,6 +52415,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_552) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_gendv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_552) == 8,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_gendv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_552, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -50353,6 +52457,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_tex_genfv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_553) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_genfv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_553, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_tex_genfv_cookie_t' is not where its class has it.")
@@ -50361,6 +52469,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_554) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_genfv_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_554) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_genfv_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_554, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -50390,6 +52502,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_555) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_genfv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_555) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_genfv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_555, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -50428,6 +52544,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_tex_geniv_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_556) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_geniv_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_556, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_tex_geniv_cookie_t' is not where its class has it.")
@@ -50436,6 +52556,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_557) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_geniv_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_557) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_geniv_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_557, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -50465,6 +52589,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_558) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_geniv_reply_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_558) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_geniv_reply_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_558, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -50503,6 +52631,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_tex_image_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_559) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_image_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_559, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_tex_image_cookie_t' is not where its class has it.")
@@ -50511,6 +52643,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_560) == 28,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_image_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_560) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_image_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_560, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -50553,6 +52689,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_tex_image_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_561) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_image_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_561, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_get_tex_image_reply_t' is not where its class has it.")
@@ -50594,6 +52734,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_tex_parameterfv_cookie_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_562) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_parameterfv_cookie_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_562, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_tex_parameterfv_cookie_t' is not where its class has it.")
@@ -50602,6 +52746,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_563) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_parameterfv_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_563) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_parameterfv_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_563, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -50631,6 +52779,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_564) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_parameterfv_reply_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_564) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_parameterfv_reply_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_564, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -50669,6 +52821,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_tex_parameteriv_cookie_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_565) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_parameteriv_cookie_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_565, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_tex_parameteriv_cookie_t' is not where its class has it.")
@@ -50677,6 +52833,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_566) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_parameteriv_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_566) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_parameteriv_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_566, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -50706,6 +52866,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_567) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_parameteriv_reply_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_567) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_parameteriv_reply_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_567, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -50743,6 +52907,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_568) == 4,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_level_parameterfv_cookie_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_568) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_level_parameterfv_cookie_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_568, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_get_tex_level_parameterfv_cookie_t' is not "
@@ -50752,6 +52920,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_569) == 20,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_tex_level_parameterfv_request_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_569) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_tex_level_parameterfv_request_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_569, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -50788,6 +52960,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_570) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_level_parameterfv_reply_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_570) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_level_parameterfv_reply_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_570, response_type)
                            == 0,
                        "swig4ada: the member 'response_type' of the Ada "
@@ -50826,6 +53002,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_571) == 4,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_level_parameteriv_cookie_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_571) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_level_parameteriv_cookie_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_571, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_get_tex_level_parameteriv_cookie_t' is not "
@@ -50835,6 +53015,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_572) == 20,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_tex_level_parameteriv_request_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_572) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_tex_level_parameteriv_request_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_572, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -50871,6 +53055,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_573) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_tex_level_parameteriv_reply_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_573) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_tex_level_parameteriv_reply_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_573, response_type)
                            == 0,
                        "swig4ada: the member 'response_type' of the Ada "
@@ -50910,6 +53098,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_is_enabled_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_574) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_enabled_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_574, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_is_enabled_cookie_t' is not where its class has it.")
@@ -50918,6 +53110,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_575) == 12,
     "swig4ada: the Ada record of 'xcb_glx_is_enabled_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_575) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_enabled_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_575, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -50944,6 +53140,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_is_enabled_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_576) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_enabled_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_576, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_is_enabled_reply_t' is not where its class has it.")
@@ -50969,6 +53169,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_is_list_cookie_t' has not the size "
     "of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_577) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_list_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_577, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_is_list_cookie_t' is not where its class has it.")
@@ -50977,6 +53181,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_578) == 12,
     "swig4ada: the Ada record of 'xcb_glx_is_list_request_t' has not the size "
     "of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_578) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_list_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_578, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -51001,6 +53209,9 @@ typedef xcb_glx_is_list_reply_t swig_ada_layout_579;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_579) == 12,
                        "swig4ada: the Ada record of 'xcb_glx_is_list_reply_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_579) == 4,
+                       "swig4ada: the Ada record of 'xcb_glx_is_list_reply_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_579, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -51025,6 +53236,9 @@ typedef xcb_glx_flush_request_t swig_ada_layout_580;
 SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_580) == 8,
                        "swig4ada: the Ada record of 'xcb_glx_flush_request_t' "
                        "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_580) == 4,
+                       "swig4ada: the Ada record of 'xcb_glx_flush_request_t' "
+                       "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_580, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -51047,6 +53261,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_are_textures_resident_cookie_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_581) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_are_textures_resident_cookie_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_581, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_are_textures_resident_cookie_t' is not where its class has it.")
@@ -51055,6 +53273,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_582) == 12,
     "swig4ada: the Ada record of 'xcb_glx_are_textures_resident_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_582) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_are_textures_resident_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_582, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -51080,6 +53302,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_583) == 32,
     "swig4ada: the Ada record of 'xcb_glx_are_textures_resident_reply_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_583) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_are_textures_resident_reply_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_583, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -51110,6 +53336,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_delete_textures_request_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_584) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_delete_textures_request_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_584, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_delete_textures_request_t' is not where its class has it.")
@@ -51135,6 +53365,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_gen_textures_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_585) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_gen_textures_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_585, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_gen_textures_cookie_t' is not where its class has it.")
@@ -51143,6 +53377,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_586) == 12,
     "swig4ada: the Ada record of 'xcb_glx_gen_textures_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_586) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_gen_textures_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_586, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -51169,6 +53407,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_gen_textures_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_587) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_gen_textures_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_587, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_gen_textures_reply_t' is not where its class has it.")
@@ -51194,6 +53436,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_is_texture_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_588) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_texture_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_588, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_is_texture_cookie_t' is not where its class has it.")
@@ -51202,6 +53448,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_589) == 12,
     "swig4ada: the Ada record of 'xcb_glx_is_texture_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_589) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_texture_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_589, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -51228,6 +53478,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_is_texture_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_590) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_texture_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_590, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_is_texture_reply_t' is not where its class has it.")
@@ -51253,6 +53507,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_color_table_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_591) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_color_table_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_591, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_color_table_cookie_t' is not where its class has it.")
@@ -51261,6 +53519,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_592) == 24,
     "swig4ada: the Ada record of 'xcb_glx_get_color_table_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_592) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_color_table_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_592, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -51299,6 +53561,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_color_table_reply_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_593) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_color_table_reply_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_593, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_get_color_table_reply_t' is not where its class has it.")
@@ -51331,6 +53597,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_594) == 4,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_color_table_parameterfv_cookie_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_594) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_color_table_parameterfv_cookie_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_594, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_get_color_table_parameterfv_cookie_t' is not "
@@ -51340,6 +53610,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_595) == 16,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_color_table_parameterfv_request_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_595) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_color_table_parameterfv_request_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_595, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -51372,6 +53646,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_596) == 32,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_color_table_parameterfv_reply_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_596) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_color_table_parameterfv_reply_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_596, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -51410,6 +53688,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_597) == 4,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_color_table_parameteriv_cookie_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_597) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_color_table_parameteriv_cookie_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_597, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_get_color_table_parameteriv_cookie_t' is not "
@@ -51419,6 +53701,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_598) == 16,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_color_table_parameteriv_request_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_598) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_color_table_parameteriv_request_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_598, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -51451,6 +53737,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_599) == 32,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_color_table_parameteriv_reply_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_599) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_color_table_parameteriv_reply_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_599, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -51490,6 +53780,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_convolution_filter_cookie_t' "
     "has not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_600) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_convolution_filter_cookie_t' "
+    "has not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_600, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_convolution_filter_cookie_t' is not where its class has it.")
@@ -51498,6 +53792,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_601) == 24,
     "swig4ada: the Ada record of 'xcb_glx_get_convolution_filter_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_601) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_convolution_filter_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_601, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -51540,6 +53838,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_convolution_filter_reply_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_602) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_convolution_filter_reply_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_602, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_get_convolution_filter_reply_t' is not where its class has it.")
@@ -51576,6 +53878,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_603) == 4,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_convolution_parameterfv_cookie_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_603) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_convolution_parameterfv_cookie_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_603, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_get_convolution_parameterfv_cookie_t' is not "
@@ -51585,6 +53891,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_604) == 16,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_convolution_parameterfv_request_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_604) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_convolution_parameterfv_request_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_604, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -51617,6 +53927,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_605) == 32,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_convolution_parameterfv_reply_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_605) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_convolution_parameterfv_reply_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_605, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -51655,6 +53969,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_606) == 4,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_convolution_parameteriv_cookie_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_606) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_convolution_parameteriv_cookie_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_606, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_get_convolution_parameteriv_cookie_t' is not "
@@ -51664,6 +53982,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_607) == 16,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_convolution_parameteriv_request_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_607) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_convolution_parameteriv_request_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_607, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -51696,6 +54018,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_608) == 32,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_convolution_parameteriv_reply_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_608) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_convolution_parameteriv_reply_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_608, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -51735,6 +54061,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_separable_filter_cookie_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_609) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_separable_filter_cookie_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_609, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_separable_filter_cookie_t' is not where its class has it.")
@@ -51743,6 +54073,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_610) == 24,
     "swig4ada: the Ada record of 'xcb_glx_get_separable_filter_request_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_610) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_separable_filter_request_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_610, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -51781,6 +54115,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_separable_filter_reply_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_611) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_separable_filter_reply_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_611, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_get_separable_filter_reply_t' is not where its class has it.")
@@ -51818,6 +54156,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_histogram_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_612) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_histogram_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_612, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_histogram_cookie_t' is not where its class has it.")
@@ -51826,6 +54168,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_613) == 24,
     "swig4ada: the Ada record of 'xcb_glx_get_histogram_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_613) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_histogram_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_613, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -51868,6 +54214,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_histogram_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_614) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_histogram_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_614, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_get_histogram_reply_t' is not where its class has it.")
@@ -51900,6 +54250,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_615) == 4,
     "swig4ada: the Ada record of 'xcb_glx_get_histogram_parameterfv_cookie_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_615) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_histogram_parameterfv_cookie_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_615, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_get_histogram_parameterfv_cookie_t' is not "
@@ -51909,6 +54263,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_616) == 16,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_histogram_parameterfv_request_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_616) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_histogram_parameterfv_request_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_616, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -51941,6 +54299,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_617) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_histogram_parameterfv_reply_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_617) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_histogram_parameterfv_reply_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_617, response_type)
                            == 0,
                        "swig4ada: the member 'response_type' of the Ada "
@@ -51979,6 +54341,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_618) == 4,
     "swig4ada: the Ada record of 'xcb_glx_get_histogram_parameteriv_cookie_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_618) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_histogram_parameteriv_cookie_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_618, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_get_histogram_parameteriv_cookie_t' is not "
@@ -51988,6 +54354,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_619) == 16,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_histogram_parameteriv_request_t' has not "
                        "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_619) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_histogram_parameteriv_request_t' has not "
+                       "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_619, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -52020,6 +54390,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_620) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_histogram_parameteriv_reply_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_620) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_histogram_parameteriv_reply_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_620, response_type)
                            == 0,
                        "swig4ada: the member 'response_type' of the Ada "
@@ -52059,6 +54433,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_minmax_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_621) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_minmax_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_621, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_minmax_cookie_t' is not where its class has it.")
@@ -52067,6 +54445,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_622) == 24,
     "swig4ada: the Ada record of 'xcb_glx_get_minmax_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_622) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_minmax_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_622, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -52109,6 +54491,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_minmax_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_623) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_minmax_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_623, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_get_minmax_reply_t' is not where its class has it.")
@@ -52134,6 +54520,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameterfv_cookie_t' "
     "has not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_624) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameterfv_cookie_t' "
+    "has not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_624, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_minmax_parameterfv_cookie_t' is not where its class has it.")
@@ -52142,6 +54532,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_625) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameterfv_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_625) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameterfv_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_625, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -52174,6 +54568,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_626) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameterfv_reply_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_626) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameterfv_reply_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_626, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -52212,6 +54610,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameteriv_cookie_t' "
     "has not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_627) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameteriv_cookie_t' "
+    "has not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_627, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_minmax_parameteriv_cookie_t' is not where its class has it.")
@@ -52220,6 +54622,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_628) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameteriv_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_628) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameteriv_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_628, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -52252,6 +54658,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_629) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameteriv_reply_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_629) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_minmax_parameteriv_reply_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_629, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -52289,6 +54699,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_630) == 4,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_compressed_tex_image_arb_cookie_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_630) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_compressed_tex_image_arb_cookie_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_630, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_get_compressed_tex_image_arb_cookie_t' is "
@@ -52298,6 +54712,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_631) == 16,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_compressed_tex_image_arb_request_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_631) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_compressed_tex_image_arb_request_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_631, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -52330,6 +54748,10 @@ SWIG_ADA_LAYOUT_CHECK (sizeof (swig_ada_layout_632) == 32,
                        "swig4ada: the Ada record of "
                        "'xcb_glx_get_compressed_tex_image_arb_reply_t' has "
                        "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_ALIGN_OF (swig_ada_layout_632) == 4,
+                       "swig4ada: the Ada record of "
+                       "'xcb_glx_get_compressed_tex_image_arb_reply_t' has "
+                       "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_632, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -52365,6 +54787,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_delete_queries_arb_request_t' has "
     "not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_633) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_delete_queries_arb_request_t' has "
+    "not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_633, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
     "'xcb_glx_delete_queries_arb_request_t' is not where its class has it.")
@@ -52390,6 +54816,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_gen_queries_arb_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_634) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_gen_queries_arb_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_634, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_gen_queries_arb_cookie_t' is not where its class has it.")
@@ -52398,6 +54828,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_635) == 12,
     "swig4ada: the Ada record of 'xcb_glx_gen_queries_arb_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_635) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_gen_queries_arb_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_635, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -52424,6 +54858,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_gen_queries_arb_reply_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_636) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_gen_queries_arb_reply_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_636, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_gen_queries_arb_reply_t' is not where its class has it.")
@@ -52449,6 +54887,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_is_query_arb_cookie_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_637) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_query_arb_cookie_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_637, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_is_query_arb_cookie_t' is not where its class has it.")
@@ -52457,6 +54899,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_638) == 12,
     "swig4ada: the Ada record of 'xcb_glx_is_query_arb_request_t' has not the "
     "size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_638) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_query_arb_request_t' has not the "
+    "alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_638, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -52483,6 +54929,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_is_query_arb_reply_t' has not the "
     "size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_639) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_is_query_arb_reply_t' has not the "
+    "alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_639, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
     "'xcb_glx_is_query_arb_reply_t' is not where its class has it.")
@@ -52508,6 +54958,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_queryiv_arb_cookie_t' has not "
     "the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_640) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_queryiv_arb_cookie_t' has not "
+    "the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_640, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_queryiv_arb_cookie_t' is not where its class has it.")
@@ -52516,6 +54970,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_641) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_queryiv_arb_request_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_641) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_queryiv_arb_request_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_641, major_opcode) == 0,
     "swig4ada: the member 'major_opcode' of the Ada record of "
@@ -52545,6 +55003,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_642) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_queryiv_arb_reply_t' has not "
     "the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_642) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_queryiv_arb_reply_t' has not "
+    "the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_642, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -52583,6 +55045,10 @@ SWIG_ADA_LAYOUT_CHECK (
     "swig4ada: the Ada record of 'xcb_glx_get_query_objectiv_arb_cookie_t' "
     "has not the size of its class.")
 SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_643) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_query_objectiv_arb_cookie_t' "
+    "has not the alignment of its class.")
+SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_643, sequence) == 0,
     "swig4ada: the member 'sequence' of the Ada record of "
     "'xcb_glx_get_query_objectiv_arb_cookie_t' is not where its class has it.")
@@ -52591,6 +55057,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_644) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_query_objectiv_arb_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_644) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_query_objectiv_arb_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_644, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -52623,6 +55093,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_645) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_query_objectiv_arb_reply_t' has "
     "not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_645) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_query_objectiv_arb_reply_t' has "
+    "not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_645, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
@@ -52660,6 +55134,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_646) == 4,
     "swig4ada: the Ada record of 'xcb_glx_get_query_objectuiv_arb_cookie_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_646) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_query_objectuiv_arb_cookie_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_646, sequence) == 0,
                        "swig4ada: the member 'sequence' of the Ada record of "
                        "'xcb_glx_get_query_objectuiv_arb_cookie_t' is not "
@@ -52669,6 +55147,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_647) == 16,
     "swig4ada: the Ada record of 'xcb_glx_get_query_objectuiv_arb_request_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_647) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_query_objectuiv_arb_request_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (SWIG_ADA_OFFSET_OF (swig_ada_layout_647, major_opcode)
                            == 0,
                        "swig4ada: the member 'major_opcode' of the Ada record "
@@ -52701,6 +55183,10 @@ SWIG_ADA_LAYOUT_CHECK (
     sizeof (swig_ada_layout_648) == 32,
     "swig4ada: the Ada record of 'xcb_glx_get_query_objectuiv_arb_reply_t' "
     "has not the size of its class.")
+SWIG_ADA_LAYOUT_CHECK (
+    SWIG_ADA_ALIGN_OF (swig_ada_layout_648) == 4,
+    "swig4ada: the Ada record of 'xcb_glx_get_query_objectuiv_arb_reply_t' "
+    "has not the alignment of its class.")
 SWIG_ADA_LAYOUT_CHECK (
     SWIG_ADA_OFFSET_OF (swig_ada_layout_648, response_type) == 0,
     "swig4ada: the member 'response_type' of the Ada record of "
