@@ -474,6 +474,117 @@ swig_ada_copied_or_moved (T & object)
 #endif
 #endif
 
+/* A type which the interface file alone declares is known to the compiler by the headers: as a pointer or a number,
+   which is a handle, or as a class. Ada has an address for it. A type which is no structure, class or union, and is
+   no larger than an address, is a handle, and the address holds its value itself; any other is an object, and the
+   address is that of one. */
+#include <string.h>
+#include <stdlib.h>
+
+#ifdef __cplusplus
+template < typename T > struct swig_ada_is_an_object
+{
+  template < typename U > static char (&has_members (int U::*))[2];	/* A class and a union have pointers to members. */
+                  template < typename U > static char has_members (...);
+
+  enum
+  { value = sizeof (has_members < T > (0)) == 2
+      || sizeof (T) > sizeof (void *) };
+};
+
+template < typename T, bool is_an_object =
+  swig_ada_is_an_object < T >::value > struct swig_ada_opaque {
+  /* The object whose address Ada gives: to be copied, or moved from where its class cannot be copied. */
+#if __cplusplus >= 201103L
+  static auto given (void *address)->
+    decltype (swig_ada_copied_or_moved (*static_cast < T * >(address)))
+#else
+  static T & given (void *address)
+#endif
+  {
+   return swig_ada_copied_or_moved (*static_cast < T * >(address));}
+
+   /* The address of a copy of the result, on the heap, which the caller owns: C++ returns an object in registers, or
+      in storage which the caller gives, and Ada takes an address. */
+   static void *taken (T & value)
+   {
+   return new T (SWIG_STD_MOVE (value));}
+
+   /* That copy is deleted, once Ada has done with it. */
+   static void freed (void *address)
+   {
+   delete static_cast < T * >(address);}
+   }; template < typename T > struct swig_ada_opaque <T, false > {
+
+   /* The handle which the address holds. */
+   static T given (void *address) {
+				   T value;
+				   memcpy (&value, &address, sizeof (T));
+				   return value;}
+
+				   /* An address which holds the handle, and nothing else. */
+				   static void *taken (const T & value)
+				   {
+				   void *address = 0;
+				   memcpy (&address, &value, sizeof (T));
+				   return address;}
+
+				   /* A handle is no copy: there is nothing to free. */
+				   static void freed (void *)
+				   {
+				   }
+				   };
+#else
+/* GCC and Clang say of what kind the type of a value is (12 is a structure, and 13 a union). With another compiler
+   a structure or a union which is no larger than an address is taken and given as a handle is, by its value: what
+   one function returns can still be given to another. */
+#if defined (__GNUC__)
+#define SWIG_ADA_IS_AN_OBJECT(value)   (   sizeof (value) > sizeof (void *)             \
+                                          || __builtin_classify_type (value) == 12       \
+                                          || __builtin_classify_type (value) == 13)
+#else
+#define SWIG_ADA_IS_AN_OBJECT(value)   (sizeof (value) > sizeof (void *))
+#endif
+
+SWIGINTERN void
+swig_ada_take (void *taken, void *given, size_t size, int is_an_object)
+{
+  if (is_an_object)
+    memcpy (taken, given, size);	/* The address is that of an object. */
+  else
+    memcpy (taken, &given, size);	/* The address holds the value itself. */
+}
+
+SWIGINTERN void *
+swig_ada_give (const void *returned, size_t size, int is_an_object)
+{
+  void           *given = 0;
+
+  if (is_an_object)
+    {
+      given = malloc (size);	/* A copy of the result, which the caller owns. */
+
+      if (given != 0)
+	{
+	  memcpy (given, returned, size);
+	}
+    }
+  else
+    {
+      memcpy (&given, returned, size);	/* An address which holds the value, and nothing else. */
+    }
+
+  return given;
+}
+
+SWIGINTERN void
+swig_ada_free_copy (void *given, int is_an_object)
+{
+  if (is_an_object)
+    free (given);		/* The copy which 'swig_ada_give' made. A handle is no copy. */
+}
+#endif
+
 void
 set_festival_libdir (const char *To)
 {
@@ -654,19 +765,18 @@ extern          "C"
 
   DllExport void SWIGSTDCALL Ada_festival_def_nff (void *a_arg1,
 						   void *a_arg2,
-						   EST_Item_featfunc * a_arg3,
-						   char *a_arg4)
+						   void *a_arg3, char *a_arg4)
   {
     EST_String     *arg1 = 0;
     EST_String     *arg2 = 0;
-    EST_Item_featfunc arg3;
+    SwigValueWrapper < EST_Item_featfunc > arg3;
     char           *arg4 = 0;
 
     arg1 = (EST_String *) a_arg1;
 
     arg2 = (EST_String *) a_arg2;
 
-    arg3 = swig_ada_copied_or_moved (*(EST_Item_featfunc *) a_arg3);
+    arg3 = swig_ada_opaque < EST_Item_featfunc >::given (a_arg3);
 
     arg4 = (char *) a_arg4;
 
@@ -675,36 +785,12 @@ extern          "C"
 
   }
 
-  DllExport void SWIGSTDCALL Ada_festival_def_ff_pref (void *a_arg1,
-						       void *a_arg2,
-						       void *a_arg3,
-						       char *a_arg4)
+  DllExport void *SWIGSTDCALL Ada_ffeature (void *a_arg1, void *a_arg2)
   {
-    EST_String     *arg1 = 0;
-    EST_String     *arg2 = 0;
-    FT_ff_pref_func arg3 = 0;
-    char           *arg4 = 0;
-
-    arg1 = (EST_String *) a_arg1;
-
-    arg2 = (EST_String *) a_arg2;
-
-    arg3 = (FT_ff_pref_func) a_arg3;
-
-    arg4 = (char *) a_arg4;
-
-    festival_def_ff_pref ((EST_String const &) *arg1,
-			  (EST_String const &) *arg2, arg3,
-			  (char const *) arg4);
-
-  }
-
-  DllExport EST_Val SWIGSTDCALL Ada_ffeature (void *a_arg1, void *a_arg2)
-  {
-    SwigValueWrapper < EST_Val > jresult;
+    void           *jresult;
     EST_Item       *arg1 = 0;
     EST_String     *arg2 = 0;
-    EST_Val         result;
+    SwigValueWrapper < EST_Val > result;
 
     arg1 = (EST_Item *) a_arg1;
 
@@ -712,7 +798,7 @@ extern          "C"
 
     result = ffeature (arg1, (EST_String const &) *arg2);
 
-    jresult = SWIG_STD_MOVE (*(&result));	// Both may be held in a 'SwigValueWrapper', which cannot be assigned to another, and whose address is that of its value. Moved, as the type may not be one which can be copied.
+    jresult = swig_ada_opaque < EST_Val >::taken (*(&result));
 
     return jresult;
 
@@ -776,59 +862,58 @@ extern          "C"
 
   }
 
-  DllExport EST_Val SWIGSTDCALL Ada_wagon_predict (void *a_arg1,
-						   LISP * a_arg2)
+  DllExport void *SWIGSTDCALL Ada_wagon_predict (void *a_arg1, void *a_arg2)
   {
-    SwigValueWrapper < EST_Val > jresult;
+    void           *jresult;
     EST_Item       *arg1 = 0;
-    LISP            arg2;
-    EST_Val         result;
+    SwigValueWrapper < LISP > arg2;
+    SwigValueWrapper < EST_Val > result;
 
     arg1 = (EST_Item *) a_arg1;
 
-    arg2 = swig_ada_copied_or_moved (*(LISP *) a_arg2);
+    arg2 = swig_ada_opaque < LISP >::given (a_arg2);
 
     result = wagon_predict (arg1, SWIG_STD_MOVE (*(&arg2)));
 
-    jresult = SWIG_STD_MOVE (*(&result));	// Both may be held in a 'SwigValueWrapper', which cannot be assigned to another, and whose address is that of its value. Moved, as the type may not be one which can be copied.
+    jresult = swig_ada_opaque < EST_Val >::taken (*(&result));
 
     return jresult;
 
   }
 
-  DllExport LISP SWIGSTDCALL Ada_wagon_pd (void *a_arg1, LISP * a_arg2)
+  DllExport void *SWIGSTDCALL Ada_wagon_pd (void *a_arg1, void *a_arg2)
   {
-    SwigValueWrapper < LISP > jresult;
+    void           *jresult;
     EST_Item       *arg1 = 0;
-    LISP            arg2;
-    LISP            result;
+    SwigValueWrapper < LISP > arg2;
+    SwigValueWrapper < LISP > result;
 
     arg1 = (EST_Item *) a_arg1;
 
-    arg2 = swig_ada_copied_or_moved (*(LISP *) a_arg2);
+    arg2 = swig_ada_opaque < LISP >::given (a_arg2);
 
     result = wagon_pd (arg1, SWIG_STD_MOVE (*(&arg2)));
 
-    jresult = SWIG_STD_MOVE (*(&result));	// Both may be held in a 'SwigValueWrapper', which cannot be assigned to another, and whose address is that of its value. Moved, as the type may not be one which can be copied.
+    jresult = swig_ada_opaque < LISP >::taken (*(&result));
 
     return jresult;
 
   }
 
-  DllExport EST_Val SWIGSTDCALL Ada_lr_predict (void *a_arg1, LISP * a_arg2)
+  DllExport void *SWIGSTDCALL Ada_lr_predict (void *a_arg1, void *a_arg2)
   {
-    SwigValueWrapper < EST_Val > jresult;
+    void           *jresult;
     EST_Item       *arg1 = 0;
-    LISP            arg2;
-    EST_Val         result;
+    SwigValueWrapper < LISP > arg2;
+    SwigValueWrapper < EST_Val > result;
 
     arg1 = (EST_Item *) a_arg1;
 
-    arg2 = swig_ada_copied_or_moved (*(LISP *) a_arg2);
+    arg2 = swig_ada_opaque < LISP >::given (a_arg2);
 
     result = lr_predict (arg1, SWIG_STD_MOVE (*(&arg2)));
 
-    jresult = SWIG_STD_MOVE (*(&result));	// Both may be held in a 'SwigValueWrapper', which cannot be assigned to another, and whose address is that of its value. Moved, as the type may not be one which can be copied.
+    jresult = swig_ada_opaque < EST_Val >::taken (*(&result));
 
     return jresult;
 
@@ -906,63 +991,61 @@ extern          "C"
 
   }
 
-  DllExport LISP SWIGSTDCALL Ada_lisp_wfst_transduce (LISP * a_arg1,
-						      LISP * a_arg2)
+  DllExport void *SWIGSTDCALL Ada_lisp_wfst_transduce (void *a_arg1,
+						       void *a_arg2)
   {
-    SwigValueWrapper < LISP > jresult;
-    LISP            arg1;
-    LISP            arg2;
-    LISP            result;
+    void           *jresult;
+    SwigValueWrapper < LISP > arg1;
+    SwigValueWrapper < LISP > arg2;
+    SwigValueWrapper < LISP > result;
 
-    arg1 = swig_ada_copied_or_moved (*(LISP *) a_arg1);
+    arg1 = swig_ada_opaque < LISP >::given (a_arg1);
 
-    arg2 = swig_ada_copied_or_moved (*(LISP *) a_arg2);
+    arg2 = swig_ada_opaque < LISP >::given (a_arg2);
 
     result =
       lisp_wfst_transduce (SWIG_STD_MOVE (*(&arg1)),
 			   SWIG_STD_MOVE (*(&arg2)));
 
-    jresult = SWIG_STD_MOVE (*(&result));	// Both may be held in a 'SwigValueWrapper', which cannot be assigned to another, and whose address is that of its value. Moved, as the type may not be one which can be copied.
+    jresult = swig_ada_opaque < LISP >::taken (*(&result));
 
     return jresult;
 
   }
 
-  DllExport EST_String SWIGSTDCALL Ada_map_pos__SWIG_0 (LISP * a_arg1,
-							void *a_arg2)
+  DllExport void *SWIGSTDCALL Ada_map_pos__SWIG_0 (void *a_arg1, void *a_arg2)
   {
-    SwigValueWrapper < EST_String > jresult;
-    LISP            arg1;
+    void           *jresult;
+    SwigValueWrapper < LISP > arg1;
     EST_String     *arg2 = 0;
-    EST_String      result;
+    SwigValueWrapper < EST_String > result;
 
-    arg1 = swig_ada_copied_or_moved (*(LISP *) a_arg1);
+    arg1 = swig_ada_opaque < LISP >::given (a_arg1);
 
     arg2 = (EST_String *) a_arg2;
 
     result = map_pos (SWIG_STD_MOVE (*(&arg1)), (EST_String const &) *arg2);
 
-    jresult = SWIG_STD_MOVE (*(&result));	// Both may be held in a 'SwigValueWrapper', which cannot be assigned to another, and whose address is that of its value. Moved, as the type may not be one which can be copied.
+    jresult = swig_ada_opaque < EST_String >::taken (*(&result));
 
     return jresult;
 
   }
 
-  DllExport LISP SWIGSTDCALL Ada_map_pos__SWIG_1 (LISP * a_arg1,
-						  LISP * a_arg2)
+  DllExport void *SWIGSTDCALL Ada_map_pos__SWIG_1 (void *a_arg1, void *a_arg2)
   {
-    SwigValueWrapper < LISP > jresult;
-    LISP            arg1;
-    LISP            arg2;
-    LISP            result;
+    void           *jresult;
+    SwigValueWrapper < LISP > arg1;
+    SwigValueWrapper < LISP > arg2;
+    SwigValueWrapper < LISP > result;
 
-    arg1 = swig_ada_copied_or_moved (*(LISP *) a_arg1);
+    arg1 = swig_ada_opaque < LISP >::given (a_arg1);
 
-    arg2 = swig_ada_copied_or_moved (*(LISP *) a_arg2);
+    arg2 = swig_ada_opaque < LISP >::given (a_arg2);
 
     result = map_pos (SWIG_STD_MOVE (*(&arg1)), SWIG_STD_MOVE (*(&arg2)));
 
-    jresult = SWIG_STD_MOVE (*(&result));	// Both may be held in a 'SwigValueWrapper', which cannot be assigned to another, and whose address is that of its value. Moved, as the type may not be one which can be copied.
+    jresult = swig_ada_opaque < LISP >::taken (*(&result));
 
     return jresult;
 
@@ -978,31 +1061,31 @@ extern          "C"
 
   }
 
-  DllExport LISP SWIGSTDCALL Ada_utt_iform (void *a_arg1)
+  DllExport void *SWIGSTDCALL Ada_utt_iform (void *a_arg1)
   {
-    SwigValueWrapper < LISP > jresult;
+    void           *jresult;
     EST_Utterance  *arg1 = 0;
-    LISP            result;
+    SwigValueWrapper < LISP > result;
 
     arg1 = (EST_Utterance *) a_arg1;
 
     result = utt_iform (*arg1);
 
-    jresult = SWIG_STD_MOVE (*(&result));	// Both may be held in a 'SwigValueWrapper', which cannot be assigned to another, and whose address is that of its value. Moved, as the type may not be one which can be copied.
+    jresult = swig_ada_opaque < LISP >::taken (*(&result));
 
     return jresult;
 
   }
 
   DllExport void SWIGSTDCALL Ada_add_item_features (void *a_arg1,
-						    LISP * a_arg2)
+						    void *a_arg2)
   {
     EST_Item       *arg1 = 0;
-    LISP            arg2;
+    SwigValueWrapper < LISP > arg2;
 
     arg1 = (EST_Item *) a_arg1;
 
-    arg2 = swig_ada_copied_or_moved (*(LISP *) a_arg2);
+    arg2 = swig_ada_opaque < LISP >::given (a_arg2);
 
     add_item_features (arg1, SWIG_STD_MOVE (*(&arg2)));
 
@@ -1014,17 +1097,17 @@ extern          "C"
 
   }
 
-  DllExport LISP SWIGSTDCALL Ada_ft_get_param (void *a_arg1)
+  DllExport void *SWIGSTDCALL Ada_ft_get_param (void *a_arg1)
   {
-    SwigValueWrapper < LISP > jresult;
+    void           *jresult;
     EST_String     *arg1 = 0;
-    LISP            result;
+    SwigValueWrapper < LISP > result;
 
     arg1 = (EST_String *) a_arg1;
 
     result = ft_get_param ((EST_String const &) *arg1);
 
-    jresult = SWIG_STD_MOVE (*(&result));	// Both may be held in a 'SwigValueWrapper', which cannot be assigned to another, and whose address is that of its value. Moved, as the type may not be one which can be copied.
+    jresult = swig_ada_opaque < LISP >::taken (*(&result));
 
     return jresult;
 
@@ -1047,6 +1130,21 @@ extern          "C"
 extern          "C"
 {
 #endif
+  extern          "C" void ada_free_festival_EST_Val (void *object)
+  {
+    swig_ada_opaque < EST_Val >::freed (object);
+  }
+
+  extern          "C" void ada_free_festival_LISP (void *object)
+  {
+    swig_ada_opaque < LISP >::freed (object);
+  }
+
+  extern          "C" void ada_free_festival_EST_String (void *object)
+  {
+    swig_ada_opaque < EST_String >::freed (object);
+  }
+
 #ifdef __cplusplus
 }
 #endif
