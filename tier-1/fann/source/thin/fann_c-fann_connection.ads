@@ -27,7 +27,7 @@ package fann_c.fann_connection is
    package C_Pointers is new Interfaces.C.Pointers
      (Index => Interfaces.C.size_t, Element => fann_c.fann_connection.Item,
       Element_Array      => fann_c.fann_connection.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (from_neuron => 0, to_neuron => 0, weight => 0.0));
 
    subtype Pointer is C_Pointers.Pointer;
 

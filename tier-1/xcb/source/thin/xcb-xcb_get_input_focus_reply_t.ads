@@ -32,7 +32,12 @@ package xcb.xcb_get_input_focus_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_get_input_focus_reply_t.Item,
       Element_Array      => xcb.xcb_get_input_focus_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         revert_to     => 0,
+         sequence      => 0,
+         length        => 0,
+         focus         => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

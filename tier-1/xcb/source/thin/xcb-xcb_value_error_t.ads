@@ -32,7 +32,14 @@ package xcb.xcb_value_error_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_value_error_t.Item,
       Element_Array      => xcb.xcb_value_error_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         error_code    => 0,
+         sequence      => 0,
+         bad_value     => 0,
+         minor_opcode  => 0,
+         major_opcode  => 0,
+         pad0          => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

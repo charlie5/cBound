@@ -25,7 +25,7 @@ package fann_c.fann_layer is
    package C_Pointers is new Interfaces.C.Pointers
      (Index => Interfaces.C.size_t, Element => fann_c.fann_layer.Item,
       Element_Array      => fann_c.fann_layer.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (first_neuron => null, last_neuron => null));
 
    subtype Pointer is C_Pointers.Pointer;
 

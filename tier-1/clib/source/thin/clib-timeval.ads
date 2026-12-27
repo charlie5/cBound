@@ -25,7 +25,7 @@ package clib.timeval is
    package C_Pointers is new Interfaces.C.Pointers
      (Index              => Interfaces.C.size_t, Element => clib.timeval.Item,
       Element_Array      => clib.timeval.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (tv_sec => 0, tv_usec => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -34,7 +34,13 @@ package xcb.xcb_configure_window_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_configure_window_request_t.Item,
       Element_Array      => xcb.xcb_configure_window_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         pad0         => 0,
+         length       => 0,
+         window       => 0,
+         value_mask   => 0,
+         pad1         => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

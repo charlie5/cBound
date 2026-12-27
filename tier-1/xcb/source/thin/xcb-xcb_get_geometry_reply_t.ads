@@ -39,7 +39,18 @@ package xcb.xcb_get_geometry_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_get_geometry_reply_t.Item,
       Element_Array      => xcb.xcb_get_geometry_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         depth         => 0,
+         sequence      => 0,
+         length        => 0,
+         root          => 0,
+         x             => 0,
+         y             => 0,
+         width         => 0,
+         height        => 0,
+         border_width  => 0,
+         pad0          => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

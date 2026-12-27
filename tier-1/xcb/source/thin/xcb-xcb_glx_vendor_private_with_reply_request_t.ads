@@ -34,7 +34,12 @@ package xcb.xcb_glx_vendor_private_with_reply_request_t is
       Element => xcb.xcb_glx_vendor_private_with_reply_request_t.Item,
       Element_Array      =>
         xcb.xcb_glx_vendor_private_with_reply_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         minor_opcode => 0,
+         length       => 0,
+         vendor_code  => 0,
+         context_tag  => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

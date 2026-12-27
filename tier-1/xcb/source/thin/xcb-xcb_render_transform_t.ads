@@ -35,7 +35,16 @@ package xcb.xcb_render_transform_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_render_transform_t.Item,
       Element_Array      => xcb.xcb_render_transform_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (matrix11 => 0,
+         matrix12 => 0,
+         matrix13 => 0,
+         matrix21 => 0,
+         matrix22 => 0,
+         matrix23 => 0,
+         matrix31 => 0,
+         matrix32 => 0,
+         matrix33 => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

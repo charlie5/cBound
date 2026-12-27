@@ -45,7 +45,27 @@ package xcb.xcb_setup_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_setup_t.Item,
       Element_Array      => xcb.xcb_setup_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (status                      => 0,
+         pad0                        => 0,
+         protocol_major_version      => 0,
+         protocol_minor_version      => 0,
+         length                      => 0,
+         release_number              => 0,
+         resource_id_base            => 0,
+         resource_id_mask            => 0,
+         motion_buffer_size          => 0,
+         vendor_len                  => 0,
+         maximum_request_length      => 0,
+         roots_len                   => 0,
+         pixmap_formats_len          => 0,
+         image_byte_order            => 0,
+         bitmap_format_bit_order     => 0,
+         bitmap_format_scanline_unit => 0,
+         bitmap_format_scanline_pad  => 0,
+         min_keycode                 => 0,
+         max_keycode                 => 0,
+         pad1                        => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

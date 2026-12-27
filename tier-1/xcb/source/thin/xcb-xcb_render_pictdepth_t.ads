@@ -32,7 +32,8 @@ package xcb.xcb_render_pictdepth_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_render_pictdepth_t.Item,
       Element_Array      => xcb.xcb_render_pictdepth_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (depth => 0, pad0 => 0, num_visuals => 0, pad1 => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -29,7 +29,7 @@ package xcb.xcb_render_animcursorelt_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_render_animcursorelt_t.Item,
       Element_Array      => xcb.xcb_render_animcursorelt_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (cursor => 0, the_delay => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

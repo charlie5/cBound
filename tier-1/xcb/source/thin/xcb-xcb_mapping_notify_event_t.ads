@@ -34,7 +34,14 @@ package xcb.xcb_mapping_notify_event_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_mapping_notify_event_t.Item,
       Element_Array      => xcb.xcb_mapping_notify_event_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         pad0          => 0,
+         sequence      => 0,
+         request       => 0,
+         first_keycode => 0,
+         count         => 0,
+         pad1          => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

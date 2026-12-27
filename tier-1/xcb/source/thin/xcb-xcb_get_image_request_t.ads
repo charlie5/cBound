@@ -36,7 +36,16 @@ package xcb.xcb_get_image_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_get_image_request_t.Item,
       Element_Array      => xcb.xcb_get_image_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         format       => 0,
+         length       => 0,
+         drawable     => 0,
+         x            => 0,
+         y            => 0,
+         width        => 0,
+         height       => 0,
+         plane_mask   => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

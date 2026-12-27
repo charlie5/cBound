@@ -32,7 +32,12 @@ package xcb.xcb_destroy_notify_event_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_destroy_notify_event_t.Item,
       Element_Array      => xcb.xcb_destroy_notify_event_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         pad0          => 0,
+         sequence      => 0,
+         event         => 0,
+         window        => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

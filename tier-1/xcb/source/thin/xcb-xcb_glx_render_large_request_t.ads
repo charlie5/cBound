@@ -34,7 +34,14 @@ package xcb.xcb_glx_render_large_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_glx_render_large_request_t.Item,
       Element_Array      => xcb.xcb_glx_render_large_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode  => 0,
+         minor_opcode  => 0,
+         length        => 0,
+         context_tag   => 0,
+         request_num   => 0,
+         request_total => 0,
+         data_len      => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

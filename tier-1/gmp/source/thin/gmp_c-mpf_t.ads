@@ -23,7 +23,9 @@ package gmp_c.mpf_t is
    package C_Pointers is new Interfaces.C.Pointers
      (Index              => Interfaces.C.size_t, Element => gmp_c.mpf_t.Item,
       Element_Array      => gmp_c.mpf_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (others =>
+           (a_mp_prec => 0, a_mp_size => 0, a_mp_exp => 0, a_mp_d => null)));
 
    subtype Pointer is C_Pointers.Pointer;
 

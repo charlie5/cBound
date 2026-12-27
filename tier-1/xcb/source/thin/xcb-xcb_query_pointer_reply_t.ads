@@ -40,7 +40,19 @@ package xcb.xcb_query_pointer_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_query_pointer_reply_t.Item,
       Element_Array      => xcb.xcb_query_pointer_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         same_screen   => 0,
+         sequence      => 0,
+         length        => 0,
+         root          => 0,
+         child         => 0,
+         root_x        => 0,
+         root_y        => 0,
+         win_x         => 0,
+         win_y         => 0,
+         mask          => 0,
+         pad0          => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

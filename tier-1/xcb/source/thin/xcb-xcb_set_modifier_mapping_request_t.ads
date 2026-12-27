@@ -30,7 +30,8 @@ package xcb.xcb_set_modifier_mapping_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_set_modifier_mapping_request_t.Item,
       Element_Array      => xcb.xcb_set_modifier_mapping_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0, keycodes_per_modifier => 0, length => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

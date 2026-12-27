@@ -34,7 +34,14 @@ package xcb.xcb_create_pixmap_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_create_pixmap_request_t.Item,
       Element_Array      => xcb.xcb_create_pixmap_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         depth        => 0,
+         length       => 0,
+         pid          => 0,
+         drawable     => 0,
+         width        => 0,
+         height       => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

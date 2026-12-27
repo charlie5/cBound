@@ -32,7 +32,12 @@ package xcb.xcb_xc_misc_get_version_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_xc_misc_get_version_request_t.Item,
       Element_Array      => xcb.xcb_xc_misc_get_version_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode         => 0,
+         minor_opcode         => 0,
+         length               => 0,
+         client_major_version => 0,
+         client_minor_version => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

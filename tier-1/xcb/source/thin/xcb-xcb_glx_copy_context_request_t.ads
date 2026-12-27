@@ -34,7 +34,14 @@ package xcb.xcb_glx_copy_context_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_glx_copy_context_request_t.Item,
       Element_Array      => xcb.xcb_glx_copy_context_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode    => 0,
+         minor_opcode    => 0,
+         length          => 0,
+         src             => 0,
+         dest            => 0,
+         mask            => 0,
+         src_context_tag => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -5,6 +5,7 @@ with gmp_c.mpz_t;
 with Interfaces.C;
 use Interfaces.C;
 with Interfaces.C.Pointers;
+with System;
 
 package gmp_c.a_a_gmp_randstate_struct is
 
@@ -30,7 +31,14 @@ package gmp_c.a_a_gmp_randstate_struct is
      (Index              => Interfaces.C.size_t,
       Element            => gmp_c.a_a_gmp_randstate_struct.Item,
       Element_Array      => gmp_c.a_a_gmp_randstate_struct.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (a_mp_seed    =>
+           (others => (a_mp_alloc => 0, a_mp_size => 0, a_mp_d => null)),
+         a_mp_alg     => gmp_c.gmp_randalg_t'Val (0),
+         a_mp_algdata =>
+           (union_Variant =>
+              gmp_c.a_a_gmp_randstate_struct_a_mp_algdata.a_mp_lc_variant,
+            a_mp_lc       => system.null_Address)));
 
    subtype Pointer is C_Pointers.Pointer;
 

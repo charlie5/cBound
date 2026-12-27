@@ -33,7 +33,15 @@ package xcb.xcb_visualtype_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_visualtype_t.Item,
       Element_Array      => xcb.xcb_visualtype_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (visual_id          => 0,
+         a_class            => 0,
+         bits_per_rgb_value => 0,
+         colormap_entries   => 0,
+         red_mask           => 0,
+         green_mask         => 0,
+         blue_mask          => 0,
+         pad0               => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

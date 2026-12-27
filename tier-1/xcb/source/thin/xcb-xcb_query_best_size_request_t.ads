@@ -33,7 +33,13 @@ package xcb.xcb_query_best_size_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_query_best_size_request_t.Item,
       Element_Array      => xcb.xcb_query_best_size_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         a_class      => 0,
+         length       => 0,
+         drawable     => 0,
+         width        => 0,
+         height       => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

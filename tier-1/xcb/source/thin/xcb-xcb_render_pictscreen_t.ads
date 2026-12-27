@@ -29,7 +29,7 @@ package xcb.xcb_render_pictscreen_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_render_pictscreen_t.Item,
       Element_Array      => xcb.xcb_render_pictscreen_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (num_depths => 0, fallback => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

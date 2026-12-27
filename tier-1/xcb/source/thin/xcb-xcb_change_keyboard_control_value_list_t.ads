@@ -36,7 +36,15 @@ package xcb.xcb_change_keyboard_control_value_list_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_change_keyboard_control_value_list_t.Item,
       Element_Array => xcb.xcb_change_keyboard_control_value_list_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (key_click_percent => 0,
+         bell_percent      => 0,
+         bell_pitch        => 0,
+         bell_duration     => 0,
+         led               => 0,
+         led_mode          => 0,
+         key               => 0,
+         auto_repeat_mode  => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -35,7 +35,15 @@ package xcb.xcb_clear_area_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_clear_area_request_t.Item,
       Element_Array      => xcb.xcb_clear_area_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         exposures    => 0,
+         length       => 0,
+         window       => 0,
+         x            => 0,
+         y            => 0,
+         width        => 0,
+         height       => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

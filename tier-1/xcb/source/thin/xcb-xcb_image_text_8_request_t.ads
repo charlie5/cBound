@@ -34,7 +34,14 @@ package xcb.xcb_image_text_8_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_image_text_8_request_t.Item,
       Element_Array      => xcb.xcb_image_text_8_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         string_len   => 0,
+         length       => 0,
+         drawable     => 0,
+         gc           => 0,
+         x            => 0,
+         y            => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

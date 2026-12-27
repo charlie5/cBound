@@ -37,7 +37,17 @@ package xcb.xcb_grab_pointer_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_grab_pointer_request_t.Item,
       Element_Array      => xcb.xcb_grab_pointer_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode  => 0,
+         owner_events  => 0,
+         length        => 0,
+         grab_window   => 0,
+         event_mask    => 0,
+         pointer_mode  => 0,
+         keyboard_mode => 0,
+         confine_to    => 0,
+         cursor        => 0,
+         time          => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

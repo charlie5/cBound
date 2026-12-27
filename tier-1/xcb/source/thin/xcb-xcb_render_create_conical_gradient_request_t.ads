@@ -37,7 +37,14 @@ package xcb.xcb_render_create_conical_gradient_request_t is
       Element => xcb.xcb_render_create_conical_gradient_request_t.Item,
       Element_Array      =>
         xcb.xcb_render_create_conical_gradient_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         minor_opcode => 0,
+         length       => 0,
+         picture      => 0,
+         center       => (x => 0, y => 0),
+         angle        => 0,
+         num_stops    => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

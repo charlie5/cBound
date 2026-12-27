@@ -29,7 +29,11 @@ package xcb.xcb_auth_info_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_auth_info_t.Item,
       Element_Array      => xcb.xcb_auth_info_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (namelen => 0,
+         name    => Interfaces.C.Strings.Null_Ptr,
+         datalen => 0,
+         data    => Interfaces.C.Strings.Null_Ptr));
 
    subtype Pointer is C_Pointers.Pointer;
 

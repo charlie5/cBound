@@ -32,7 +32,13 @@ package xcb.xcb_focus_in_event_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_focus_in_event_t.Item,
       Element_Array      => xcb.xcb_focus_in_event_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         detail        => 0,
+         sequence      => 0,
+         event         => 0,
+         mode          => 0,
+         pad0          => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

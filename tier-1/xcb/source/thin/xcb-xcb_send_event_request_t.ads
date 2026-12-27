@@ -34,7 +34,13 @@ package xcb.xcb_send_event_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_send_event_request_t.Item,
       Element_Array      => xcb.xcb_send_event_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         propagate    => 0,
+         length       => 0,
+         destination  => 0,
+         event_mask   => 0,
+         event        => (others => Interfaces.C.char'Val (0))));
 
    subtype Pointer is C_Pointers.Pointer;
 

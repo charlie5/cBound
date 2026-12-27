@@ -36,7 +36,15 @@ package xcb.xcb_get_property_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_get_property_reply_t.Item,
       Element_Array      => xcb.xcb_get_property_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         format        => 0,
+         sequence      => 0,
+         length        => 0,
+         the_type      => 0,
+         bytes_after   => 0,
+         value_len     => 0,
+         pad0          => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

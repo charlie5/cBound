@@ -40,7 +40,23 @@ package xcb.xcb_screen_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_screen_t.Item,
       Element_Array      => xcb.xcb_screen_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (root                  => 0,
+         default_colormap      => 0,
+         white_pixel           => 0,
+         black_pixel           => 0,
+         current_input_masks   => 0,
+         width_in_pixels       => 0,
+         height_in_pixels      => 0,
+         width_in_millimeters  => 0,
+         height_in_millimeters => 0,
+         min_installed_maps    => 0,
+         max_installed_maps    => 0,
+         root_visual           => 0,
+         backing_stores        => 0,
+         save_unders           => 0,
+         root_depth            => 0,
+         allowed_depths_len    => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

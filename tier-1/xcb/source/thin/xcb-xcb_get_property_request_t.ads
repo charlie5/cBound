@@ -35,7 +35,15 @@ package xcb.xcb_get_property_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_get_property_request_t.Item,
       Element_Array      => xcb.xcb_get_property_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         a_delete     => 0,
+         length       => 0,
+         window       => 0,
+         property     => 0,
+         the_type     => 0,
+         long_offset  => 0,
+         long_length  => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -23,7 +23,10 @@ package gmp_c.mpq_t is
    package C_Pointers is new Interfaces.C.Pointers
      (Index              => Interfaces.C.size_t, Element => gmp_c.mpq_t.Item,
       Element_Array      => gmp_c.mpq_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (others =>
+           (a_mp_num => (a_mp_alloc => 0, a_mp_size => 0, a_mp_d => null),
+            a_mp_den => (a_mp_alloc => 0, a_mp_size => 0, a_mp_d => null))));
 
    subtype Pointer is C_Pointers.Pointer;
 

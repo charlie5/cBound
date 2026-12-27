@@ -32,7 +32,8 @@ package xcb.xcb_render_indexvalue_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_render_indexvalue_t.Item,
       Element_Array      => xcb.xcb_render_indexvalue_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (pixel => 0, red => 0, green => 0, blue => 0, alpha => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

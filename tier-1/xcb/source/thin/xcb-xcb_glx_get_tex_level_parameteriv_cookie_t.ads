@@ -30,7 +30,7 @@ package xcb.xcb_glx_get_tex_level_parameteriv_cookie_t is
       Element => xcb.xcb_glx_get_tex_level_parameteriv_cookie_t.Item,
       Element_Array      =>
         xcb.xcb_glx_get_tex_level_parameteriv_cookie_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (sequence => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

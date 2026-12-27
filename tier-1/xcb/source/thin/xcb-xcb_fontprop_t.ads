@@ -26,7 +26,7 @@ package xcb.xcb_fontprop_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_fontprop_t.Item,
       Element_Array      => xcb.xcb_fontprop_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (name => 0, value => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

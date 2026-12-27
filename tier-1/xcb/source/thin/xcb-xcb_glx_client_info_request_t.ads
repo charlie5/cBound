@@ -33,7 +33,13 @@ package xcb.xcb_glx_client_info_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_glx_client_info_request_t.Item,
       Element_Array      => xcb.xcb_glx_client_info_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode  => 0,
+         minor_opcode  => 0,
+         length        => 0,
+         major_version => 0,
+         minor_version => 0,
+         str_len       => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

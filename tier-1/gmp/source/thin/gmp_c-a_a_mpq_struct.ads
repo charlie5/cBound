@@ -25,7 +25,9 @@ package gmp_c.a_a_mpq_struct is
    package C_Pointers is new Interfaces.C.Pointers
      (Index => Interfaces.C.size_t, Element => gmp_c.a_a_mpq_struct.Item,
       Element_Array      => gmp_c.a_a_mpq_struct.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (a_mp_num => (a_mp_alloc => 0, a_mp_size => 0, a_mp_d => null),
+         a_mp_den => (a_mp_alloc => 0, a_mp_size => 0, a_mp_d => null)));
 
    subtype Pointer is C_Pointers.Pointer;
 

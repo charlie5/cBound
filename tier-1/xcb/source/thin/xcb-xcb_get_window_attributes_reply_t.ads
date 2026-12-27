@@ -47,7 +47,26 @@ package xcb.xcb_get_window_attributes_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_get_window_attributes_reply_t.Item,
       Element_Array      => xcb.xcb_get_window_attributes_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type         => 0,
+         backing_store         => 0,
+         sequence              => 0,
+         length                => 0,
+         visual                => 0,
+         a_class               => 0,
+         bit_gravity           => 0,
+         win_gravity           => 0,
+         backing_planes        => 0,
+         backing_pixel         => 0,
+         save_under            => 0,
+         map_is_installed      => 0,
+         map_state             => 0,
+         override_redirect     => 0,
+         colormap              => 0,
+         all_event_masks       => 0,
+         your_event_mask       => 0,
+         do_not_propagate_mask => 0,
+         pad0                  => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

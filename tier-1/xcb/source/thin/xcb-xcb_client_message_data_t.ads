@@ -39,7 +39,8 @@ package xcb.xcb_client_message_data_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_client_message_data_t.Item,
       Element_Array      => xcb.xcb_client_message_data_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (union_Variant => data8_variant, data8 => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

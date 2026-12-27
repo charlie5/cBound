@@ -28,7 +28,7 @@ package xcb.xcb_segment_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_segment_t.Item,
       Element_Array      => xcb.xcb_segment_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (x1 => 0, y1 => 0, x2 => 0, y2 => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -22,8 +22,12 @@ package TensorFlow_C.TF_AllocatorAttributes is
    -- Pointer
    --
    package C_Pointers is new Interfaces.C.Pointers
-     (Index         => Interfaces.C.size_t, Element => TensorFlow_C.TF_AllocatorAttributes.Item,
-      Element_Array => TensorFlow_C.TF_AllocatorAttributes.Item_Array, Default_Terminator => (others => <>));
+     (Index              => Interfaces.C.size_t,
+      Element            => TensorFlow_C.TF_AllocatorAttributes.Item,
+      Element_Array      => TensorFlow_C.TF_AllocatorAttributes.Item_Array,
+      Default_Terminator =>
+        (struct_size => 0,
+         on_host     => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

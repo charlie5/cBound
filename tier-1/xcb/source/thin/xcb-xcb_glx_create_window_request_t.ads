@@ -35,7 +35,15 @@ package xcb.xcb_glx_create_window_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_glx_create_window_request_t.Item,
       Element_Array      => xcb.xcb_glx_create_window_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         minor_opcode => 0,
+         length       => 0,
+         screen       => 0,
+         fbconfig     => 0,
+         window       => 0,
+         glx_window   => 0,
+         num_attribs  => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

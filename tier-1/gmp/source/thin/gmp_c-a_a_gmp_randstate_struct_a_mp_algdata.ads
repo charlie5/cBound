@@ -4,6 +4,7 @@ with swig;
 with Interfaces.C;
 use Interfaces.C;
 with Interfaces.C.Pointers;
+with System;
 
 package gmp_c.a_a_gmp_randstate_struct_a_mp_algdata is
 
@@ -36,7 +37,8 @@ package gmp_c.a_a_gmp_randstate_struct_a_mp_algdata is
      (Index              => Interfaces.C.size_t,
       Element            => gmp_c.a_a_gmp_randstate_struct_a_mp_algdata.Item,
       Element_Array => gmp_c.a_a_gmp_randstate_struct_a_mp_algdata.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (union_Variant => a_mp_lc_variant, a_mp_lc => system.null_Address));
 
    subtype Pointer is C_Pointers.Pointer;
 

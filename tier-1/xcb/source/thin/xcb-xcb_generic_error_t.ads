@@ -35,7 +35,16 @@ package xcb.xcb_generic_error_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_generic_error_t.Item,
       Element_Array      => xcb.xcb_generic_error_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         error_code    => 0,
+         sequence      => 0,
+         resource_id   => 0,
+         minor_code    => 0,
+         major_code    => 0,
+         pad0          => 0,
+         pad           => (others => 0),
+         full_sequence => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

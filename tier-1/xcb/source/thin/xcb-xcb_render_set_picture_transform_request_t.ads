@@ -35,7 +35,21 @@ package xcb.xcb_render_set_picture_transform_request_t is
       Element => xcb.xcb_render_set_picture_transform_request_t.Item,
       Element_Array      =>
         xcb.xcb_render_set_picture_transform_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         minor_opcode => 0,
+         length       => 0,
+         picture      => 0,
+         transform    =>
+           (matrix11 => 0,
+            matrix12 => 0,
+            matrix13 => 0,
+            matrix21 => 0,
+            matrix22 => 0,
+            matrix23 => 0,
+            matrix31 => 0,
+            matrix32 => 0,
+            matrix33 => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -36,7 +36,13 @@ package xcb.xcb_render_query_pict_index_values_reply_t is
       Element => xcb.xcb_render_query_pict_index_values_reply_t.Item,
       Element_Array      =>
         xcb.xcb_render_query_pict_index_values_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         pad0          => 0,
+         sequence      => 0,
+         length        => 0,
+         num_values    => 0,
+         pad1          => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -34,7 +34,14 @@ package xcb.xcb_translate_coordinates_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_translate_coordinates_reply_t.Item,
       Element_Array      => xcb.xcb_translate_coordinates_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         same_screen   => 0,
+         sequence      => 0,
+         length        => 0,
+         child         => 0,
+         dst_x         => 0,
+         dst_y         => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

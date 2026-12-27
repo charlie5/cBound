@@ -41,7 +41,20 @@ package xcb.xcb_render_create_picture_value_list_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_render_create_picture_value_list_t.Item,
       Element_Array => xcb.xcb_render_create_picture_value_list_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (repeat           => 0,
+         alphamap         => 0,
+         alphaxorigin     => 0,
+         alphayorigin     => 0,
+         clipxorigin      => 0,
+         clipyorigin      => 0,
+         clipmask         => 0,
+         graphicsexposure => 0,
+         subwindowmode    => 0,
+         polyedge         => 0,
+         polymode         => 0,
+         dither           => 0,
+         componentalpha   => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

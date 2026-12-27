@@ -33,7 +33,8 @@ package xcb.xcb_render_glyphinfo_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_render_glyphinfo_t.Item,
       Element_Array      => xcb.xcb_render_glyphinfo_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (width => 0, height => 0, x => 0, y => 0, x_off => 0, y_off => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

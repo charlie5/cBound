@@ -27,7 +27,7 @@ package xcb.xcb_host_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_host_t.Item,
       Element_Array      => xcb.xcb_host_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (family => 0, pad0 => 0, address_len => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

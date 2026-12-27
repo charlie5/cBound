@@ -48,7 +48,31 @@ package clib.lconv is
    package C_Pointers is new Interfaces.C.Pointers
      (Index              => Interfaces.C.size_t, Element => clib.lconv.Item,
       Element_Array      => clib.lconv.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (decimal_point      => Interfaces.C.Strings.Null_Ptr,
+         thousands_sep      => Interfaces.C.Strings.Null_Ptr,
+         grouping           => Interfaces.C.Strings.Null_Ptr,
+         int_curr_symbol    => Interfaces.C.Strings.Null_Ptr,
+         currency_symbol    => Interfaces.C.Strings.Null_Ptr,
+         mon_decimal_point  => Interfaces.C.Strings.Null_Ptr,
+         mon_thousands_sep  => Interfaces.C.Strings.Null_Ptr,
+         mon_grouping       => Interfaces.C.Strings.Null_Ptr,
+         positive_sign      => Interfaces.C.Strings.Null_Ptr,
+         negative_sign      => Interfaces.C.Strings.Null_Ptr,
+         int_frac_digits    => Interfaces.C.char'Val (0),
+         frac_digits        => Interfaces.C.char'Val (0),
+         p_cs_precedes      => Interfaces.C.char'Val (0),
+         p_sep_by_space     => Interfaces.C.char'Val (0),
+         n_cs_precedes      => Interfaces.C.char'Val (0),
+         n_sep_by_space     => Interfaces.C.char'Val (0),
+         p_sign_posn        => Interfaces.C.char'Val (0),
+         n_sign_posn        => Interfaces.C.char'Val (0),
+         int_p_cs_precedes  => Interfaces.C.char'Val (0),
+         int_p_sep_by_space => Interfaces.C.char'Val (0),
+         int_n_cs_precedes  => Interfaces.C.char'Val (0),
+         int_n_sep_by_space => Interfaces.C.char'Val (0),
+         int_p_sign_posn    => Interfaces.C.char'Val (0),
+         int_n_sign_posn    => Interfaces.C.char'Val (0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

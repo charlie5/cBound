@@ -30,7 +30,13 @@ package xcb.xcb_charinfo_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_charinfo_t.Item,
       Element_Array      => xcb.xcb_charinfo_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (left_side_bearing  => 0,
+         right_side_bearing => 0,
+         character_width    => 0,
+         ascent             => 0,
+         descent            => 0,
+         attributes         => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

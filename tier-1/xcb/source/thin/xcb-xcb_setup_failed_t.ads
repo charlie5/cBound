@@ -30,7 +30,12 @@ package xcb.xcb_setup_failed_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_setup_failed_t.Item,
       Element_Array      => xcb.xcb_setup_failed_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (status                 => 0,
+         reason_len             => 0,
+         protocol_major_version => 0,
+         protocol_minor_version => 0,
+         length                 => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

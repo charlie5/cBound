@@ -33,7 +33,13 @@ package xcb.xcb_selection_clear_event_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_selection_clear_event_t.Item,
       Element_Array      => xcb.xcb_selection_clear_event_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         pad0          => 0,
+         sequence      => 0,
+         time          => 0,
+         owner         => 0,
+         selection     => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

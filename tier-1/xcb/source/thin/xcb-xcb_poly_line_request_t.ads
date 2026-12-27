@@ -32,7 +32,12 @@ package xcb.xcb_poly_line_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_poly_line_request_t.Item,
       Element_Array      => xcb.xcb_poly_line_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode    => 0,
+         coordinate_mode => 0,
+         length          => 0,
+         drawable        => 0,
+         gc              => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

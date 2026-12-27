@@ -34,7 +34,13 @@ package xcb.xcb_get_image_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_get_image_reply_t.Item,
       Element_Array      => xcb.xcb_get_image_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         depth         => 0,
+         sequence      => 0,
+         length        => 0,
+         visual        => 0,
+         pad0          => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

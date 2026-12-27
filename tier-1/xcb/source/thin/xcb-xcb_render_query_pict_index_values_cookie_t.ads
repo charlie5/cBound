@@ -30,7 +30,7 @@ package xcb.xcb_render_query_pict_index_values_cookie_t is
       Element => xcb.xcb_render_query_pict_index_values_cookie_t.Item,
       Element_Array      =>
         xcb.xcb_render_query_pict_index_values_cookie_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (sequence => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

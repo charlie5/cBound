@@ -34,7 +34,10 @@ package fann_c.fann_train_data is
    package C_Pointers is new Interfaces.C.Pointers
      (Index => Interfaces.C.size_t, Element => fann_c.fann_train_data.Item,
       Element_Array      => fann_c.fann_train_data.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (errno_f   => fann_c.fann_errno_enum'Val (0), error_log => null,
+         errstr    => Interfaces.C.Strings.Null_Ptr, num_data => 0,
+         num_input => 0, num_output => 0, input => null, output => null));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -29,7 +29,8 @@ package xcb.xcb_rgb_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_rgb_t.Item,
       Element_Array      => xcb.xcb_rgb_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (red => 0, green => 0, blue => 0, pad0 => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

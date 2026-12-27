@@ -48,7 +48,38 @@ package xcb.xcb_query_font_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_query_font_reply_t.Item,
       Element_Array      => xcb.xcb_query_font_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type     => 0,
+         pad0              => 0,
+         sequence          => 0,
+         length            => 0,
+         min_bounds        =>
+           (left_side_bearing  => 0,
+            right_side_bearing => 0,
+            character_width    => 0,
+            ascent             => 0,
+            descent            => 0,
+            attributes         => 0),
+         pad1              => (others => 0),
+         max_bounds        =>
+           (left_side_bearing  => 0,
+            right_side_bearing => 0,
+            character_width    => 0,
+            ascent             => 0,
+            descent            => 0,
+            attributes         => 0),
+         pad2              => (others => 0),
+         min_char_or_byte2 => 0,
+         max_char_or_byte2 => 0,
+         default_char      => 0,
+         properties_len    => 0,
+         draw_direction    => 0,
+         min_byte1         => 0,
+         max_byte1         => 0,
+         all_chars_exist   => 0,
+         font_ascent       => 0,
+         font_descent      => 0,
+         char_infos_len    => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

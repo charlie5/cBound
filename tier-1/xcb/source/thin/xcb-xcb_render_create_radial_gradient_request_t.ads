@@ -39,7 +39,16 @@ package xcb.xcb_render_create_radial_gradient_request_t is
       Element => xcb.xcb_render_create_radial_gradient_request_t.Item,
       Element_Array      =>
         xcb.xcb_render_create_radial_gradient_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         minor_opcode => 0,
+         length       => 0,
+         picture      => 0,
+         inner        => (x => 0, y => 0),
+         outer        => (x => 0, y => 0),
+         inner_radius => 0,
+         outer_radius => 0,
+         num_stops    => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

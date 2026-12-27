@@ -50,7 +50,30 @@ package xcb.xcb_change_gc_value_list_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_change_gc_value_list_t.Item,
       Element_Array      => xcb.xcb_change_gc_value_list_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (the_function          => 0,
+         plane_mask            => 0,
+         foreground            => 0,
+         background            => 0,
+         line_width            => 0,
+         line_style            => 0,
+         cap_style             => 0,
+         join_style            => 0,
+         fill_style            => 0,
+         fill_rule             => 0,
+         tile                  => 0,
+         stipple               => 0,
+         tile_stipple_x_origin => 0,
+         tile_stipple_y_origin => 0,
+         font                  => 0,
+         subwindow_mode        => 0,
+         graphics_exposures    => 0,
+         clip_x_origin         => 0,
+         clip_y_origin         => 0,
+         clip_mask             => 0,
+         dash_offset           => 0,
+         dashes                => 0,
+         arc_mode              => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

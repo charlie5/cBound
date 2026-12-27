@@ -5,6 +5,7 @@ with swig;
 with Interfaces.C;
 use Interfaces.C;
 with Interfaces.C.Pointers;
+with System;
 
 package xcb.xcb_generic_iterator_t is
 
@@ -31,7 +32,8 @@ package xcb.xcb_generic_iterator_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_generic_iterator_t.Item,
       Element_Array      => xcb.xcb_generic_iterator_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (data => system.null_Address, the_rem => 0, index => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

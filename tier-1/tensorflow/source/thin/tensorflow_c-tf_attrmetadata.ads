@@ -25,8 +25,14 @@ package TensorFlow_C.TF_AttrMetadata is
    -- Pointer
    --
    package C_Pointers is new Interfaces.C.Pointers
-     (Index         => Interfaces.C.size_t, Element => TensorFlow_C.TF_AttrMetadata.Item,
-      Element_Array => TensorFlow_C.TF_AttrMetadata.Item_Array, Default_Terminator => (others => <>));
+     (Index              => Interfaces.C.size_t,
+      Element            => TensorFlow_C.TF_AttrMetadata.Item,
+      Element_Array      => TensorFlow_C.TF_AttrMetadata.Item_Array,
+      Default_Terminator =>
+        (is_list    => 0,
+         list_size  => 0,
+         the_type   => TensorFlow_C.TF_AttrType'Val (0),
+         total_size => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

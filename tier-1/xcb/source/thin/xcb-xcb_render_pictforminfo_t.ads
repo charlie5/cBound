@@ -35,7 +35,21 @@ package xcb.xcb_render_pictforminfo_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_render_pictforminfo_t.Item,
       Element_Array      => xcb.xcb_render_pictforminfo_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (id       => 0,
+         the_type => 0,
+         depth    => 0,
+         pad0     => (others => 0),
+         direct   =>
+           (red_shift   => 0,
+            red_mask    => 0,
+            green_shift => 0,
+            green_mask  => 0,
+            blue_shift  => 0,
+            blue_mask   => 0,
+            alpha_shift => 0,
+            alpha_mask  => 0),
+         colormap => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

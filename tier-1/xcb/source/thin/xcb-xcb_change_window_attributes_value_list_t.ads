@@ -44,7 +44,22 @@ package xcb.xcb_change_window_attributes_value_list_t is
       Element            => xcb.xcb_change_window_attributes_value_list_t.Item,
       Element_Array      =>
         xcb.xcb_change_window_attributes_value_list_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (background_pixmap     => 0,
+         background_pixel      => 0,
+         border_pixmap         => 0,
+         border_pixel          => 0,
+         bit_gravity           => 0,
+         win_gravity           => 0,
+         backing_store         => 0,
+         backing_planes        => 0,
+         backing_pixel         => 0,
+         override_redirect     => 0,
+         save_under            => 0,
+         event_mask            => 0,
+         do_not_propogate_mask => 0,
+         colormap              => 0,
+         cursor                => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

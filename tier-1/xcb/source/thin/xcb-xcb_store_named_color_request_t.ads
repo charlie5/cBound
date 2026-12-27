@@ -35,7 +35,14 @@ package xcb.xcb_store_named_color_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_store_named_color_request_t.Item,
       Element_Array      => xcb.xcb_store_named_color_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         flags        => 0,
+         length       => 0,
+         cmap         => 0,
+         pixel        => 0,
+         name_len     => 0,
+         pad0         => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

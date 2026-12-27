@@ -38,7 +38,18 @@ package xcb.xcb_warp_pointer_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_warp_pointer_request_t.Item,
       Element_Array      => xcb.xcb_warp_pointer_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         pad0         => 0,
+         length       => 0,
+         src_window   => 0,
+         dst_window   => 0,
+         src_x        => 0,
+         src_y        => 0,
+         src_width    => 0,
+         src_height   => 0,
+         dst_x        => 0,
+         dst_y        => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -28,7 +28,7 @@ package xcb.xcb_get_atom_name_cookie_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_get_atom_name_cookie_t.Item,
       Element_Array      => xcb.xcb_get_atom_name_cookie_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (sequence => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -39,7 +39,19 @@ package xcb.xcb_glx_read_pixels_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_glx_read_pixels_request_t.Item,
       Element_Array      => xcb.xcb_glx_read_pixels_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         minor_opcode => 0,
+         length       => 0,
+         context_tag  => 0,
+         x            => 0,
+         y            => 0,
+         width        => 0,
+         height       => 0,
+         format       => 0,
+         the_type     => 0,
+         swap_bytes   => 0,
+         lsb_first    => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

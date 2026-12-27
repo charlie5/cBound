@@ -33,7 +33,13 @@ package xcb.xcb_set_clip_rectangles_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_set_clip_rectangles_request_t.Item,
       Element_Array      => xcb.xcb_set_clip_rectangles_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode  => 0,
+         ordering      => 0,
+         length        => 0,
+         gc            => 0,
+         clip_x_origin => 0,
+         clip_y_origin => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

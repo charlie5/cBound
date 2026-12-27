@@ -30,7 +30,10 @@ package xcb.xcb_render_triangle_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_render_triangle_t.Item,
       Element_Array      => xcb.xcb_render_triangle_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (p1 => (x => 0, y => 0),
+         p2 => (x => 0, y => 0),
+         p3 => (x => 0, y => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

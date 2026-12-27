@@ -37,7 +37,16 @@ package xcb.xcb_glx_get_tex_image_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_glx_get_tex_image_reply_t.Item,
       Element_Array      => xcb.xcb_glx_get_tex_image_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         pad0          => 0,
+         sequence      => 0,
+         length        => 0,
+         pad1          => (others => 0),
+         width         => 0,
+         height        => 0,
+         depth         => 0,
+         pad2          => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

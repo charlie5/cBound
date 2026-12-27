@@ -41,7 +41,21 @@ package xcb.xcb_create_cursor_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_create_cursor_request_t.Item,
       Element_Array      => xcb.xcb_create_cursor_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         pad0         => 0,
+         length       => 0,
+         cid          => 0,
+         source       => 0,
+         mask         => 0,
+         fore_red     => 0,
+         fore_green   => 0,
+         fore_blue    => 0,
+         back_red     => 0,
+         back_green   => 0,
+         back_blue    => 0,
+         x            => 0,
+         y            => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -31,7 +31,8 @@ package xcb.xcb_free_cursor_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_free_cursor_request_t.Item,
       Element_Array      => xcb.xcb_free_cursor_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0, pad0 => 0, length => 0, cursor => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

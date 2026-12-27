@@ -33,7 +33,12 @@ package xcb.xcb_intern_atom_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_intern_atom_request_t.Item,
       Element_Array      => xcb.xcb_intern_atom_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode   => 0,
+         only_if_exists => 0,
+         length         => 0,
+         name_len       => 0,
+         pad0           => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

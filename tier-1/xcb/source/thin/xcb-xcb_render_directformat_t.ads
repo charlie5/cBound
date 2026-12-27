@@ -35,7 +35,15 @@ package xcb.xcb_render_directformat_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_render_directformat_t.Item,
       Element_Array      => xcb.xcb_render_directformat_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (red_shift   => 0,
+         red_mask    => 0,
+         green_shift => 0,
+         green_mask  => 0,
+         blue_shift  => 0,
+         blue_mask   => 0,
+         alpha_shift => 0,
+         alpha_mask  => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

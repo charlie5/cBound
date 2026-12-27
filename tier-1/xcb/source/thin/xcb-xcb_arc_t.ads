@@ -30,7 +30,8 @@ package xcb.xcb_arc_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_arc_t.Item,
       Element_Array      => xcb.xcb_arc_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (x => 0, y => 0, width => 0, height => 0, angle1 => 0, angle2 => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

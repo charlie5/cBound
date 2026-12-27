@@ -39,7 +39,18 @@ package xcb.xcb_get_keyboard_control_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_get_keyboard_control_reply_t.Item,
       Element_Array      => xcb.xcb_get_keyboard_control_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type      => 0,
+         global_auto_repeat => 0,
+         sequence           => 0,
+         length             => 0,
+         led_mask           => 0,
+         key_click_percent  => 0,
+         bell_percent       => 0,
+         bell_pitch         => 0,
+         bell_duration      => 0,
+         pad0               => (others => 0),
+         auto_repeats       => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

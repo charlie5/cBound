@@ -29,7 +29,8 @@ package xcb.xcb_depth_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_depth_t.Item,
       Element_Array      => xcb.xcb_depth_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (depth => 0, pad0 => 0, visuals_len => 0, pad1 => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -40,7 +40,10 @@ package fann_c.fann_neuron is
    package C_Pointers is new Interfaces.C.Pointers
      (Index => Interfaces.C.size_t, Element => fann_c.fann_neuron.Item,
       Element_Array      => fann_c.fann_neuron.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (first_con            => 0, last_con => 0, sum => 0.0, value => 0.0,
+         activation_steepness => 0.0,
+         activation_function  => fann_c.fann_activationfunc_enum'Val (0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

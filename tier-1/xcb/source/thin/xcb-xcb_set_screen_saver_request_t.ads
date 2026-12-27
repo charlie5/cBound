@@ -34,7 +34,14 @@ package xcb.xcb_set_screen_saver_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_set_screen_saver_request_t.Item,
       Element_Array      => xcb.xcb_set_screen_saver_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode    => 0,
+         pad0            => 0,
+         length          => 0,
+         timeout         => 0,
+         interval        => 0,
+         prefer_blanking => 0,
+         allow_exposures => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

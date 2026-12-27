@@ -26,7 +26,9 @@ package fann_c.fann_error is
    package C_Pointers is new Interfaces.C.Pointers
      (Index => Interfaces.C.size_t, Element => fann_c.fann_error.Item,
       Element_Array      => fann_c.fann_error.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (errno_f => fann_c.fann_errno_enum'Val (0), error_log => null,
+         errstr  => Interfaces.C.Strings.Null_Ptr));
 
    subtype Pointer is C_Pointers.Pointer;
 

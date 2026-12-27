@@ -35,7 +35,15 @@ package xcb.xcb_query_extension_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_query_extension_reply_t.Item,
       Element_Array      => xcb.xcb_query_extension_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         pad0          => 0,
+         sequence      => 0,
+         length        => 0,
+         present       => 0,
+         major_opcode  => 0,
+         first_event   => 0,
+         first_error   => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

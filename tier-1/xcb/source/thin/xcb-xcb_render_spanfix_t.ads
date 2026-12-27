@@ -27,7 +27,7 @@ package xcb.xcb_render_spanfix_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_render_spanfix_t.Item,
       Element_Array      => xcb.xcb_render_spanfix_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator => (l => 0, r => 0, y => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

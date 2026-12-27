@@ -39,7 +39,18 @@ package xcb.xcb_glx_buffer_swap_complete_event_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_glx_buffer_swap_complete_event_t.Item,
       Element_Array => xcb.xcb_glx_buffer_swap_complete_event_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         pad0          => 0,
+         sequence      => 0,
+         event_type    => 0,
+         pad1          => (others => 0),
+         drawable      => 0,
+         ust_hi        => 0,
+         ust_lo        => 0,
+         msc_hi        => 0,
+         msc_lo        => 0,
+         sbc           => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -27,7 +27,8 @@ package xcb.xcb_extension_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_extension_t.Item,
       Element_Array      => xcb.xcb_extension_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (name => Interfaces.C.Strings.Null_Ptr, global_id => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

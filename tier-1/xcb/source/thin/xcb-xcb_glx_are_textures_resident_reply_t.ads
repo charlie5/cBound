@@ -35,7 +35,13 @@ package xcb.xcb_glx_are_textures_resident_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_glx_are_textures_resident_reply_t.Item,
       Element_Array => xcb.xcb_glx_are_textures_resident_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         pad0          => 0,
+         sequence      => 0,
+         length        => 0,
+         ret_val       => 0,
+         pad1          => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

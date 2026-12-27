@@ -38,7 +38,18 @@ package xcb.xcb_query_text_extents_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_query_text_extents_reply_t.Item,
       Element_Array      => xcb.xcb_query_text_extents_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type   => 0,
+         draw_direction  => 0,
+         sequence        => 0,
+         length          => 0,
+         font_ascent     => 0,
+         font_descent    => 0,
+         overall_ascent  => 0,
+         overall_descent => 0,
+         overall_width   => 0,
+         overall_left    => 0,
+         overall_right   => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

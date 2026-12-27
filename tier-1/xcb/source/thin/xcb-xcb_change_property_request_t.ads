@@ -37,7 +37,16 @@ package xcb.xcb_change_property_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_change_property_request_t.Item,
       Element_Array      => xcb.xcb_change_property_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         mode         => 0,
+         length       => 0,
+         window       => 0,
+         property     => 0,
+         the_type     => 0,
+         format       => 0,
+         pad0         => (others => 0),
+         data_len     => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

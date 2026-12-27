@@ -29,7 +29,11 @@ package xcb.xcb_format_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_format_t.Item,
       Element_Array      => xcb.xcb_format_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (depth          => 0,
+         bits_per_pixel => 0,
+         scanline_pad   => 0,
+         pad0           => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

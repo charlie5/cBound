@@ -41,7 +41,21 @@ package xcb.xcb_motion_notify_event_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_motion_notify_event_t.Item,
       Element_Array      => xcb.xcb_motion_notify_event_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         detail        => 0,
+         sequence      => 0,
+         time          => 0,
+         root          => 0,
+         event         => 0,
+         child         => 0,
+         root_x        => 0,
+         root_y        => 0,
+         event_x       => 0,
+         event_y       => 0,
+         state         => 0,
+         same_screen   => 0,
+         pad0          => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

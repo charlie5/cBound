@@ -35,7 +35,15 @@ package xcb.xcb_alloc_color_planes_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_alloc_color_planes_request_t.Item,
       Element_Array      => xcb.xcb_alloc_color_planes_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         contiguous   => 0,
+         length       => 0,
+         cmap         => 0,
+         colors       => 0,
+         reds         => 0,
+         greens       => 0,
+         blues        => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

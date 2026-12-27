@@ -9,6 +9,7 @@ with swig;
 with Interfaces.C;
 use Interfaces.C;
 with Interfaces.C.Pointers;
+with System;
 
 package fann_c.fann is
 
@@ -97,7 +98,45 @@ package fann_c.fann is
    package C_Pointers is new Interfaces.C.Pointers
      (Index              => Interfaces.C.size_t, Element => fann_c.fann.Item,
       Element_Array      => fann_c.fann.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (errno_f => fann_c.fann_errno_enum'Val (0), error_log => null,
+         errstr => Interfaces.C.Strings.Null_Ptr, learning_rate => 0.0,
+         learning_momentum                    => 0.0, connection_rate => 0.0,
+         network_type => fann_c.fann_nettype_enum'Val (0), first_layer => null,
+         last_layer => null, total_neurons => 0, num_input => 0,
+         num_output => 0, weights => null, connections => null,
+         train_errors                         => null,
+         training_algorithm => fann_c.fann_train_enum'Val (0),
+         total_connections => 0, output => null, num_MSE => 0,
+         MSE_value => 0.0, num_bit_fail => 0, bit_fail_limit => 0.0,
+         train_error_function => fann_c.fann_errorfunc_enum'Val (0),
+         train_stop_function => fann_c.fann_stopfunc_enum'Val (0),
+         callback => null, user_data => system.null_Address,
+         cascade_output_change_fraction       => 0.0,
+         cascade_output_stagnation_epochs     => 0,
+         cascade_candidate_change_fraction    => 0.0,
+         cascade_candidate_stagnation_epochs => 0, cascade_best_candidate => 0,
+         cascade_candidate_limit => 0.0, cascade_weight_multiplier => 0.0,
+         cascade_max_out_epochs => 0, cascade_max_cand_epochs => 0,
+         cascade_min_out_epochs => 0, cascade_min_cand_epochs => 0,
+         cascade_activation_functions         => null,
+         cascade_activation_functions_count   => 0,
+         cascade_activation_steepnesses       => null,
+         cascade_activation_steepnesses_count => 0,
+         cascade_num_candidate_groups => 0, cascade_candidate_scores => null,
+         total_neurons_allocated => 0, total_connections_allocated => 0,
+         quickprop_decay                      => 0.0, quickprop_mu => 0.0,
+         rprop_increase_factor => 0.0, rprop_decrease_factor => 0.0,
+         rprop_delta_min                      => 0.0, rprop_delta_max => 0.0,
+         rprop_delta_zero => 0.0, sarprop_weight_decay_shift => 0.0,
+         sarprop_step_error_threshold_factor  => 0.0,
+         sarprop_step_error_shift => 0.0, sarprop_temperature => 0.0,
+         sarprop_epoch => 0, train_slopes => null, prev_steps => null,
+         prev_train_slopes => null, prev_weights_deltas => null,
+         scale_mean_in => null, scale_deviation_in => null,
+         scale_new_min_in                     => null, scale_factor_in => null,
+         scale_mean_out => null, scale_deviation_out => null,
+         scale_new_min_out => null, scale_factor_out => null));
 
    subtype Pointer is C_Pointers.Pointer;
 

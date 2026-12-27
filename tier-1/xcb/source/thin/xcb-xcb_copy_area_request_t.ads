@@ -39,7 +39,19 @@ package xcb.xcb_copy_area_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_copy_area_request_t.Item,
       Element_Array      => xcb.xcb_copy_area_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         pad0         => 0,
+         length       => 0,
+         src_drawable => 0,
+         dst_drawable => 0,
+         gc           => 0,
+         src_x        => 0,
+         src_y        => 0,
+         dst_x        => 0,
+         dst_y        => 0,
+         width        => 0,
+         height       => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

@@ -34,7 +34,14 @@ package xcb.xcb_configure_window_value_list_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_configure_window_value_list_t.Item,
       Element_Array      => xcb.xcb_configure_window_value_list_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (x            => 0,
+         y            => 0,
+         width        => 0,
+         height       => 0,
+         border_width => 0,
+         sibling      => 0,
+         stack_mode   => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

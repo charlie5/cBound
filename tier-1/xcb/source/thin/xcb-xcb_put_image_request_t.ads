@@ -40,7 +40,19 @@ package xcb.xcb_put_image_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_put_image_request_t.Item,
       Element_Array      => xcb.xcb_put_image_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         format       => 0,
+         length       => 0,
+         drawable     => 0,
+         gc           => 0,
+         width        => 0,
+         height       => 0,
+         dst_x        => 0,
+         dst_y        => 0,
+         left_pad     => 0,
+         depth        => 0,
+         pad0         => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

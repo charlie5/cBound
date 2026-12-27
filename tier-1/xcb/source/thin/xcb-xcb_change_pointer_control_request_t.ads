@@ -35,7 +35,15 @@ package xcb.xcb_change_pointer_control_request_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_change_pointer_control_request_t.Item,
       Element_Array => xcb.xcb_change_pointer_control_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode             => 0,
+         pad0                     => 0,
+         length                   => 0,
+         acceleration_numerator   => 0,
+         acceleration_denominator => 0,
+         threshold                => 0,
+         do_acceleration          => 0,
+         do_threshold             => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

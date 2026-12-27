@@ -38,7 +38,17 @@ package xcb.xcb_alloc_color_planes_reply_t is
      (Index              => Interfaces.C.size_t,
       Element            => xcb.xcb_alloc_color_planes_reply_t.Item,
       Element_Array      => xcb.xcb_alloc_color_planes_reply_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (response_type => 0,
+         pad0          => 0,
+         sequence      => 0,
+         length        => 0,
+         pixels_len    => 0,
+         pad1          => (others => 0),
+         red_mask      => 0,
+         green_mask    => 0,
+         blue_mask     => 0,
+         pad2          => (others => 0)));
 
    subtype Pointer is C_Pointers.Pointer;
 

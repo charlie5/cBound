@@ -30,8 +30,20 @@ package TensorFlow_C.TF_WhileParams is
    -- Pointer
    --
    package C_Pointers is new Interfaces.C.Pointers
-     (Index         => Interfaces.C.size_t, Element => TensorFlow_C.TF_WhileParams.Item,
-      Element_Array => TensorFlow_C.TF_WhileParams.Item_Array, Default_Terminator => (others => <>));
+     (Index              => Interfaces.C.size_t,
+      Element            => TensorFlow_C.TF_WhileParams.Item,
+      Element_Array      => TensorFlow_C.TF_WhileParams.Item_Array,
+      Default_Terminator =>
+        (ninputs      => 0,
+         cond_graph   => null,
+         cond_inputs  => null,
+         cond_output  =>
+           (oper  => null,
+            index => 0),
+         body_graph   => null,
+         body_inputs  => null,
+         body_outputs => null,
+         name         => Interfaces.C.Strings.Null_Ptr));
 
    subtype Pointer is C_Pointers.Pointer;
 

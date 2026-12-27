@@ -40,7 +40,17 @@ package xcb.xcb_glx_create_context_attribs_arb_request_t is
       Element => xcb.xcb_glx_create_context_attribs_arb_request_t.Item,
       Element_Array      =>
         xcb.xcb_glx_create_context_attribs_arb_request_t.Item_Array,
-      Default_Terminator => (others => <>));
+      Default_Terminator =>
+        (major_opcode => 0,
+         minor_opcode => 0,
+         length       => 0,
+         context      => 0,
+         fbconfig     => 0,
+         screen       => 0,
+         share_list   => 0,
+         is_direct    => 0,
+         pad0         => (others => 0),
+         num_attribs  => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 

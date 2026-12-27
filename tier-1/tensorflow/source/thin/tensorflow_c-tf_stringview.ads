@@ -23,8 +23,12 @@ package TensorFlow_C.TF_StringView is
    -- Pointer
    --
    package C_Pointers is new Interfaces.C.Pointers
-     (Index         => Interfaces.C.size_t, Element => TensorFlow_C.TF_StringView.Item,
-      Element_Array => TensorFlow_C.TF_StringView.Item_Array, Default_Terminator => (others => <>));
+     (Index              => Interfaces.C.size_t,
+      Element            => TensorFlow_C.TF_StringView.Item,
+      Element_Array      => TensorFlow_C.TF_StringView.Item_Array,
+      Default_Terminator =>
+        (data => Interfaces.C.Strings.Null_Ptr,
+         len  => 0));
 
    subtype Pointer is C_Pointers.Pointer;
 
