@@ -24,7 +24,7 @@ package TensorFlow_C.Pointers is
    --
    package C_TF_Bool_Pointers is new interfaces.c.Pointers
      (Index => interfaces.c.size_t, Element => TensorFlow_C.TF_Bool, element_Array => TensorFlow_C.TF_Bool_Array,
-      default_Terminator => 0);
+      default_Terminator => interfaces.C.False);
 
    subtype TF_Bool_Pointer is C_TF_Bool_Pointers.Pointer;
 
