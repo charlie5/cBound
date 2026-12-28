@@ -16,7 +16,29 @@ do
    GPR_PROJECT_PATH=$Each:$GPR_PROJECT_PATH
 done
 
+#  The support packages of every binding are a project of swig4ada, 'swig4ada_support', in the folder of that name
+#  of the folder which SWIG4ADA names. Where the project path has it already, the variable is not needed.
+#
+if [ -n "$SWIG4ADA" ]
+then
+   GPR_PROJECT_PATH=$SWIG4ADA/swig4ada_support:$GPR_PROJECT_PATH
+fi
+
 export GPR_PROJECT_PATH
+
+Support=""
+
+while read -r -d : Each
+do
+   [ -f "$Each/swig4ada_support.gpr" ] && Support=$Each
+done <<< "$GPR_PROJECT_PATH:"
+
+if [ -z "$Support" ]
+then
+   echo "The project 'swig4ada_support' of swig4ada is not found, which every binding names."
+   echo "Set SWIG4ADA to the folder of swig4ada, or add its 'swig4ada_support' folder to GPR_PROJECT_PATH."
+   exit 1
+fi
 
 Logs=$(mktemp -d)
 Failures=0
@@ -30,8 +52,6 @@ Wanted=" $* "
 #     build     Build the project only.
 #
 Steps="
-swig          library  tier-0/swig/library/swig.gpr
-
 gmp           library  tier-1/gmp/library/gmp.gpr
 gmp           run      tier-1/gmp/applet/test/minimal/minimal.gpr          minimal
 

@@ -1,3 +1,6 @@
+#  The support packages of a binding ('swig', 'swig.pointers', ...) are those of swig4ada, in its 'swig4ada_support/source'.
+#
+: "${SWIG4ADA:?is not set: it names the folder of swig4ada, whose 'swig4ada_support/source' has the support packages}"
 
 echo
 echo removing prior build
@@ -16,7 +19,7 @@ set -e
 echo
 echo pretty printing ...
 echo
-gnatpp  -rnb  -I../../../tier-0/swig/source  *.ads
+gnatpp  -rnb  -I$SWIG4ADA/swig4ada_support/source  *.ads
 indent  -sob  -di16                  *.cxx
 
 gcc -c *.cxx
