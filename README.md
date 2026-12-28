@@ -51,6 +51,10 @@ by its folder:
 and its project names the binding as ever (`with "gmp";`), with no path to set. The project `gmp` names the library
 for the linker, so a program which uses it need not.
 
+The crate is for Linux, and needs GMP 6.3.0 or later: the binding was generated from the header of that version, and
+its wrapper names what it added (`gmp_randstate_ptr`, `mpz_prevprime`), so it does not compile with GMP 6.2.1 (Fedora
+40, CentOS Stream 10). It was built, as the index of Alire builds a crate, on Arch, Debian 13 and Ubuntu.
+
 
 ## The layout of a binding
 
