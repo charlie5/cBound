@@ -40,6 +40,18 @@ A project then uses a binding by naming it in its project file:
     with "gmp";
 
 
+A binding may be a crate of [Alire](https://alire.ada.dev) too. The first is `gmp`, the crate `cbound_gmp`
+(`tier-1/gmp/alire.toml`), which depends on the crate of the support packages, `swig4ada_support`, and on Alire's
+`libgmp`, the library of the system. Until the two crates are in an index, a crate which uses the binding names each
+by its folder:
+
+    alr with swig4ada_support --use=/path/to/swig4ada/swig4ada_support
+    alr with cbound_gmp --use=/path/to/cbound/tier-1/gmp
+
+and its project names the binding as ever (`with "gmp";`), with no path to set. The project `gmp` names the library
+for the linker, so a program which uses it need not.
+
+
 ## The layout of a binding
 
     generate/        The swig interface file, and the 'builder' which generates the binding from it.

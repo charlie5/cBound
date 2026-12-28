@@ -34,4 +34,8 @@ is
       for Default_Switches ("ada") use Compiler_Options;
    end Compiler;
 
+   package Linker is
+      for Linker_Options use ("-lgmp");     --  So a program which names this project is linked with the library.
+   end Linker;
+
 end GMP;
